@@ -644,7 +644,7 @@ void QLCFixtureEditor::updateChannelItem(const QLCChannel *channel, QTreeWidgetI
     item->setText(CH_COL_NAME, channel->name());
     item->setIcon(CH_COL_NAME, channel->getIcon());
     item->setText(CH_COL_GRP, QLCChannel::groupToString(channel->group()));
-    item->setData(CH_COL_NAME, PROP_PTR, QVariant::fromValue(reinterpret_cast<const void*>(channel)));
+    item->setData(CH_COL_NAME, PROP_PTR, QVariant::fromValue(static_cast<void*>(const_cast<QLCChannel*>(channel))));
 
     /* Destroy the existing list of children */
     QList <QTreeWidgetItem*> children(item->takeChildren());

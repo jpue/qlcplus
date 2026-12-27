@@ -115,7 +115,7 @@ bool AudioDecoderMAD::initialize(const QString &path)
         qDebug("DecoderMAD: Can't find a valid MPEG header.");
         return false;
     }
-    mad_stream_buffer(&m_stream, (unsigned char *) m_input_buf, m_input_bytes);
+    mad_stream_buffer(&m_stream, reinterpret_cast<unsigned char*>(m_input_buf), m_input_bytes);
     m_stream.error = MAD_ERROR_BUFLEN;
     mad_frame_mute (&m_frame);
     m_stream.next_frame = 0;
@@ -243,7 +243,7 @@ bool AudioDecoderMAD::findHeader()
                 return false;
             }
 
-            mad_stream_buffer(&m_stream, (unsigned char *) m_input_buf + remaining, m_input_bytes);
+            mad_stream_buffer(&m_stream, reinterpret_cast<unsigned char*>(m_input_buf) + remaining, m_input_bytes);
             m_stream.error = MAD_ERROR_NONE;
         }
 
@@ -251,8 +251,8 @@ bool AudioDecoderMAD::findHeader()
         {
             if (m_stream.error == MAD_ERROR_LOSTSYNC)
             {
-                uint tagSize = findID3v2((uchar *)m_stream.this_frame,
-                                         (ulong) (m_stream.bufend - m_stream.this_frame));
+                const uint tagSize = findID3v2(static_cast<const uchar*>(m_stream.this_frame),
+                                               static_cast<ulong>(m_stream.bufend - m_stream.this_frame));
                 if (tagSize > 0)
                 {
                     mad_stream_skip(&m_stream, tagSize);
@@ -324,8 +324,8 @@ bool AudioDecoderMAD::findHeader()
     if (!is_vbr && !m_input.isSequential())
     {
         double time = (m_input.size() * 8.0) / (header.bitrate);
-        double timefrac = (double)time - ((long)(time));
-        mad_timer_set(&duration, (long)time, (long)(timefrac * 100), 100);
+        const double timefrac = static_cast<double>(time) - static_cast<long>(time);
+        mad_timer_set(&duration, static_cast<long>(time), static_cast<long>(timefrac * 100), 100);
     }
     else if (has_xing)
     {
@@ -366,13 +366,13 @@ qint64 AudioDecoderMAD::read(char *data, qint64 size)
         }
         if (mad_frame_decode(&m_frame, &m_stream) < 0)
         {
-            switch((int) m_stream.error)
+            switch(static_cast<int>(m_stream.error))
             {
             case MAD_ERROR_LOSTSYNC:
             {
                 //skip ID3v2 tag
-                uint tagSize = findID3v2((uchar *)m_stream.this_frame,
-                                         (ulong) (m_stream.bufend - m_stream.this_frame));
+                const uint tagSize = findID3v2(static_cast<const uchar*>(m_stream.this_frame),
+                                               static_cast<ulong>(m_stream.bufend - m_stream.this_frame));
                 if (tagSize > 0)
                 {
                     mad_stream_skip(&m_stream, tagSize);
@@ -428,10 +428,10 @@ bool AudioDecoderMAD::fillBuffer()
 {
     if (m_stream.next_frame)
     {
-        m_input_bytes = &m_input_buf[m_input_bytes] - (char *) m_stream.next_frame;
+        m_input_bytes = &m_input_buf[m_input_bytes] - reinterpret_cast<const char*>(m_stream.next_frame);
         memmove(m_input_buf, m_stream.next_frame, m_input_bytes);
     }
-    int len = m_input.read((char *) m_input_buf + m_input_bytes, INPUT_BUFFER_SIZE - m_input_bytes);
+    const int len = m_input.read(reinterpret_cast<char*>(m_input_buf) + m_input_bytes, INPUT_BUFFER_SIZE - m_input_bytes);
     if (!len)
     {
         qDebug("DecoderMAD: end of file");
@@ -443,7 +443,7 @@ bool AudioDecoderMAD::fillBuffer()
         return false;
     }
     m_input_bytes += len;
-    mad_stream_buffer(&m_stream, (unsigned char *) m_input_buf, m_input_bytes);
+    mad_stream_buffer(&m_stream, reinterpret_cast<unsigned char*>(m_input_buf), m_input_bytes);
     return true;
 }
 

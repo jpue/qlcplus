@@ -229,7 +229,7 @@ bool E131Packetizer::fillDMXdata(QByteArray& data, QByteArray &dmx, quint32 &uni
         return false;
 
     /* Check valid DMX start code */
-    if (data[125] != 0x00)
+    if (data[125] != char(0x00))
         return false;
 
     universe = (uchar(data[113]) << 8) + uchar(data[114]);

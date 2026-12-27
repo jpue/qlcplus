@@ -313,8 +313,8 @@ void VideoWidget::slotStopVideo()
 void VideoWidget::slotBrightnessVolumeAdjust(qreal value)
 {
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
-    int brightness = -100 + (int)(qreal(100.0) * value);
-    int volume = 100 * (int)QAudio::convertVolume(value, QAudio::LogarithmicVolumeScale, QAudio::LinearVolumeScale);
+    const int brightness = -100 + static_cast<int>(qreal(100.0) * value);
+    const int volume = 100 * static_cast<int>(QAudio::convertVolume(value, QAudio::LogarithmicVolumeScale, QAudio::LinearVolumeScale));
     if (m_videoWidget)
         m_videoWidget->setBrightness(brightness);
     if (m_videoPlayer)

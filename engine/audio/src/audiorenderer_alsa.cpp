@@ -203,7 +203,7 @@ bool AudioRendererAlsa::initialize(quint32 freq, int chan, AudioFormat format)
 
     //create alsa prebuffer;
     m_prebuf_size = m_bits_per_frame * m_chunk_size / 8;
-    m_prebuf = (uchar *)malloc(m_prebuf_size);
+    m_prebuf = static_cast<uchar*>(malloc(m_prebuf_size));
 
     m_inited = true;
     return true;
