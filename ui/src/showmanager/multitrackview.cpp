@@ -414,26 +414,26 @@ ShowItem *MultiTrackView::getSelectedItem() const
 
 quint32 MultiTrackView::getTimeFromCursor() const
 {
-    quint32 s_time = (double)(m_cursor->x() - TRACK_WIDTH) *
+    quint32 s_time = static_cast<double>(m_cursor->x() - TRACK_WIDTH) *
                      (m_header->getTimeScale() * 1000) /
-                     (double)(m_header->getHalfSecondWidth() * 2);
+                     static_cast<double>(m_header->getHalfSecondWidth() * 2);
     return s_time;
 }
 
 quint32 MultiTrackView::getTimeFromPosition(qreal pos) const
 {
-    return ((double)(pos - TRACK_WIDTH) *
-            (double)(m_header->getTimeScale() * 1000) /
-            (double)(m_header->getHalfSecondWidth() * 2));
+    return (static_cast<double>(pos - TRACK_WIDTH) *
+            static_cast<double>(m_header->getTimeScale() * 1000) /
+            static_cast<double>(m_header->getHalfSecondWidth() * 2));
 }
 
 quint32 MultiTrackView::getPositionFromTime(quint32 time) const
 {
     if (time == 0)
         return TRACK_WIDTH;
-    quint32 xPos = ((double)time / 500) *
-                    ((double)m_header->getHalfSecondWidth() /
-                     (double)m_header->getTimeScale());
+    quint32 xPos = (static_cast<double>(time) / 500) *
+                    (static_cast<double>(m_header->getHalfSecondWidth()) /
+                     static_cast<double>(m_header->getTimeScale()));
     return TRACK_WIDTH + xPos;
 }
 
@@ -601,7 +601,7 @@ void MultiTrackView::slotItemMoved(QGraphicsSceneMouseEvent *event, ShowItem *it
     else if (m_snapToGrid == true)
     {
         float step = m_header->getTimeDivisionStep();
-        float gridPos = ((int)(item->x() / step) * step);
+        float gridPos = (static_cast<int>(item->x() / step) * step);
         item->setPos(gridPos + 2, ypos);
         s_time = getTimeFromPosition(gridPos);
     }

@@ -254,7 +254,7 @@ void EditMode::refreshChannelList()
         item->setText(COL_NUM, str.asprintf("%.3d", (i + 1)));
         item->setText(COL_NAME, ch->name());
         item->setIcon(COL_NAME, ch->getIcon());
-        item->setData(COL_NAME, PROP_PTR, (qulonglong) ch);
+        item->setData(COL_NAME, PROP_PTR, reinterpret_cast<qulonglong>(ch));
 
         QStringList comboList;
 
@@ -289,7 +289,7 @@ QLCChannel* EditMode::currentChannel()
     // Convert the string-form ulong to a QLCChannel pointer and return it
     item = m_channelList->currentItem();
     if (item != NULL)
-        ch = (QLCChannel*)item->data(COL_NAME, PROP_PTR).toULongLong();
+        ch = reinterpret_cast<QLCChannel*>(item->data(COL_NAME, PROP_PTR).toULongLong());
 
     return ch;
 }

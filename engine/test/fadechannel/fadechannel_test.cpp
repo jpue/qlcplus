@@ -160,9 +160,9 @@ void FadeChannel_Test::type()
     FadeChannel fc(&doc, Fixture::invalidId(), 2);
 
     // Only a channel given, no fixture at the address -> intensity
-    QCOMPARE(fc.flags() & FadeChannel::HTP, (int)FadeChannel::HTP);
-    QCOMPARE(fc.flags() & FadeChannel::Intensity, (int)FadeChannel::Intensity);
-    QCOMPARE(fc.flags() & FadeChannel::CanFade, (int)FadeChannel::CanFade);
+    QCOMPARE(fc.flags() & FadeChannel::HTP, static_cast<int>(FadeChannel::HTP));
+    QCOMPARE(fc.flags() & FadeChannel::Intensity, static_cast<int>(FadeChannel::Intensity));
+    QCOMPARE(fc.flags() & FadeChannel::CanFade, static_cast<int>(FadeChannel::CanFade));
 
     Fixture *fxi = new Fixture(&doc);
     fxi->setAddress(10);
@@ -171,9 +171,9 @@ void FadeChannel_Test::type()
 
     // Fixture and channel given, fixture is a dimmer -> intensity
     FadeChannel fc1(&doc, fxi->id(), 2);
-    QCOMPARE(fc1.flags() & FadeChannel::HTP, (int)FadeChannel::HTP);
-    QCOMPARE(fc1.flags() & FadeChannel::Intensity, (int)FadeChannel::Intensity);
-    QCOMPARE(fc1.flags() & FadeChannel::CanFade, (int)FadeChannel::CanFade);
+    QCOMPARE(fc1.flags() & FadeChannel::HTP, static_cast<int>(FadeChannel::HTP));
+    QCOMPARE(fc1.flags() & FadeChannel::Intensity, static_cast<int>(FadeChannel::Intensity));
+    QCOMPARE(fc1.flags() & FadeChannel::CanFade, static_cast<int>(FadeChannel::CanFade));
 
     QDir dir(INTERNAL_FIXTUREDIR);
     dir.setFilter(QDir::Files);
@@ -193,27 +193,27 @@ void FadeChannel_Test::type()
 
     // Fixture and channel given, but channel is beyond fixture's channels -> intensity
     FadeChannel fc2(&doc, fxi->id(), 50);
-    QCOMPARE(fc2.flags() & FadeChannel::HTP, (int)FadeChannel::HTP);
-    QCOMPARE(fc2.flags() & FadeChannel::Intensity, (int)FadeChannel::Intensity);
-    QCOMPARE(fc2.flags() & FadeChannel::CanFade, (int)FadeChannel::CanFade);
+    QCOMPARE(fc2.flags() & FadeChannel::HTP, static_cast<int>(FadeChannel::HTP));
+    QCOMPARE(fc2.flags() & FadeChannel::Intensity, static_cast<int>(FadeChannel::Intensity));
+    QCOMPARE(fc2.flags() & FadeChannel::CanFade, static_cast<int>(FadeChannel::CanFade));
 
     // Only a channel given, no fixture given but a fixture occupies the address.
     // Check that reverse address -> fixture lookup works.
     FadeChannel fc3(&doc, Fixture::invalidId(), 2);
-    QCOMPARE(fc3.flags() & FadeChannel::LTP, (int)FadeChannel::LTP);
-    QCOMPARE(fc3.flags() & FadeChannel::CanFade, (int)FadeChannel::CanFade);
+    QCOMPARE(fc3.flags() & FadeChannel::LTP, static_cast<int>(FadeChannel::LTP));
+    QCOMPARE(fc3.flags() & FadeChannel::CanFade, static_cast<int>(FadeChannel::CanFade));
 
     // Fixture and channel given, but fixture doesn't exist -> intensity
     FadeChannel fc4(&doc, 12345, 2);
-    QCOMPARE(fc4.flags() & FadeChannel::HTP, (int)FadeChannel::HTP);
-    QCOMPARE(fc4.flags() & FadeChannel::Intensity, (int)FadeChannel::Intensity);
-    QCOMPARE(fc4.flags() & FadeChannel::CanFade, (int)FadeChannel::CanFade);
+    QCOMPARE(fc4.flags() & FadeChannel::HTP, static_cast<int>(FadeChannel::HTP));
+    QCOMPARE(fc4.flags() & FadeChannel::Intensity, static_cast<int>(FadeChannel::Intensity));
+    QCOMPARE(fc4.flags() & FadeChannel::CanFade, static_cast<int>(FadeChannel::CanFade));
 
     // channel 3 cannot fade
     fxi->setChannelCanFade(3, false);
 
     FadeChannel fc5(&doc, fxi->id(), 3);
-    QCOMPARE(fc5.flags() & FadeChannel::LTP, (int)FadeChannel::LTP);
+    QCOMPARE(fc5.flags() & FadeChannel::LTP, static_cast<int>(FadeChannel::LTP));
     QCOMPARE(fc5.flags() & FadeChannel::CanFade, 0);
 
     // force channel 0 (Pan) to be HTP
@@ -222,9 +222,9 @@ void FadeChannel_Test::type()
     fxi->setForcedHTPChannels(forced);
 
     FadeChannel fc6(&doc, fxi->id(), 0);
-    QCOMPARE(fc6.flags() & FadeChannel::HTP, (int)FadeChannel::HTP);
+    QCOMPARE(fc6.flags() & FadeChannel::HTP, static_cast<int>(FadeChannel::HTP));
     QCOMPARE(fc6.flags() & FadeChannel::LTP, 0);
-    QCOMPARE(fc6.flags() & FadeChannel::CanFade, (int)FadeChannel::CanFade);
+    QCOMPARE(fc6.flags() & FadeChannel::CanFade, static_cast<int>(FadeChannel::CanFade));
 
     // add another generic dimmer
     fxi = new Fixture(&doc);
@@ -237,9 +237,9 @@ void FadeChannel_Test::type()
     doc.addFixture(fxi);
 
     FadeChannel fc7(&doc, fxi->id(), 2);
-    QCOMPARE(fc7.flags() & FadeChannel::LTP, (int)FadeChannel::LTP);
+    QCOMPARE(fc7.flags() & FadeChannel::LTP, static_cast<int>(FadeChannel::LTP));
     QCOMPARE(fc7.flags() & FadeChannel::HTP, 0);
-    QCOMPARE(fc7.flags() & FadeChannel::CanFade, (int)FadeChannel::CanFade);
+    QCOMPARE(fc7.flags() & FadeChannel::CanFade, static_cast<int>(FadeChannel::CanFade));
 
     // unset a flag
     fc.removeFlag(FadeChannel::CanFade);
@@ -248,7 +248,7 @@ void FadeChannel_Test::type()
     // set a flag
     QCOMPARE(fc.flags() & FadeChannel::Flashing, 0);
     fc.addFlag(FadeChannel::Flashing);
-    QCOMPARE(fc.flags() & FadeChannel::Flashing, (int)FadeChannel::Flashing);
+    QCOMPARE(fc.flags() & FadeChannel::Flashing, static_cast<int>(FadeChannel::Flashing));
 }
 
 void FadeChannel_Test::start()

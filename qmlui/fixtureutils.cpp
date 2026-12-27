@@ -82,8 +82,8 @@ quint32 FixtureUtils::fixtureItemID(quint32 fid, quint16 headIndex, quint16 link
     Q_ASSERT(linkedIndex < MAX_LINKED_NUMBER);
 
     return (fid << (FIXTURE_HEAD_BITS + FIXTURE_LINKED_BITS)) |
-            ((quint32)headIndex << FIXTURE_LINKED_BITS) |
-            (quint32)linkedIndex;
+            (static_cast<quint32>(headIndex) << FIXTURE_LINKED_BITS) |
+            static_cast<quint32>(linkedIndex);
 }
 
 quint32 FixtureUtils::itemFixtureID(quint32 itemID)
@@ -338,7 +338,7 @@ QPointF FixtureUtils::available2DPosition(Doc *doc, int pointOfView, QRectF fxRe
         break;
     }
 
-    QRectF gridArea(0, 0, (float)gridSize.width() * gridUnits, (float)gridSize.height() * gridUnits);
+    QRectF gridArea(0, 0, static_cast<float>(gridSize.width()) * gridUnits, static_cast<float>(gridSize.height()) * gridUnits);
 
     qreal origWidth = fxRect.width();
     qreal origHeight = fxRect.height();
@@ -453,7 +453,7 @@ QColor FixtureUtils::headColor(Fixture *fixture, int headIndex)
 
     if (white != QLCChannel::invalid() && fixture->channelValueAt(white))
     {
-        float whiteIntensity = (float)fixture->channelValueAt(white) / 255.0;
+        float whiteIntensity = static_cast<float>(fixture->channelValueAt(white)) / 255.0;
         // Additive mixing: white brightens all channels equally
         finalColor.setRedF(qMin(1.0, finalColor.redF() + whiteIntensity));
         finalColor.setGreenF(qMin(1.0, finalColor.greenF() + whiteIntensity));
@@ -462,7 +462,7 @@ QColor FixtureUtils::headColor(Fixture *fixture, int headIndex)
 
     if (amber != QLCChannel::invalid() && fixture->channelValueAt(amber))
     {
-        float amberIntensity = (float)fixture->channelValueAt(amber) / 255.0;
+        float amberIntensity = static_cast<float>(fixture->channelValueAt(amber)) / 255.0;
         // Additive mixing: amber uses upstream's color 0xFFFF7E00 (R=1.0, G=0.49, B=0.0)
         finalColor.setRedF(qMin(1.0, finalColor.redF() + amberIntensity * 1.0));
         finalColor.setGreenF(qMin(1.0, finalColor.greenF() + amberIntensity * 0.49));
@@ -471,7 +471,7 @@ QColor FixtureUtils::headColor(Fixture *fixture, int headIndex)
 
     if (UV != QLCChannel::invalid() && fixture->channelValueAt(UV))
     {
-        float uvIntensity = (float)fixture->channelValueAt(UV) / 255.0;
+        float uvIntensity = static_cast<float>(fixture->channelValueAt(UV)) / 255.0;
         // Additive mixing: UV uses upstream's violet color 0xFF9400D3 (R=0.58, G=0.0, B=0.83)
         finalColor.setRedF(qMin(1.0, finalColor.redF() + uvIntensity * 0.58));
         finalColor.setGreenF(qMin(1.0, finalColor.greenF() + uvIntensity * 0.0));
@@ -480,7 +480,7 @@ QColor FixtureUtils::headColor(Fixture *fixture, int headIndex)
 
     if (cyanIsEmitter && fixture->channelValueAt(cyan))
     {
-        float cyanIntensity = (float)fixture->channelValueAt(cyan) / 255.0;
+        float cyanIntensity = static_cast<float>(fixture->channelValueAt(cyan)) / 255.0;
         // Additive mixing: Cyan adds (R=0.0, G=1.0, B=1.0)
         finalColor.setRedF(qMin(1.0, finalColor.redF() + cyanIntensity * 0.0));
         finalColor.setGreenF(qMin(1.0, finalColor.greenF() + cyanIntensity * 1.0));
@@ -489,7 +489,7 @@ QColor FixtureUtils::headColor(Fixture *fixture, int headIndex)
 
     if (magentaIsEmitter && fixture->channelValueAt(magenta))
     {
-        float magentaIntensity = (float)fixture->channelValueAt(magenta) / 255.0;
+        float magentaIntensity = static_cast<float>(fixture->channelValueAt(magenta)) / 255.0;
         // Additive mixing: Magenta adds (R=1.0, G=0.0, B=1.0)
         finalColor.setRedF(qMin(1.0, finalColor.redF() + magentaIntensity * 1.0));
         finalColor.setGreenF(qMin(1.0, finalColor.greenF() + magentaIntensity * 0.0));
@@ -498,7 +498,7 @@ QColor FixtureUtils::headColor(Fixture *fixture, int headIndex)
 
     if (yellowIsEmitter && fixture->channelValueAt(yellow))
     {
-        float yellowIntensity = (float)fixture->channelValueAt(yellow) / 255.0;
+        float yellowIntensity = static_cast<float>(fixture->channelValueAt(yellow)) / 255.0;
         // Additive mixing: Yellow adds (R=1.0, G=1.0, B=0.0)
         finalColor.setRedF(qMin(1.0, finalColor.redF() + yellowIntensity * 1.0));
         finalColor.setGreenF(qMin(1.0, finalColor.greenF() + yellowIntensity * 1.0));
@@ -507,7 +507,7 @@ QColor FixtureUtils::headColor(Fixture *fixture, int headIndex)
 
     if (lime != QLCChannel::invalid() && fixture->channelValueAt(lime))
     {
-        float limeIntensity = (float)fixture->channelValueAt(lime) / 255.0;
+        float limeIntensity = static_cast<float>(fixture->channelValueAt(lime)) / 255.0;
         // Additive mixing: Lime uses upstream's color 0xFFADFF2F (R=0.68, G=1.0, B=0.18)
         finalColor.setRedF(qMin(1.0, finalColor.redF() + limeIntensity * 0.68));
         finalColor.setGreenF(qMin(1.0, finalColor.greenF() + limeIntensity * 1.0));
@@ -516,7 +516,7 @@ QColor FixtureUtils::headColor(Fixture *fixture, int headIndex)
 
     if (indigo != QLCChannel::invalid() && fixture->channelValueAt(indigo))
     {
-        float indigoIntensity = (float)fixture->channelValueAt(indigo) / 255.0;
+        float indigoIntensity = static_cast<float>(fixture->channelValueAt(indigo)) / 255.0;
         // Additive mixing: Indigo uses upstream's color 0xFF4B0082 (R=0.29, G=0.0, B=0.51)
         finalColor.setRedF(qMin(1.0, finalColor.redF() + indigoIntensity * 0.29));
         finalColor.setGreenF(qMin(1.0, finalColor.greenF() + indigoIntensity * 0.0));
@@ -718,7 +718,7 @@ int FixtureUtils::shutterTimings(const QLCChannel *ch, uchar value, int &highTim
     {
         case QLCCapability::StrobeSlowToFast:
         case QLCCapability::StrobeFastToSlow:
-            freq = qMax(((float)value * MAX_STROBE_FREQ_HZ) / 255.0, MIN_STROBE_FREQ_HZ);
+            freq = qMax((static_cast<float>(value) * MAX_STROBE_FREQ_HZ) / 255.0, MIN_STROBE_FREQ_HZ);
             highTime = qBound(50.0, 500.0 / freq, 200.0);
             lowTime = qMax((1000.0 / freq) - highTime, 0.0);
         break;
@@ -728,7 +728,7 @@ int FixtureUtils::shutterTimings(const QLCChannel *ch, uchar value, int &highTim
         case QLCCapability::RampDownFastToSlow:
         case QLCCapability::PulseSlowToFast:
         case QLCCapability::PulseFastToSlow:
-            freq = qMax(((float)value * MAX_PULSE_FREQ_HZ) / 255.0, MIN_PULSE_FREQ_HZ);
+            freq = qMax((static_cast<float>(value) * MAX_PULSE_FREQ_HZ) / 255.0, MIN_PULSE_FREQ_HZ);
             highTime = qMax(50.0, 1000.0 / freq);
             lowTime = 0;
         break;

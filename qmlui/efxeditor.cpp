@@ -449,7 +449,7 @@ void EFXEditor::addGroup(QVariant reference)
                         {
                             Tardis::instance()->enqueueAction(Tardis::EFXAddFixture, m_efx->id(), QVariant(),
                                                               Tardis::instance()->actionToByteArray(Tardis::EFXAddFixture, m_efx->id(),
-                                                                                                    QVariant::fromValue((void *)ef)));
+                                                                                                    QVariant::fromValue(static_cast<void*>(ef))));
                             listChanged = true;
                         }
                     }
@@ -485,7 +485,7 @@ void EFXEditor::addGroup(QVariant reference)
                     {
                         Tardis::instance()->enqueueAction(Tardis::EFXAddFixture, m_efx->id(), QVariant(),
                                                           Tardis::instance()->actionToByteArray(Tardis::EFXAddFixture, m_efx->id(),
-                                                                                                QVariant::fromValue((void *)ef)));
+                                                                                                QVariant::fromValue(static_cast<void*>(ef))));
                         listChanged = true;
                     }
                 }
@@ -522,7 +522,7 @@ void EFXEditor::addFixture(QVariant reference)
         {
             Tardis::instance()->enqueueAction(Tardis::EFXAddFixture, m_efx->id(), QVariant(),
                                               Tardis::instance()->actionToByteArray(Tardis::EFXAddFixture, m_efx->id(),
-                                                                                    QVariant::fromValue((void *)ef)));
+                                                                                    QVariant::fromValue(static_cast<void*>(ef))));
             count++;
         }
     }
@@ -548,7 +548,7 @@ void EFXEditor::addHead(int fixtureID, int headIndex)
     {
         Tardis::instance()->enqueueAction(Tardis::EFXAddFixture, m_efx->id(), QVariant(),
                                           Tardis::instance()->actionToByteArray(Tardis::EFXAddFixture, m_efx->id(),
-                                                                                QVariant::fromValue((void *)ef)));
+                                                                                QVariant::fromValue(static_cast<void*>(ef))));
         updateFixtureList();
     }
 }
@@ -572,7 +572,7 @@ void EFXEditor::removeHeads(QVariantList heads)
 
         Tardis::instance()->enqueueAction(Tardis::EFXRemoveFixture, m_efx->id(),
                                           Tardis::instance()->actionToByteArray(Tardis::EFXAddFixture, m_efx->id(),
-                                                                                QVariant::fromValue((void *)ef)),
+                                                                                QVariant::fromValue(static_cast<void*>(ef))),
                                           QVariant());
 
         m_efx->removeFixture(ef);

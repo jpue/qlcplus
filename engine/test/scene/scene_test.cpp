@@ -690,9 +690,9 @@ void Scene_Test::writeHTPZeroTicks()
     timer.timerTick();
     ua = doc->inputOutputMap()->claimUniverses();
     ua[0]->processFaders(MasterTimer::tick());
-    QVERIFY(ua[0]->preGMValues()[0] == (char) 255);
-    QVERIFY(ua[0]->preGMValues()[1] == (char) 127);
-    QVERIFY(ua[0]->preGMValues()[2] == (char) 0);
+    QVERIFY(ua[0]->preGMValues()[0] == static_cast<char>(255));
+    QVERIFY(ua[0]->preGMValues()[1] == static_cast<char>(127));
+    QVERIFY(ua[0]->preGMValues()[2] == static_cast<char>(0));
     QVERIFY(s1->stopped() == false);
     doc->inputOutputMap()->releaseUniverses(false);
 
@@ -703,9 +703,9 @@ void Scene_Test::writeHTPZeroTicks()
     QVERIFY(s1->isRunning() == false);
     ua = doc->inputOutputMap()->claimUniverses();
     ua[0]->processFaders(MasterTimer::tick());
-    QVERIFY(ua[0]->preGMValues()[0] == (char) 0);
-    QVERIFY(ua[0]->preGMValues()[1] == (char) 0);
-    QVERIFY(ua[0]->preGMValues()[2] == (char) 0);
+    QVERIFY(ua[0]->preGMValues()[0] == static_cast<char>(0));
+    QVERIFY(ua[0]->preGMValues()[1] == static_cast<char>(0));
+    QVERIFY(ua[0]->preGMValues()[2] == static_cast<char>(0));
     doc->inputOutputMap()->releaseUniverses(false);
 }
 
@@ -738,8 +738,8 @@ void Scene_Test::writeHTPTwoTicks()
 
     timer.timerTick();
     ua = doc->inputOutputMap()->claimUniverses();
-    QVERIFY(ua[0]->preGMValues()[5] == (char) 0);
-    QVERIFY(ua[0]->preGMValues()[0] == (char) 0);
+    QVERIFY(ua[0]->preGMValues()[5] == static_cast<char>(0));
+    QVERIFY(ua[0]->preGMValues()[0] == static_cast<char>(0));
     doc->inputOutputMap()->releaseUniverses(false);
 
     QVERIFY(s1->stopped() == true);
@@ -750,15 +750,15 @@ void Scene_Test::writeHTPTwoTicks()
     QVERIFY(s1->isRunning() == true);
     ua = doc->inputOutputMap()->claimUniverses();
     ua[0]->processFaders(MasterTimer::tick());
-    QVERIFY(ua[0]->preGMValues()[5] == (char) 125);
-    QVERIFY(ua[0]->preGMValues()[0] == (char) 50);
+    QVERIFY(ua[0]->preGMValues()[5] == static_cast<char>(125));
+    QVERIFY(ua[0]->preGMValues()[0] == static_cast<char>(50));
     doc->inputOutputMap()->releaseUniverses(false);
 
     timer.timerTick();
     ua = doc->inputOutputMap()->claimUniverses();
     ua[0]->processFaders(MasterTimer::tick());
-    QVERIFY(ua[0]->preGMValues()[5] == (char) 250);
-    QVERIFY(ua[0]->preGMValues()[0] == (char) 100);
+    QVERIFY(ua[0]->preGMValues()[5] == static_cast<char>(250));
+    QVERIFY(ua[0]->preGMValues()[0] == static_cast<char>(100));
     QVERIFY(s1->stopped() == false);
     doc->inputOutputMap()->releaseUniverses(false);
 
@@ -766,8 +766,8 @@ void Scene_Test::writeHTPTwoTicks()
     timer.timerTick();
     ua = doc->inputOutputMap()->claimUniverses();
     ua[0]->processFaders(MasterTimer::tick());
-    QVERIFY(ua[0]->preGMValues()[5] == (char) 250);
-    QVERIFY(ua[0]->preGMValues()[0] == (char) 100);
+    QVERIFY(ua[0]->preGMValues()[5] == static_cast<char>(250));
+    QVERIFY(ua[0]->preGMValues()[0] == static_cast<char>(100));
     QVERIFY(s1->stopped() == false);
     ua[0]->write(5, 255); // Overridden in the next round
     ua[0]->write(0, 42);  // Not overridden in the next round
@@ -777,8 +777,8 @@ void Scene_Test::writeHTPTwoTicks()
     timer.timerTick();
     ua = doc->inputOutputMap()->claimUniverses();
     ua[0]->processFaders(MasterTimer::tick());
-    QVERIFY(ua[0]->preGMValues()[5] == (char) 250);
-    QVERIFY(ua[0]->preGMValues()[0] == (char) 100);
+    QVERIFY(ua[0]->preGMValues()[5] == static_cast<char>(250));
+    QVERIFY(ua[0]->preGMValues()[0] == static_cast<char>(100));
     QVERIFY(s1->stopped() == false);
     doc->inputOutputMap()->releaseUniverses(false);
 
@@ -787,8 +787,8 @@ void Scene_Test::writeHTPTwoTicks()
     timer.timerTick();
     ua = doc->inputOutputMap()->claimUniverses();
     ua[0]->processFaders(MasterTimer::tick());
-    QVERIFY(ua[0]->preGMValues()[5] == (char) 254);
-    QVERIFY(ua[0]->preGMValues()[0] == (char) 100);
+    QVERIFY(ua[0]->preGMValues()[5] == static_cast<char>(254));
+    QVERIFY(ua[0]->preGMValues()[0] == static_cast<char>(100));
     doc->inputOutputMap()->releaseUniverses(false);
 
     // Write a value when running (no HTP check)
@@ -796,8 +796,8 @@ void Scene_Test::writeHTPTwoTicks()
     timer.timerTick();
     ua = doc->inputOutputMap()->claimUniverses();
     ua[0]->processFaders(MasterTimer::tick());
-    QVERIFY(ua[0]->preGMValues()[5] == (char) 180);
-    QVERIFY(ua[0]->preGMValues()[0] == (char) 100);
+    QVERIFY(ua[0]->preGMValues()[5] == static_cast<char>(180));
+    QVERIFY(ua[0]->preGMValues()[0] == static_cast<char>(100));
     doc->inputOutputMap()->releaseUniverses(false);
 
     s1->stop(FunctionParent::master());
@@ -810,16 +810,16 @@ void Scene_Test::writeHTPTwoTicks()
     // Now, the channels are inside MasterTimer's GenericFader to be zeroed out
     ua = doc->inputOutputMap()->claimUniverses();
     ua[0]->processFaders(MasterTimer::tick());
-    QCOMPARE(ua[0]->preGMValues()[5], (char) 90); // HTP fades out
-    QCOMPARE(ua[0]->preGMValues()[0], (char) 100);  // LTP doesn't
+    QCOMPARE(ua[0]->preGMValues()[5], static_cast<char>(90)); // HTP fades out
+    QCOMPARE(ua[0]->preGMValues()[0], static_cast<char>(100));  // LTP doesn't
     doc->inputOutputMap()->releaseUniverses(false);
 
     // Now, the channels are inside MasterTimer's GenericFader to be zeroed out
     timer.timerTick();
     ua = doc->inputOutputMap()->claimUniverses();
     ua[0]->processFaders(MasterTimer::tick());
-    QVERIFY(ua[0]->preGMValues()[5] == (char) 0);  // HTP fades out
-    QVERIFY(ua[0]->preGMValues()[0] == (char) 100); // LTP doesn't
+    QVERIFY(ua[0]->preGMValues()[5] == static_cast<char>(0));  // HTP fades out
+    QVERIFY(ua[0]->preGMValues()[0] == static_cast<char>(100)); // LTP doesn't
     doc->inputOutputMap()->releaseUniverses(false);
 }
 
@@ -864,20 +864,20 @@ void Scene_Test::writeHTPStopWhilePaused()
 
     s1->start(&timer, FunctionParent::master());
     tickAndRead();
-    QCOMPARE(tickAndRead(), (char) 250);
+    QCOMPARE(tickAndRead(), static_cast<char>(250));
 
     // Pause the Scene (e.g. its parent Show has been paused)
     s1->setPause(true);
-    QCOMPARE(tickAndRead(), (char) 250);
+    QCOMPARE(tickAndRead(), static_cast<char>(250));
 
     // Stop it while paused (e.g. a paused Show is stopped, or restarted
     // from a new cursor position)
     s1->stop(FunctionParent::master());
 
     // The fader must fade out and be removed, not be kept paused forever
-    QCOMPARE(tickAndRead(), (char) 125);
+    QCOMPARE(tickAndRead(), static_cast<char>(125));
     QVERIFY(s1->isRunning() == false);
-    QCOMPARE(tickAndRead(), (char) 0);
+    QCOMPARE(tickAndRead(), static_cast<char>(0));
     tickAndRead();
     QCOMPARE(fadersCount, 0);
 }
@@ -911,8 +911,8 @@ void Scene_Test::writeHTPTwoTicksIntensity()
 
     timer.timerTick();
     ua = doc->inputOutputMap()->claimUniverses();
-    QVERIFY(ua[0]->preGMValues()[5] == (char) 0);
-    QVERIFY(ua[0]->preGMValues()[0] == (char) 0);
+    QVERIFY(ua[0]->preGMValues()[5] == static_cast<char>(0));
+    QVERIFY(ua[0]->preGMValues()[0] == static_cast<char>(0));
     doc->inputOutputMap()->releaseUniverses(false);
 
     s1->adjustAttribute(0.5, Function::Intensity);
@@ -925,8 +925,8 @@ void Scene_Test::writeHTPTwoTicksIntensity()
     QVERIFY(s1->isRunning() == true);
     ua = doc->inputOutputMap()->claimUniverses();
     ua[0]->processFaders(MasterTimer::tick());
-    QVERIFY(ua[0]->preGMValues()[5] == (char) floor((qreal(125) * qreal(0.5)) + 0.5));
-    QVERIFY(ua[0]->preGMValues()[0] == (char) 50); // Intensity affects only HTP channels
+    QVERIFY(ua[0]->preGMValues()[5] == static_cast<char>(floor((qreal(125) * qreal(0.5)) + 0.5)));
+    QVERIFY(ua[0]->preGMValues()[0] == static_cast<char>(50)); // Intensity affects only HTP channels
     doc->inputOutputMap()->releaseUniverses(false);
 
     s1->adjustAttribute(1.0, Function::Intensity);
@@ -934,8 +934,8 @@ void Scene_Test::writeHTPTwoTicksIntensity()
     timer.timerTick();
     ua = doc->inputOutputMap()->claimUniverses();
     ua[0]->processFaders(MasterTimer::tick());
-    QVERIFY(ua[0]->preGMValues()[5] == (char) 250);
-    QVERIFY(ua[0]->preGMValues()[0] == (char) 100);
+    QVERIFY(ua[0]->preGMValues()[5] == static_cast<char>(250));
+    QVERIFY(ua[0]->preGMValues()[0] == static_cast<char>(100));
     QVERIFY(s1->stopped() == false);
     doc->inputOutputMap()->releaseUniverses(false);
 
@@ -945,8 +945,8 @@ void Scene_Test::writeHTPTwoTicksIntensity()
     timer.timerTick();
     ua = doc->inputOutputMap()->claimUniverses();
     ua[0]->processFaders(MasterTimer::tick());
-    QVERIFY(ua[0]->preGMValues()[5] == (char) floor((qreal(250) * qreal(0.2)) + 0.5));
-    QVERIFY(ua[0]->preGMValues()[0] == (char) 100);
+    QVERIFY(ua[0]->preGMValues()[5] == static_cast<char>(floor((qreal(250) * qreal(0.2)) + 0.5)));
+    QVERIFY(ua[0]->preGMValues()[0] == static_cast<char>(100));
     QVERIFY(s1->stopped() == false);
     ua[0]->write(5, 255); // Overridden in the next round
     ua[0]->write(0, 42);  // Not overridden in the next round
@@ -956,8 +956,8 @@ void Scene_Test::writeHTPTwoTicksIntensity()
     timer.timerTick();
     ua = doc->inputOutputMap()->claimUniverses();
     ua[0]->processFaders(MasterTimer::tick());
-    QVERIFY(ua[0]->preGMValues()[5] == (char) floor((qreal(250) * qreal(0.2)) + 0.5));
-    QVERIFY(ua[0]->preGMValues()[0] == (char) 100);
+    QVERIFY(ua[0]->preGMValues()[5] == static_cast<char>(floor((qreal(250) * qreal(0.2)) + 0.5)));
+    QVERIFY(ua[0]->preGMValues()[0] == static_cast<char>(100));
     QVERIFY(s1->stopped() == false);
     doc->inputOutputMap()->releaseUniverses(false);
 
@@ -971,16 +971,16 @@ void Scene_Test::writeHTPTwoTicksIntensity()
     // Now, the channels are inside MasterTimer's GenericFader to be zeroed out
     ua = doc->inputOutputMap()->claimUniverses();
     ua[0]->processFaders(MasterTimer::tick());
-    QVERIFY(ua[0]->preGMValues()[5] == (char) floor((qreal(125) * qreal(0.2)) + 0.5)); // HTP fades out
-    QVERIFY(ua[0]->preGMValues()[0] == (char) 100);  // LTP doesn't
+    QVERIFY(ua[0]->preGMValues()[5] == static_cast<char>(floor((qreal(125) * qreal(0.2)) + 0.5))); // HTP fades out
+    QVERIFY(ua[0]->preGMValues()[0] == static_cast<char>(100));  // LTP doesn't
     doc->inputOutputMap()->releaseUniverses(false);
 
     // Now, the channels are inside MasterTimer's GenericFader to be zeroed out
     timer.timerTick();
     ua = doc->inputOutputMap()->claimUniverses();
     ua[0]->processFaders(MasterTimer::tick());
-    QVERIFY(ua[0]->preGMValues()[5] == (char) 0);  // HTP fades out
-    QVERIFY(ua[0]->preGMValues()[0] == (char) 100); // LTP doesn't
+    QVERIFY(ua[0]->preGMValues()[5] == static_cast<char>(0));  // HTP fades out
+    QVERIFY(ua[0]->preGMValues()[0] == static_cast<char>(100)); // LTP doesn't
     doc->inputOutputMap()->releaseUniverses(false);
 }
 
@@ -1019,17 +1019,17 @@ void Scene_Test::writeLTPReady()
     timer.timerTick();
     ua = doc->inputOutputMap()->claimUniverses();
     ua[0]->processFaders(MasterTimer::tick());
-    QVERIFY(ua[0]->preGMValues()[0] == (char) 125);
-    QVERIFY(ua[0]->preGMValues()[1] == (char) 100);
-    QVERIFY(ua[0]->preGMValues()[2] == (char) 50);
+    QVERIFY(ua[0]->preGMValues()[0] == static_cast<char>(125));
+    QVERIFY(ua[0]->preGMValues()[1] == static_cast<char>(100));
+    QVERIFY(ua[0]->preGMValues()[2] == static_cast<char>(50));
     doc->inputOutputMap()->releaseUniverses(false);
 
     timer.timerTick();
     ua = doc->inputOutputMap()->claimUniverses();
     ua[0]->processFaders(MasterTimer::tick());
-    QVERIFY(ua[0]->preGMValues()[0] == (char) 250);
-    QVERIFY(ua[0]->preGMValues()[1] == (char) 200);
-    QVERIFY(ua[0]->preGMValues()[2] == (char) 100);
+    QVERIFY(ua[0]->preGMValues()[0] == static_cast<char>(250));
+    QVERIFY(ua[0]->preGMValues()[1] == static_cast<char>(200));
+    QVERIFY(ua[0]->preGMValues()[2] == static_cast<char>(100));
     doc->inputOutputMap()->releaseUniverses(false);
 
     QVERIFY(s1->stopped() == false);
@@ -1039,9 +1039,9 @@ void Scene_Test::writeLTPReady()
     timer.timerTick();
     ua = doc->inputOutputMap()->claimUniverses();
     ua[0]->processFaders(MasterTimer::tick());
-    QVERIFY(ua[0]->preGMValues()[0] == (char) 250);
-    QVERIFY(ua[0]->preGMValues()[1] == (char) 200);
-    QVERIFY(ua[0]->preGMValues()[2] == (char) 100);
+    QVERIFY(ua[0]->preGMValues()[0] == static_cast<char>(250));
+    QVERIFY(ua[0]->preGMValues()[1] == static_cast<char>(200));
+    QVERIFY(ua[0]->preGMValues()[2] == static_cast<char>(100));
     doc->inputOutputMap()->releaseUniverses(false);
 
     QVERIFY(s1->stopped() == false);

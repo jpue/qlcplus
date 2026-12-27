@@ -981,7 +981,7 @@ void Chaser_Test::writeLTP()
         QVERIFY(s2->isRunning() == false);
         ua = m_doc->inputOutputMap()->claimUniverses();
         ua[0]->processFaders(MasterTimer::tick());
-        QVERIFY(ua[0]->preGMValues()[0] == (char)20);
+        QVERIFY(ua[0]->preGMValues()[0] == static_cast<char>(20));
         m_doc->inputOutputMap()->releaseUniverses(false);
     }
 
@@ -995,7 +995,7 @@ void Chaser_Test::writeLTP()
         QVERIFY(s2->isRunning() == true);
         ua = m_doc->inputOutputMap()->claimUniverses();
         ua[0]->processFaders(MasterTimer::tick());
-        QVERIFY(ua[0]->preGMValues()[0] == (char)142);
+        QVERIFY(ua[0]->preGMValues()[0] == static_cast<char>(142));
         m_doc->inputOutputMap()->releaseUniverses(false);
     }
 
@@ -1009,7 +1009,7 @@ void Chaser_Test::writeLTP()
         QVERIFY(s2->isRunning() == false);
         ua = m_doc->inputOutputMap()->claimUniverses();
         ua[0]->processFaders(MasterTimer::tick());
-        QVERIFY(ua[0]->preGMValues()[0] == (char)20);
+        QVERIFY(ua[0]->preGMValues()[0] == static_cast<char>(20));
         m_doc->inputOutputMap()->releaseUniverses(false);
     }
 }

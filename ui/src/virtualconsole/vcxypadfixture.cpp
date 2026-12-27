@@ -565,17 +565,17 @@ void VCXYPadFixture::readDMX(const QByteArray& universeData, qreal & xmul, qreal
     qreal x = 0;
     qreal y = 0;
 
-    if (m_xMSB + m_fixtureAddress < (quint32)universeData.size())
-        x = (uchar)universeData.at(m_xMSB + m_fixtureAddress) * 256;
-    if (m_yMSB + m_fixtureAddress < (quint32)universeData.size())
-        y = (uchar)universeData.at(m_yMSB + m_fixtureAddress) * 256;
+    if (m_xMSB + m_fixtureAddress < static_cast<quint32>(universeData.size()))
+        x = static_cast<uchar>(universeData.at(m_xMSB + m_fixtureAddress)) * 256;
+    if (m_yMSB + m_fixtureAddress < static_cast<quint32>(universeData.size()))
+        y = static_cast<uchar>(universeData.at(m_yMSB + m_fixtureAddress)) * 256;
 
     if (m_xLSB != QLCChannel::invalid() && m_yLSB != QLCChannel::invalid())
     {
-        if (m_xLSB + m_fixtureAddress < (quint32)universeData.size())
-            x += (uchar)universeData.at(m_xLSB + m_fixtureAddress);
-        if (m_yLSB + m_fixtureAddress < (quint32)universeData.size())
-            y += (uchar)universeData.at(m_yLSB + m_fixtureAddress);
+        if (m_xLSB + m_fixtureAddress < static_cast<quint32>(universeData.size()))
+            x += static_cast<uchar>(universeData.at(m_xLSB + m_fixtureAddress));
+        if (m_yLSB + m_fixtureAddress < static_cast<quint32>(universeData.size()))
+            y += static_cast<uchar>(universeData.at(m_yLSB + m_fixtureAddress));
     }
 
     if (m_xRange == 0 || m_yRange == 0)

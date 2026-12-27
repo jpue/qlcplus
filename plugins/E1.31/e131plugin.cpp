@@ -104,7 +104,7 @@ bool E131Plugin::requestLine(quint32 line)
 {
     int retryCount = 0;
 
-    while (line >= (quint32)m_IOmapping.length())
+    while (line >= static_cast<quint32>(m_IOmapping.length()))
     {
         qDebug() << "[E1.31] cannot open line" << line << "(available:" << m_IOmapping.length() << ")";
         if (m_ifaceWaitTime)
@@ -136,7 +136,7 @@ QStringList E131Plugin::outputs()
 
 QString E131Plugin::outputInfo(quint32 output)
 {
-    if (output >= (quint32)m_IOmapping.length())
+    if (output >= static_cast<quint32>(m_IOmapping.length()))
         return QString();
 
     QString str;
@@ -186,7 +186,7 @@ bool E131Plugin::openOutput(quint32 output, quint32 universe)
 
 void E131Plugin::closeOutput(quint32 output, quint32 universe)
 {
-    if (output >= (quint32)m_IOmapping.length())
+    if (output >= static_cast<quint32>(m_IOmapping.length()))
         return;
 
     removeFromMap(output, universe, Output);
@@ -206,7 +206,7 @@ void E131Plugin::writeUniverse(quint32 universe, quint32 output, const QByteArra
 {
     Q_UNUSED(dataChanged)
 
-    if (output >= (quint32)m_IOmapping.count())
+    if (output >= static_cast<quint32>(m_IOmapping.count()))
         return;
 
     E131Controller *controller = m_IOmapping[output].controller;
@@ -255,7 +255,7 @@ bool E131Plugin::openInput(quint32 input, quint32 universe)
 
 void E131Plugin::closeInput(quint32 input, quint32 universe)
 {
-    if (input >= (quint32)m_IOmapping.length())
+    if (input >= static_cast<quint32>(m_IOmapping.length()))
         return;
 
     removeFromMap(input, universe, Input);
@@ -275,7 +275,7 @@ QString E131Plugin::inputInfo(quint32 input)
 {
     init();
 
-    if (input >= (quint32)m_IOmapping.length())
+    if (input >= static_cast<quint32>(m_IOmapping.length()))
         return QString();
 
     QString str;
@@ -316,7 +316,7 @@ bool E131Plugin::canConfigure() const
 void E131Plugin::setParameter(quint32 universe, quint32 line, Capability type,
                               QString name, QVariant value)
 {
-    if (line >= (quint32)m_IOmapping.length())
+    if (line >= static_cast<quint32>(m_IOmapping.length()))
         return;
 
     E131Controller *controller = m_IOmapping.at(line).controller;

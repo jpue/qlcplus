@@ -411,7 +411,7 @@ bool SimpleDesk::isChannelOverridden(uint address) const
 
 void SimpleDesk::setAbsoluteChannelValue(uint address, uchar value)
 {
-    if (address >= ((uint)m_doc->inputOutputMap()->universesCount() * 512))
+    if (address >= (static_cast<uint>(m_doc->inputOutputMap()->universesCount()) * 512))
         return;
 
     m_engine->setValue(address, value);
@@ -567,7 +567,7 @@ void SimpleDesk::initSliderView(bool fullMode)
         int c = 0;
         foreach (Fixture *fixture, m_doc->fixtures())
         {
-            if (fixture->universe() != (quint32)m_universesCombo->currentIndex())
+            if (fixture->universe() != static_cast<quint32>(m_universesCombo->currentIndex()))
                 continue;
             FixtureConsole* console = NULL;
             if (c%2 == 0)
@@ -588,7 +588,7 @@ void SimpleDesk::initSliderView(bool fullMode)
                 }
                 else
                 {
-                    SceneValue scv(fixture->id(), i, (uchar)fxValues.at(i));
+                    SceneValue scv(fixture->id(), i, static_cast<uchar>(fxValues.at(i)));
                     console->setSceneValue(scv);
                 }
             }
@@ -935,7 +935,7 @@ void SimpleDesk::slotUniverseSliderValueChanged(quint32 fid, quint32 chan, uchar
             m_engine->hasChannel(chanAbsAddr) == false)
         {
             quint32 chanAddr = (chanAbsAddr & 0x01FF) - ((m_universePageSpin->value() - 1) * m_channelsPerPage);
-            if (chanAddr < (quint32)m_universeSliders.count())
+            if (chanAddr < static_cast<quint32>(m_universeSliders.count()))
             {
                 ConsoleChannel *chan = m_universeSliders.at(chanAddr);
                 chan->setChannelStyleSheet(ssOverride);
@@ -976,7 +976,7 @@ void SimpleDesk::slotUniverseWritten(quint32 idx, const QByteArray& universeData
     if (isVisible() == false)
         return;
 
-    if (idx != (quint32)m_currentUniverse)
+    if (idx != static_cast<quint32>(m_currentUniverse))
         return;
 
     //qDebug() << "SIMPLE DESK UNIVERSE WRITTEN" << idx;
@@ -986,9 +986,9 @@ void SimpleDesk::slotUniverseWritten(quint32 idx, const QByteArray& universeData
         quint32 start = (m_universePageSpin->value() - 1) * m_channelsPerPage;
 
         // update current page sliders
-        for (quint32 i = start; i < start + (quint32)m_channelsPerPage; i++)
+        for (quint32 i = start; i < start + static_cast<quint32>(m_channelsPerPage); i++)
         {
-            if (i >= (quint32)universeData.length())
+            if (i >= static_cast<quint32>(universeData.length()))
                 break;
 
             quint32 absAddr = i + (idx << 9);
@@ -1027,7 +1027,7 @@ void SimpleDesk::slotUniverseWritten(quint32 idx, const QByteArray& universeData
                 quint32 startAddr = fixture->address();
                 for (quint32 c = 0; c < fixture->channels(); c++)
                 {
-                    if (startAddr + c >= (quint32)universeData.length())
+                    if (startAddr + c >= static_cast<quint32>(universeData.length()))
                         break;
 
                     if (m_engine->hasChannel((startAddr + c) + (idx << 9)) == true)
@@ -1182,7 +1182,7 @@ void SimpleDesk::slotGroupValueChanged(quint32 groupID, uchar value)
         // Update sliders on screen
         if (m_viewModeButton->isChecked() == false)
         {
-            if (fixture->universe() == (quint32)m_currentUniverse &&
+            if (fixture->universe() == static_cast<quint32>(m_currentUniverse) &&
                 absAddr >= start &&
                 absAddr < start + m_channelsPerPage)
             {
@@ -1326,7 +1326,7 @@ void SimpleDesk::updateSpeedDials()
         m_speedDials->setWindowTitle(cue.name());
         m_speedDials->setFadeInSpeed(cue.fadeInSpeed());
         m_speedDials->setFadeOutSpeed(cue.fadeOutSpeed());
-        if ((int)cue.duration() < 0)
+        if (static_cast<int>(cue.duration()) < 0)
             m_speedDials->setDuration(cue.duration());
         else
             m_speedDials->setDuration(cue.duration() - cue.fadeInSpeed() - cue.fadeOutSpeed());
@@ -1686,7 +1686,7 @@ void SimpleDesk::resizeEvent(QResizeEvent *ev)
             //qDebug() << "Old channels per page:" << currChannels << ", new value:" << m_channelsPerPage;
             if (m_channelsPerPage != currChannels)
             {
-                int slidersDiff = (int)currChannels - (int)m_channelsPerPage;
+                const int slidersDiff = static_cast<int>(currChannels) - static_cast<int>(m_channelsPerPage);
                 if (slidersDiff < 0)
                 {
                     for (int a = 0; a < -slidersDiff; a++)
@@ -1728,7 +1728,7 @@ void SimpleDesk::resizeEvent(QResizeEvent *ev)
 
     if (currPlayback != m_playbacksPerPage)
     {
-        int pbDiff = (int)currPlayback - (int)m_playbacksPerPage;
+        int pbDiff = static_cast<int>(currPlayback) - static_cast<int>(m_playbacksPerPage);
         if (pbDiff < 0)
         {
             for (int a = 0; a < -pbDiff; a++)

@@ -788,7 +788,7 @@ QKeySequence VCWidget::stripKeySequence(const QKeySequence& seq)
        CTRL is now the tap modifier, it must be stripped away. */
 #if QT_VERSION < QT_VERSION_CHECK(6, 0, 0)
     int keys[4] = { 0, 0, 0, 0 };
-    for (int i = 0; i < (int)seq.count() && i < 4; i++)
+    for (int i = 0; i < static_cast<int>(seq.count()) && i < 4; i++)
     {
         if ((seq[i] & Qt::ControlModifier) != 0)
             keys[i] = seq[i] & (~Qt::ControlModifier);
@@ -798,7 +798,7 @@ QKeySequence VCWidget::stripKeySequence(const QKeySequence& seq)
 #else
     QKeyCombination keys[4] = { Qt::Key_unknown, QKeyCombination::fromCombined(0),
                                QKeyCombination::fromCombined(0), QKeyCombination::fromCombined(0)};
-    for (int i = 0; i < (int)seq.count() && i < 4; i++)
+    for (int i = 0; i < static_cast<int>(seq.count()) && i < 4; i++)
     {
         if ((seq[i].toCombined() & Qt::ControlModifier) != 0)
             keys[i] = keys[i].fromCombined(seq[i].toCombined() & (~Qt::ControlModifier));

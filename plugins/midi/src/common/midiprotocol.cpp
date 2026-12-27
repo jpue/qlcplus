@@ -1,4 +1,4 @@
-﻿/*
+/*
   Q Light Controller
   midiprotocol.cpp
 
@@ -88,7 +88,7 @@ bool QLCMIDIProtocol::midiToInput(uchar cmd, uchar data1, uchar data2,
 
     // in OMNI mode, bitmask the MIDI channel in the 4 MSB bits
     if (midiChannel == MAX_MIDI_CHANNELS)
-        *channel = ((quint32)midi_ch << 12) | *channel;
+        *channel = (static_cast<quint32>(midi_ch) << 12) | *channel;
 
     return true;
 }

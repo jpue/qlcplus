@@ -132,9 +132,9 @@ void GenericFader_Test::writeZeroFade()
     fc.setFadeTime(0);
 
     fader->add(fc);
-    QCOMPARE(ua[0]->preGMValues()[15], (char) 0);
+    QCOMPARE(ua[0]->preGMValues()[15], static_cast<char>(0));
     fader->write(ua[0], MasterTimer::tick());
-    QCOMPARE(ua[0]->preGMValues()[15], (char) 255);
+    QCOMPARE(ua[0]->preGMValues()[15], static_cast<char>(255));
 }
 
 void GenericFader_Test::writeLoop()
@@ -148,7 +148,7 @@ void GenericFader_Test::writeLoop()
     fc.setFadeTime(1000);
     fader->add(fc);
 
-    QCOMPARE(ua[0]->preGMValues()[15], (char) 0);
+    QCOMPARE(ua[0]->preGMValues()[15], static_cast<char>(0));
 
     int expected = 0;
     for (int i = MasterTimer::tick(); i <= 1000; i += MasterTimer::tick())
@@ -174,13 +174,13 @@ void GenericFader_Test::fadeOutWhilePaused()
     fader->add(fc);
 
     fader->write(ua[0], MasterTimer::tick());
-    QCOMPARE(ua[0]->preGMValues()[15], (char) 250);
+    QCOMPARE(ua[0]->preGMValues()[15], static_cast<char>(250));
 
     // A paused fader holds its values
     fader->setPaused(true);
     ua[0]->zeroIntensityChannels();
     fader->write(ua[0], MasterTimer::tick());
-    QCOMPARE(ua[0]->preGMValues()[15], (char) 250);
+    QCOMPARE(ua[0]->preGMValues()[15], static_cast<char>(250));
 
     // Fading out must resume it, or it would never complete
     fader->setFadeOut(true, MasterTimer::tick() * 2);
@@ -188,11 +188,11 @@ void GenericFader_Test::fadeOutWhilePaused()
 
     ua[0]->zeroIntensityChannels();
     fader->write(ua[0], MasterTimer::tick());
-    QCOMPARE(ua[0]->preGMValues()[15], (char) 125);
+    QCOMPARE(ua[0]->preGMValues()[15], static_cast<char>(125));
 
     ua[0]->zeroIntensityChannels();
     fader->write(ua[0], MasterTimer::tick());
-    QCOMPARE(ua[0]->preGMValues()[15], (char) 0);
+    QCOMPARE(ua[0]->preGMValues()[15], static_cast<char>(0));
     QCOMPARE(fader->m_channels.count(), 0);
     QVERIFY(fader->deleteRequested() == true);
 }

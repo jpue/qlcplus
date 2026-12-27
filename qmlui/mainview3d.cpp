@@ -380,7 +380,7 @@ void MainView3D::setUniverseFilter(quint32 universeFilter)
             continue;
 
         bool visible = (universeFilter == Universe::invalid() ||
-                        fixture->universe() == (quint32)universeFilter);
+                        fixture->universe() == static_cast<quint32>(universeFilter));
 
         meshRef->m_rootItem->setProperty("enabled", visible);
         // the selection box is created later than the root item, in initializeFixture()

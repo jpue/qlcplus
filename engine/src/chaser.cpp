@@ -234,16 +234,16 @@ void Chaser::setTotalDuration(quint32 msec)
     {
         // scale all the Chaser steps to resize
         // to the desired duration
-        double dtDuration = (double)totalDuration();
+        double dtDuration = static_cast<double>(totalDuration());
         for (int i = 0; i < m_steps.count(); i++)
         {
             uint origDuration = m_steps[i].duration;
-            m_steps[i].duration = ((double)m_steps[i].duration * msec) / dtDuration;
+            m_steps[i].duration = (static_cast<double>(m_steps[i].duration) * msec) / dtDuration;
             if (m_steps[i].hold)
-                m_steps[i].hold = ((double)m_steps[i].hold * (double)m_steps[i].duration) / (double)origDuration;
+                m_steps[i].hold = (static_cast<double>(m_steps[i].hold) * static_cast<double>(m_steps[i].duration)) / static_cast<double>(origDuration);
             m_steps[i].fadeIn = m_steps[i].duration - m_steps[i].hold;
             if (m_steps[i].fadeOut)
-                m_steps[i].fadeOut = ((double)m_steps[i].fadeOut * (double)m_steps[i].duration) / (double)origDuration;
+                m_steps[i].fadeOut = (static_cast<double>(m_steps[i].fadeOut) * static_cast<double>(m_steps[i].duration)) / static_cast<double>(origDuration);
         }
     }
     emit changed(this->id());

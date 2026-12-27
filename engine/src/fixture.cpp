@@ -213,7 +213,7 @@ void Fixture::setChannels(quint32 channels)
     }
     else
     {
-        if ((quint32)m_fixtureMode->channels().size() != channels)
+        if (static_cast<quint32>(m_fixtureMode->channels().size()) != channels)
         {
             QLCFixtureDef *fixtureDef = genericDimmerDef(channels);
             QLCFixtureMode *fixtureMode = genericDimmerMode(fixtureDef, channels);
@@ -538,7 +538,7 @@ QList<SceneValue> Fixture::zoomToValues(float degrees, bool isRelative)
 
 void Fixture::setExcludeFadeChannels(QList<int> indices)
 {
-    if (indices.count() > (int)channels())
+    if (indices.count() > static_cast<int>(channels()))
         return;
 
     m_excludeFadeIndices = indices;
@@ -572,7 +572,7 @@ bool Fixture::channelCanFade(int index) const
 
 void Fixture::setForcedHTPChannels(QList<int> indices)
 {
-    if (indices.count() > (int)channels())
+    if (indices.count() > static_cast<int>(channels()))
         return;
     m_forcedHTPIndices = indices;
     // cross check: if a channel is forced HTP it must be removed from
@@ -588,7 +588,7 @@ QList<int> Fixture::forcedHTPChannels()
 
 void Fixture::setForcedLTPChannels(QList<int> indices)
 {
-    if (indices.count() > (int)channels())
+    if (indices.count() > static_cast<int>(channels()))
         return;
     m_forcedLTPIndices = indices;
     // cross check: if a channel is forced LTP it must be removed from
@@ -676,7 +676,7 @@ bool Fixture::setChannelValues(const QByteArray &values)
     if (addr >= values.size())
         return false;
 
-    const int chNum = qMin(values.size() - addr, (int)channels());
+    const int chNum = qMin(values.size() - addr, static_cast<int>(channels()));
     bool changed = false;
 
     // Most of the times there are no changes,
@@ -708,7 +708,7 @@ uchar Fixture::channelValueAt(int idx)
 {
     QMutexLocker locker(&m_channelsInfoMutex);
     if (idx >= 0 && idx < m_values.length())
-        return (uchar)m_values.at(idx);
+        return static_cast<uchar>(m_values.at(idx));
     return 0;
 }
 
@@ -809,7 +809,7 @@ void Fixture::setFixtureDefinition(QLCFixtureDef* fixtureDef,
             // initialize values with previous values if possible, otherwise defaults
             uchar value = channel->defaultValue();
             if (i < prevValues.size())
-                value = (uchar)prevValues.at(i);
+                value = static_cast<uchar>(prevValues.at(i));
             newValues.append(value);
 
             // look for aliases

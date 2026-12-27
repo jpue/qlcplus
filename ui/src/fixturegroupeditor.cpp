@@ -234,7 +234,7 @@ void FixtureGroupEditor::slotResized()
     disconnect(m_table, SIGNAL(cellChanged(int,int)),
                this, SLOT(slotCellChanged(int,int)));
 
-    float cellWidth = (float)(m_table->columnWidth(0) - m_table->iconSize().width());
+    float cellWidth = static_cast<float>(m_table->columnWidth(0) - m_table->iconSize().width());
     QFont font = m_table->font();
     QFontMetrics fm(font);
     float pSizeF = font.pointSizeF();
@@ -248,9 +248,9 @@ void FixtureGroupEditor::slotResized()
             {
                 QFont scaledFont = font;
 #if (QT_VERSION < QT_VERSION_CHECK(5, 11, 0))
-                float baseWidth  = (float)fm.width(item->text());
+                const float baseWidth  = static_cast<float>(fm.width(item->text()));
 #else
-                float baseWidth  = (float)fm.horizontalAdvance(item->text());
+                const float baseWidth  = static_cast<float>(fm.horizontalAdvance(item->text()));
 #endif
                 float factor = cellWidth / baseWidth;
                 if (factor != 1)

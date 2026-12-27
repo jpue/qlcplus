@@ -484,7 +484,7 @@ QByteArray Tardis::actionToByteArray(int code, quint32 objID, QVariant data)
         case EFXRemoveFixture:
         {
             // EFXFixture reference is stored on data, so let's C-cast the QVariant value
-            EFXFixture *fixture = (EFXFixture *)data.value<void *>();
+            EFXFixture *fixture = static_cast<EFXFixture *>(data.value<void *>());
             fixture->saveXML(&xmlWriter);
         }
         break;

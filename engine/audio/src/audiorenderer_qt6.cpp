@@ -151,7 +151,7 @@ qint64 AudioRendererQt6::writeAudio(unsigned char *data, qint64 maxSize)
     if (toWrite <= 0)
         return 0;
 
-    qint64 written = m_output->write((const char *)data, toWrite);
+    const qint64 written = m_output->write(reinterpret_cast<const char*>(data), toWrite);
 
     if (written != toWrite)
         qDebug() << "[writeAudio] expected to write" << toWrite << "but wrote" << written;

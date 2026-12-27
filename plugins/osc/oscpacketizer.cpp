@@ -46,14 +46,14 @@ void OSCPacketizer::setupOSCDmx(QByteArray &data, quint32 universe, quint32 chan
         data.append(QByteArray(zeroNumber, 0x00));
 
     data.append(",f");
-    data.append((char)0x00);
-    data.append((char)0x00);
+    data.append(static_cast<char>(0x00));
+    data.append(static_cast<char>(0x00));
     // Output value
-    float fVal = (float)value / 255.f;
-    data.append(*(((char *)&fVal) + 3));
-    data.append(*(((char *)&fVal) + 2));
-    data.append(*(((char *)&fVal) + 1));
-    data.append(*(((char *)&fVal) + 0));
+    const float fVal = static_cast<float>(value) / 255.f;
+    data.append(*((reinterpret_cast<const char*>(&fVal)) + 3));
+    data.append(*((reinterpret_cast<const char*>(&fVal)) + 2));
+    data.append(*((reinterpret_cast<const char*>(&fVal)) + 1));
+    data.append(*((reinterpret_cast<const char*>(&fVal)) + 0));
 }
 
 void OSCPacketizer::setupOSCGeneric(QByteArray &data, QString &path, QString types, QByteArray &values)
@@ -82,12 +82,12 @@ void OSCPacketizer::setupOSCGeneric(QByteArray &data, QString &path, QString typ
     {
         if (types.at(i) == 'f')
         {
-            uchar val = (uchar)values.at(i);
-            float fVal = (float)val / 255.f;
-            data.append(*(((char *)&fVal) + 3));
-            data.append(*(((char *)&fVal) + 2));
-            data.append(*(((char *)&fVal) + 1));
-            data.append(*(((char *)&fVal) + 0));
+            const uchar val = static_cast<uchar>(values.at(i));
+            const float fVal = static_cast<float>(val) / 255.f;
+            data.append(*((reinterpret_cast<const char*>(&fVal)) + 3));
+            data.append(*((reinterpret_cast<const char*>(&fVal)) + 2));
+            data.append(*((reinterpret_cast<const char*>(&fVal)) + 1));
+            data.append(*((reinterpret_cast<const char*>(&fVal)) + 0));
         }
     }
 }
@@ -147,15 +147,15 @@ bool OSCPacketizer::parseMessage(QByteArray const& data, QString& path, QByteArr
                     break;
                 quint32 iVal;
 
-                *((uchar*)(&iVal) + 3) = data.at(currPos);
-                *((uchar*)(&iVal) + 2) = data.at(currPos + 1);
-                *((uchar*)(&iVal) + 1) = data.at(currPos + 2);
-                *((uchar*)(&iVal) + 0) = data.at(currPos + 3);
+                *(reinterpret_cast<uchar*>(&iVal) + 3) = data.at(currPos);
+                *(reinterpret_cast<uchar*>(&iVal) + 2) = data.at(currPos + 1);
+                *(reinterpret_cast<uchar*>(&iVal) + 1) = data.at(currPos + 2);
+                *(reinterpret_cast<uchar*>(&iVal) + 0) = data.at(currPos + 3);
 
                 if (iVal < 256)
-                    values.append((char)iVal);
+                    values.append(static_cast<char>(iVal));
                 else
-                    values.append((char)(iVal / 0xFFFFFF));
+                    values.append(static_cast<char>(iVal / 0xFFFFFF));
 
                 qDebug() << "[OSC] iVal:" << iVal;
                 currPos += 4;
@@ -167,12 +167,12 @@ bool OSCPacketizer::parseMessage(QByteArray const& data, QString& path, QByteArr
                     break;
                 float fVal;
 
-                *((uchar*)(&fVal) + 3) = data.at(currPos);
-                *((uchar*)(&fVal) + 2) = data.at(currPos + 1);
-                *((uchar*)(&fVal) + 1) = data.at(currPos + 2);
-                *((uchar*)(&fVal) + 0) = data.at(currPos + 3);
+                *(reinterpret_cast<uchar*>(&fVal) + 3) = data.at(currPos);
+                *(reinterpret_cast<uchar*>(&fVal) + 2) = data.at(currPos + 1);
+                *(reinterpret_cast<uchar*>(&fVal) + 1) = data.at(currPos + 2);
+                *(reinterpret_cast<uchar*>(&fVal) + 0) = data.at(currPos + 3);
 
-                values.append((char)(255.0 * fVal));
+                values.append(static_cast<char>(255.0 * fVal));
 
                 qDebug() << "[OSC] fVal:" << fVal;
 
@@ -185,16 +185,16 @@ bool OSCPacketizer::parseMessage(QByteArray const& data, QString& path, QByteArr
                     break;
 
                 double dVal;
-                *((uchar*)(&dVal) + 7) = data.at(currPos);
-                *((uchar*)(&dVal) + 6) = data.at(currPos + 1);
-                *((uchar*)(&dVal) + 5) = data.at(currPos + 2);
-                *((uchar*)(&dVal) + 4) = data.at(currPos + 3);
-                *((uchar*)(&dVal) + 3) = data.at(currPos + 4);
-                *((uchar*)(&dVal) + 2) = data.at(currPos + 5);
-                *((uchar*)(&dVal) + 1) = data.at(currPos + 6);
-                *((uchar*)(&dVal) + 0) = data.at(currPos + 7);
+                *(reinterpret_cast<uchar*>(&dVal) + 7) = data.at(currPos);
+                *(reinterpret_cast<uchar*>(&dVal) + 6) = data.at(currPos + 1);
+                *(reinterpret_cast<uchar*>(&dVal) + 5) = data.at(currPos + 2);
+                *(reinterpret_cast<uchar*>(&dVal) + 4) = data.at(currPos + 3);
+                *(reinterpret_cast<uchar*>(&dVal) + 3) = data.at(currPos + 4);
+                *(reinterpret_cast<uchar*>(&dVal) + 2) = data.at(currPos + 5);
+                *(reinterpret_cast<uchar*>(&dVal) + 1) = data.at(currPos + 6);
+                *(reinterpret_cast<uchar*>(&dVal) + 0) = data.at(currPos + 7);
 
-                values.append((char)(255.0 * dVal));
+                values.append(static_cast<char>(255.0 * dVal));
 
                 qDebug() << "[OSC] dVal:" << dVal;
                 currPos += 8;
@@ -254,7 +254,7 @@ QList<QPair<QString, QByteArray> > OSCPacketizer::parsePacket(QByteArray const& 
                 qDebug() << "[OSC] Bundle message size:" << msgSize;
                 bufPos += 4;
 
-                if (data.size() >= bufPos + (int)msgSize)
+                if (data.size() >= bufPos + static_cast<int>(msgSize))
                 {
                     QByteArray msgData = data.mid(bufPos, msgSize);
                     if (parseMessage(msgData, path, values) == true)

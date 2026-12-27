@@ -609,7 +609,7 @@ void SimpleDesk::writeDMX(MasterTimer *timer, QList<Universe *> ua)
             if (command.first == ResetUniverse)
             {
                 quint32 universe = command.second;
-                if (universe >= (quint32)ua.count())
+                if (universe >= static_cast<quint32>(ua.count()))
                     continue;
 
                 ua[universe]->reset(0, 512);

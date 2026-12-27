@@ -71,7 +71,7 @@ void AudioItem::calculateWidth()
     qint64 audio_duration = m_audio->totalDuration();
 
     if (audio_duration != 0)
-        newWidth = ((50/(float)getTimeScale()) * (float)audio_duration) / 1000;
+        newWidth = ((50/static_cast<float>(getTimeScale())) * static_cast<float>(audio_duration)) / 1000;
     else
         newWidth = 100;
 
@@ -85,7 +85,7 @@ void AudioItem::paint(QPainter *painter, const QStyleOptionGraphicsItem *option,
     Q_UNUSED(option);
     Q_UNUSED(widget);
 
-    float timeScale = 50/(float)m_timeScale;
+    const float timeScale = 50/static_cast<float>(m_timeScale);
 
     ShowItem::paint(painter, option, widget);
 
@@ -97,14 +97,14 @@ void AudioItem::paint(QPainter *painter, const QStyleOptionGraphicsItem *option,
 
     if (m_audio->fadeInSpeed() != 0)
     {
-        int fadeXpos = (timeScale * (float)m_audio->fadeInSpeed()) / 1000;
+        int fadeXpos = (timeScale * static_cast<float>(m_audio->fadeInSpeed())) / 1000;
         painter->setPen(QPen(Qt::gray, 1));
         painter->drawLine(1, TRACK_HEIGHT - 4, fadeXpos, 2);
     }
 
     if (m_audio->fadeOutSpeed() != 0)
     {
-        int fadeXpos = (timeScale * (float)m_audio->fadeOutSpeed()) / 1000;
+        int fadeXpos = (timeScale * static_cast<float>(m_audio->fadeOutSpeed())) / 1000;
         painter->setPen(QPen(Qt::gray, 1));
         painter->drawLine(m_width - fadeXpos, 2, m_width - 1, TRACK_HEIGHT - 4);
     }
@@ -215,16 +215,16 @@ qint32 PreviewThread::getSample(const unsigned char *data, quint32 idx, int samp
     qint32 value = 0;
     if (sampleSize == 1)
     {
-        value = (qint32)data[idx];
+        value = static_cast<qint32>(data[idx]);
     }
     else if (sampleSize == 2)
     {
-        qint16 *array = (qint16 *)data;
+        const qint16 *array = reinterpret_cast<const qint16*>(data);
         value = array[idx / 2];
     }
     else if (sampleSize == 3 || sampleSize == 4)
     {
-        qint32 *array = (qint32 *)data;
+        const qint32 *array = reinterpret_cast<const qint32*>(data);
         value = array[idx / 4] >> 16;
     }
     //qDebug() << "sampleValue:" << value;
@@ -285,10 +285,10 @@ void PreviewThread::run()
             quint32 tmpExceedData = 0;
             if (audioDataOffset < onePixelReadLen)
             {
-                dataRead = ad->read((char *)audioData + audioDataOffset, onePixelReadLen * 2);
+                dataRead = ad->read(reinterpret_cast<char*>(audioData) + audioDataOffset, onePixelReadLen * 2);
                 if (dataRead > 0)
                 {
-                    if ((quint32)dataRead + audioDataOffset >= onePixelReadLen)
+                    if (static_cast<quint32>(dataRead) + audioDataOffset >= onePixelReadLen)
                     {
                         tmpExceedData = (dataRead + audioDataOffset) - onePixelReadLen;
                         dataRead = onePixelReadLen;

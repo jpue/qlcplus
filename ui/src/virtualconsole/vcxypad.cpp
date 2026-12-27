@@ -438,7 +438,7 @@ void VCXYPad::writeScenePositions(MasterTimer *timer, QList<Universe *> universe
 
     foreach (SceneChannel sc, m_sceneChannels)
     {
-        if (sc.m_universe >= (quint32)universes.count())
+        if (sc.m_universe >= static_cast<quint32>(universes.count()))
             continue;
 
         QSharedPointer<GenericFader> fader = m_fadersMap.value(sc.m_universe, QSharedPointer<GenericFader>());
@@ -512,8 +512,8 @@ void VCXYPad::slotSliderValueChanged()
     {
         pt.setX(m_hSlider->value());
 
-        int Xfb = (int)SCALE(float(m_hSlider->value()), float(m_hSlider->minimum()),
-                             float(m_hSlider->maximum()), float(0), float(UCHAR_MAX));
+        const int Xfb = static_cast<int>(SCALE(float(m_hSlider->value()), float(m_hSlider->minimum()),
+                                               float(m_hSlider->maximum()), float(0), float(UCHAR_MAX)));
         sendFeedback(Xfb, panInputSourceId);
     }
     else
@@ -523,8 +523,8 @@ void VCXYPad::slotSliderValueChanged()
         else
             pt.setY(MAX_DMX_VALUE - m_vSlider->value());
 
-        int Yfb = (int)SCALE(float(m_vSlider->value()), float(m_vSlider->minimum()),
-                             float(m_vSlider->maximum()), float(0), float(UCHAR_MAX));
+        const int Yfb = static_cast<int>(SCALE(float(m_vSlider->value()), float(m_vSlider->minimum()),
+                                               float(m_vSlider->maximum()), float(0), float(UCHAR_MAX)));
         sendFeedback(Yfb, tiltInputSourceId);
     }
 
@@ -581,16 +581,16 @@ void VCXYPad::slotUniverseWritten(quint32 idx, const QByteArray &universeData)
             if (sc.m_group == QLCChannel::Pan)
             {
                 if (sc.m_subType == QLCChannel::MSB)
-                    x += (uchar)universeData.at(sc.m_channel);
+                    x += static_cast<uchar>(universeData.at(sc.m_channel));
                 else
-                    x += ((uchar)universeData.at(sc.m_channel) / 255);
+                    x += (static_cast<uchar>(universeData.at(sc.m_channel)) / 255);
             }
             else
             {
                 if (sc.m_subType == QLCChannel::MSB)
-                    y += (uchar)universeData.at(sc.m_channel);
+                    y += static_cast<uchar>(universeData.at(sc.m_channel));
                 else
-                    y += ((uchar)universeData.at(sc.m_channel) / 255);
+                    y += (static_cast<uchar>(universeData.at(sc.m_channel)) / 255);
             }
             fxMap[sc.m_fixture] = QPointF(x, y);
         }
@@ -926,12 +926,12 @@ FunctionParent VCXYPad::functionParent() const
 
 void VCXYPad::updateFeedback()
 {
-    int Xfb = (int)SCALE(float(m_hSlider->value()), float(m_hSlider->minimum()),
-                         float(m_hSlider->maximum()), float(0), float(UCHAR_MAX));
+    const int Xfb = static_cast<int>(SCALE(float(m_hSlider->value()), float(m_hSlider->minimum()),
+                                     float(m_hSlider->maximum()), float(0), float(UCHAR_MAX)));
     sendFeedback(Xfb, panInputSourceId);
 
-    int Yfb = (int)SCALE(float(m_vSlider->value()), float(m_vSlider->minimum()),
-                         float(m_vSlider->maximum()), float(0), float(UCHAR_MAX));
+    const int Yfb = static_cast<int>(SCALE(float(m_vSlider->value()), float(m_vSlider->minimum()),
+                                     float(m_vSlider->maximum()), float(0), float(UCHAR_MAX)));
     sendFeedback(Yfb, tiltInputSourceId);
 
 /*

@@ -1242,13 +1242,13 @@ void ShowManager::slotTimeDivisionTypeChanged(int idx)
     QVariant var = m_timeDivisionCombo->itemData(idx);
     if (var.isValid())
     {
-        m_showview->setHeaderType((Show::TimeDivision)var.toInt());
+        m_showview->setHeaderType(static_cast<Show::TimeDivision>(var.toInt()));
         if (idx > 0)
             m_bpmField->setEnabled(true);
         else
             m_bpmField->setEnabled(false);
         if (m_show != NULL)
-            m_show->setTimeDivision((Show::TimeDivision)var.toInt(), m_bpmField->value());
+            m_show->setTimeDivision(static_cast<Show::TimeDivision>(var.toInt()), m_bpmField->value());
     }
 }
 
@@ -1257,7 +1257,7 @@ void ShowManager::slotBPMValueChanged(int value)
     m_showview->setBPMValue(value);
     QVariant var = m_timeDivisionCombo->itemData(m_timeDivisionCombo->currentIndex());
     if (var.isValid() && m_show != NULL)
-        m_show->setTimeDivision((Show::TimeDivision)var.toInt(), m_bpmField->value());
+        m_show->setTimeDivision(static_cast<Show::TimeDivision>(var.toInt()), m_bpmField->value());
 }
 
 void ShowManager::slotViewClicked(QMouseEvent *event)

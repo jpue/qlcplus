@@ -205,7 +205,7 @@ void DMXUSBOpenRx::compareAndEmit(const QByteArray& last_payload, const QByteArr
             if (last_payload[i] != current_payload[i])
             {
                 emit valueChanged(UINT_MAX, m_inputBaseLine, i - 2, current_payload[i]);
-                qDebug() << "Channel" << i - 2 << "changed to" << QString::number((uchar) current_payload[i], 10);
+                qDebug() << "Channel" << i - 2 << "changed to" << QString::number(static_cast<uchar>(current_payload[i]), 10);
             }
         }
         else if (i < last_payload.length() && i >= current_payload.length())
@@ -218,7 +218,7 @@ void DMXUSBOpenRx::compareAndEmit(const QByteArray& last_payload, const QByteArr
         {
             // Last frame was shorter, just put the current value
             emit valueChanged(UINT_MAX, m_inputBaseLine, i - 2, current_payload[i]);
-            qDebug() << "Channel" << i - 2 << "changed to" << QString::number((uchar) current_payload[i], 10);
+            qDebug() << "Channel" << i - 2 << "changed to" << QString::number(static_cast<uchar>(current_payload[i]), 10);
         }
     }
 }

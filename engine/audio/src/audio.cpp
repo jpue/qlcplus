@@ -132,7 +132,7 @@ QStringList Audio::getCapabilities() const
  *********************************************************************/
 quint32 Audio::totalDuration()
 {
-    return (quint32)m_audioDuration;
+    return static_cast<quint32>(m_audioDuration);
 }
 
 void Audio::setTotalDuration(quint32 msec)

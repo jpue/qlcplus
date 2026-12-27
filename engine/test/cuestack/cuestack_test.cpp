@@ -612,8 +612,8 @@ void CueStack_Test::flash()
     cs.writeDMX(m_doc->masterTimer(), ua);
     QVERIFY(cs.m_fadersMap.count() == 1);
     universe->processFaders(MasterTimer::tick());
-    QCOMPARE(universe->preGMValues()[0], (char) 255);
-    QCOMPARE(universe->preGMValues()[128], (char) 42);
+    QCOMPARE(universe->preGMValues()[0], static_cast<char>(255));
+    QCOMPARE(universe->preGMValues()[128], static_cast<char>(42));
 
     cs.setFlashing(false);
     QCOMPARE(cs.isFlashing(), false);
@@ -622,8 +622,8 @@ void CueStack_Test::flash()
     cs.writeDMX(m_doc->masterTimer(), ua);
     QCOMPARE(m_doc->masterTimer()->m_dmxSourceList.size(), 0);
     universe->processFaders(MasterTimer::tick());
-    QCOMPARE(universe->preGMValues()[0], (char) 0);
-    QCOMPARE(universe->preGMValues()[128], (char) 0);
+    QCOMPARE(universe->preGMValues()[0], static_cast<char>(0));
+    QCOMPARE(universe->preGMValues()[128], static_cast<char>(0));
     QVERIFY(cs.m_fadersMap.count() == 0);
 }
 

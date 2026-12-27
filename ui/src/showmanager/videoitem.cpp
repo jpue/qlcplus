@@ -60,7 +60,7 @@ void VideoItem::calculateWidth()
     qint64 video_duration = m_function->duration();
 
     if (video_duration != 0)
-        newWidth = ((50/(float)getTimeScale()) * (float)video_duration) / 1000;
+        newWidth = ((50/static_cast<float>(getTimeScale())) * static_cast<float>(video_duration)) / 1000;
     else
         newWidth = 100;
 
@@ -71,7 +71,7 @@ void VideoItem::calculateWidth()
 
 void VideoItem::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget)
 {
-    float timeScale = 50/(float)m_timeScale;
+    float timeScale = 50/static_cast<float>(m_timeScale);
     quint32 videoDuration = m_video->totalDuration();
 
     ShowItem::paint(painter, option, widget);
@@ -83,7 +83,7 @@ void VideoItem::paint(QPainter *painter, const QStyleOptionGraphicsItem *option,
 
         for (int i = 0; i < loopCount; i++)
         {
-            xpos += ((timeScale * (float)videoDuration) / 1000);
+            xpos += ((timeScale * static_cast<float>(videoDuration)) / 1000);
             // draw loop vertical delimiter
             painter->setPen(QPen(Qt::white, 1));
             painter->drawLine(xpos, 1, xpos, TRACK_HEIGHT - 5);
@@ -92,14 +92,14 @@ void VideoItem::paint(QPainter *painter, const QStyleOptionGraphicsItem *option,
 
     if (m_video->fadeInSpeed() != 0)
     {
-        int fadeXpos = (timeScale * (float)m_video->fadeInSpeed()) / 1000;
+        int fadeXpos = (timeScale * static_cast<float>(m_video->fadeInSpeed())) / 1000;
         painter->setPen(QPen(Qt::gray, 1));
         painter->drawLine(1, TRACK_HEIGHT - 4, fadeXpos, 2);
     }
 
     if (m_video->fadeOutSpeed() != 0)
     {
-        int fadeXpos = (timeScale * (float)m_video->fadeOutSpeed()) / 1000;
+        int fadeXpos = (timeScale * static_cast<float>(m_video->fadeOutSpeed())) / 1000;
         painter->setPen(QPen(Qt::gray, 1));
         painter->drawLine(m_width - fadeXpos, 2, m_width - 1, TRACK_HEIGHT - 4);
     }
@@ -156,7 +156,7 @@ void VideoItem::slotVideoDurationChanged(qint64)
 
 void VideoItem::slotScreenChanged()
 {
-    QAction *action = (QAction *)sender();
+    QAction *action = static_cast<QAction*>(sender());
     int scrIdx = action->data().toInt();
 
     m_video->setScreen(scrIdx);

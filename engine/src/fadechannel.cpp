@@ -295,7 +295,7 @@ quint32 FadeChannel::addressInUniverse() const
 
 void FadeChannel::setStart(uchar value, int index)
 {
-    ((uchar *)&m_start)[channelCount() - 1 - index] = value;
+    (reinterpret_cast<uchar*>(&m_start))[channelCount() - 1 - index] = value;
 }
 
 void FadeChannel::setStart(quint32 value)
@@ -305,7 +305,7 @@ void FadeChannel::setStart(quint32 value)
 
 uchar FadeChannel::start(int index) const
 {
-    return ((uchar *)&m_start)[channelCount() - 1 - index];
+    return (reinterpret_cast<const uchar*>(&m_start))[channelCount() - 1 - index];
 }
 
 quint32 FadeChannel::start() const
@@ -315,7 +315,7 @@ quint32 FadeChannel::start() const
 
 void FadeChannel::setTarget(uchar value, int index)
 {
-    ((uchar *)&m_target)[channelCount() - 1 - index] = value;
+    (reinterpret_cast<uchar*>(&m_target))[channelCount() - 1 - index] = value;
 }
 
 void FadeChannel::setTarget(quint32 value)
@@ -325,7 +325,7 @@ void FadeChannel::setTarget(quint32 value)
 
 uchar FadeChannel::target(int index) const
 {
-    return ((uchar *)&m_target)[channelCount() - 1 - index];
+    return (reinterpret_cast<const uchar*>(&m_target))[channelCount() - 1 - index];
 }
 
 quint32 FadeChannel::target() const
@@ -335,7 +335,7 @@ quint32 FadeChannel::target() const
 
 void FadeChannel::setCurrent(uchar value, int index)
 {
-    ((uchar *)&m_current)[channelCount() - 1 - index] = value;
+    (reinterpret_cast<uchar*>(&m_current))[channelCount() - 1 - index] = value;
 }
 
 void FadeChannel::setCurrent(quint32 value)
@@ -345,7 +345,7 @@ void FadeChannel::setCurrent(quint32 value)
 
 uchar FadeChannel::current(int index) const
 {
-    return ((uchar *)&m_current)[channelCount() - 1 - index];
+    return (reinterpret_cast<const uchar*>(&m_current))[channelCount() - 1 - index];
 }
 
 quint32 FadeChannel::current() const

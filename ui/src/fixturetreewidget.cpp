@@ -266,7 +266,7 @@ void FixtureTreeWidget::updateFixtureItem(QTreeWidgetItem* item, Fixture* fixtur
 
             cItem->setFlags(cItem->flags() | Qt::ItemIsUserCheckable);
             quint32 absAddress = fixture->channelAddress(c);
-            if (m_channelsMask.length() > (int)absAddress &&
+            if (m_channelsMask.length() > static_cast<int>(absAddress) &&
                 m_channelsMask.at(absAddress) == 1)
                     cItem->setCheckState(KColumnName, Qt::Checked);
             else

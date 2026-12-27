@@ -211,8 +211,8 @@ void ChannelModifierGraphicsView::updateHandlerBoundingBox(int itemIndex)
 
 QPoint ChannelModifierGraphicsView::getPositionFromDMX(QPair<uchar, uchar>dmxMap)
 {
-    qreal xPos = m_bgRect->rect().x() + ((m_bgRect->rect().width() / 255) * (qreal)dmxMap.first);
-    qreal yPos = m_bgRect->rect().y() + m_bgRect->rect().height() - ((m_bgRect->rect().height() / 255) * (qreal)dmxMap.second);
+    const qreal xPos = m_bgRect->rect().x() + ((m_bgRect->rect().width() / 255) * static_cast<qreal>(dmxMap.first));
+    const qreal yPos = m_bgRect->rect().y() + m_bgRect->rect().height() - ((m_bgRect->rect().height() / 255) * static_cast<qreal>(dmxMap.second));
     //qDebug() << "New position from values <" << dmxMap.first << "," << dmxMap.second << "=" << xPos << yPos;
     return QPoint(xPos, yPos);
 }

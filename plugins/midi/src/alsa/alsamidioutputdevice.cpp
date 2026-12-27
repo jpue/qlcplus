@@ -108,7 +108,7 @@ void AlsaMidiOutputDevice::writeChannel(ushort channel, uchar value)
         for (uchar ch = 0; ch < MAX_MIDI_DMX_CHANNELS && ch < tmp.size(); ++ch)
         {
            char midi = tmp[ch];
-           tmp[ch] = (char)MIDI2DMX(midi);
+           tmp[ch] = static_cast<char>(MIDI2DMX(midi));
         }
 
         tmp[channel] = value;

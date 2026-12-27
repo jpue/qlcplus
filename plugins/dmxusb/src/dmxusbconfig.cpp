@@ -92,7 +92,7 @@ void DMXUSBConfig::slotTypeComboActivated(int index)
     QVariant var = combo->property(PROP_SERIAL);
     if (var.isValid() == true)
     {
-        DMXUSBWidget::Type type = (DMXUSBWidget::Type)combo->itemData(index).toInt();
+        DMXUSBWidget::Type type = static_cast<DMXUSBWidget::Type>(combo->itemData(index).toInt());
         QMap <QString,QVariant> typeMap(DMXInterface::typeMap());
         typeMap[var.toString()] = type;
         DMXInterface::storeTypeMap(typeMap);
@@ -115,7 +115,7 @@ void DMXUSBConfig::slotFrequencyValueChanged(int value)
     }
 
     var = spin->property(PROP_WIDGET);
-    DMXUSBWidget *widget = (DMXUSBWidget *) var.value<void *>();
+    DMXUSBWidget *widget = static_cast<DMXUSBWidget*>(var.value<void*>());
     widget->setOutputFrequency(value);
 }
 
@@ -165,7 +165,7 @@ QSpinBox *DMXUSBConfig::createFrequencySpin(DMXUSBWidget *widget)
     Q_ASSERT(widget != NULL);
     QSpinBox *spin = new QSpinBox;
     spin->setProperty(PROP_SERIAL, widget->serial());
-    spin->setProperty(PROP_WIDGET, QVariant::fromValue((void *)widget));
+    spin->setProperty(PROP_WIDGET, QVariant::fromValue(static_cast<void*>(widget)));
     spin->setRange(1, 60);
     spin->setValue(widget->outputFrequency());
     spin->setSuffix("Hz");

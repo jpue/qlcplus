@@ -927,13 +927,13 @@ void VCXYPadFixture_Test::writeRange()
 
     xy.writeDMX(xmul, ymul, fader, ua[0]);
     ua[0]->processFaders(MasterTimer::tick());
-    QCOMPARE((int)ua[0]->preGMValue(0), valueAt0);
+    QCOMPARE(static_cast<int>(ua[0]->preGMValue(0)), valueAt0);
 
     // handle on the right
     xmul = 1;
     xy.writeDMX(xmul, ymul, fader, ua[0]);
     ua[0]->processFaders(MasterTimer::tick());
-    QCOMPARE((int)ua[0]->preGMValue(0), valueAt1);
+    QCOMPARE(static_cast<int>(ua[0]->preGMValue(0)), valueAt1);
 }
 
 void VCXYPadFixture_Test::writeRange_data()

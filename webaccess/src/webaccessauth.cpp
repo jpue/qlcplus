@@ -78,7 +78,7 @@ bool WebAccessAuth::loadPasswordsFile(const QString& filePath)
         WebAccessUser user(
             username,
             passwordHash,
-            (WebAccessUserLevel)userLevel,
+            static_cast<WebAccessUserLevel>(userLevel),
             hashType,
             salt
         );
@@ -108,7 +108,7 @@ bool WebAccessAuth::savePasswordsFile() const
         stream
             << user.username << ':'
             << user.passwordHash << ':'
-            << (int)user.level << ':'
+            << static_cast<int>(user.level) << ':'
             << user.hashType << ':'
 #if QT_VERSION >= QT_VERSION_CHECK(5, 15, 0)
             << user.passwordSalt << Qt::endl;

@@ -140,7 +140,7 @@ void ArtNetController::addUniverse(quint32 universe, ArtNetController::Type type
     qDebug() << "[ArtNet] addUniverse - universe" << universe << ", type" << type;
     if (m_universeMap.contains(universe))
     {
-        m_universeMap[universe].type |= (int)type;
+        m_universeMap[universe].type |= static_cast<int>(type);
     }
     else
     {
@@ -480,8 +480,8 @@ bool ArtNetController::handleArtNetDmx(QByteArray const& datagram, QHostAddress 
 #if _DEBUG_RECEIVED_PACKETS
                     qDebug() << "[ArtNet] a value differs";
 #endif
-                    info.inputData.replace(i, 1, (const char *)(dmxData.data() + i), 1);
-                    emit valueChanged(universe, m_line, i, (uchar)dmxData.at(i));
+                    info.inputData.replace(i, 1, const_cast<const char*>(dmxData.data() + i), 1);
+                    emit valueChanged(universe, m_line, i, static_cast<uchar>(dmxData.at(i)));
                 }
             }
             ++m_packetReceived;

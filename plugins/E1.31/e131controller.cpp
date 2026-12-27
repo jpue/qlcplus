@@ -61,7 +61,7 @@ void E131Controller::addUniverse(quint32 universe, E131Controller::Type type)
     qDebug() << "[E1.31] addUniverse - universe" << universe << ", type" << type;
     if (m_universeMap.contains(universe))
     {
-        m_universeMap[universe].type |= (int)type;
+        m_universeMap[universe].type |= static_cast<int>(type);
     }
     else
     {
@@ -426,8 +426,8 @@ void E131Controller::processPendingPackets()
                     {
                         if (dmxValues->at(i) != dmxData.at(i))
                         {
-                            dmxValues->replace(i, 1, (const char *)(dmxData.data() + i), 1);
-                            emit valueChanged(universe, m_line, i, (uchar)dmxData.at(i));
+                            dmxValues->replace(i, 1, const_cast<const char*>(dmxData.data() + i), 1);
+                            emit valueChanged(universe, m_line, i, static_cast<uchar>(dmxData.at(i)));
                         }
                     }
                 }

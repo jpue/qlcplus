@@ -555,7 +555,7 @@ uint Function::timeToBeats(uint time, int beatDuration)
 
     uint value = 0;
 
-    float beats = (float)time / (float)beatDuration;
+    float beats = static_cast<float>(time) / static_cast<float>(beatDuration);
     value = floor(beats) * 1000;
 
     beats -= floor(beats);
@@ -569,7 +569,7 @@ uint Function::beatsToTime(uint beats, int beatDuration)
     if (beats == 0 || beats == infiniteSpeed())
         return beats;
 
-    return ((float)beats / 1000.0) * beatDuration;
+    return (static_cast<float>(beats) / 1000.0) * beatDuration;
 }
 
 Function::TempoType Function::overrideTempoType() const
@@ -783,7 +783,7 @@ uint Function::stringToSpeed(QString speed)
 
 uint Function::speedNormalize(uint speed)
 {
-    if ((int)speed < 0)
+    if (static_cast<int>(speed) < 0)
         return infiniteSpeed();
     return speed;
 }
@@ -842,12 +842,12 @@ bool Function::saveXMLSpeed(QXmlStreamWriter *doc) const
 
 uint Function::infiniteSpeed()
 {
-    return (uint) -2;
+    return static_cast<uint>(-2);
 }
 
 uint Function::defaultSpeed()
 {
-    return (uint) -1;
+    return static_cast<uint>(-1);
 }
 
 /*****************************************************************************

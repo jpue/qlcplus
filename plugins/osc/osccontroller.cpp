@@ -54,7 +54,7 @@ void OSCController::addUniverse(quint32 universe, OSCController::Type type)
     qDebug() << "[OSC] addUniverse - universe" << universe << ", type" << type;
     if (m_universeMap.contains(universe))
     {
-        m_universeMap[universe].type |= (int)type;
+        m_universeMap[universe].type |= static_cast<int>(type);
     }
     else
     {
@@ -260,7 +260,7 @@ void OSCController::sendDmx(const quint32 universe, const QByteArray &dmxData)
 
         if (dmxData[i] != dmxValues->at(i))
         {
-            dmxValues->replace(i, 1, (const char *)(dmxData.data() + i), 1);
+            dmxValues->replace(i, 1, const_cast<const char*>(dmxData.data() + i), 1);
             m_packetizer->setupOSCDmx(dmxPacket, universe, i, dmxData[i]);
             qint64 sent = m_outputSocket->writeDatagram(dmxPacket.data(), dmxPacket.size(),
                                                      outAddress, outPort);
@@ -306,20 +306,20 @@ void OSCController::sendFeedback(const quint32 universe, quint32 channel, uchar 
         if (m_universeMap[universe].multipartCache.contains(path) == false)
         {
             qDebug() << "[OSC] Multi-value path NOT in cache. Allocating default.";
-            m_universeMap[universe].multipartCache[path] = QByteArray((int)2, (char)0);
+            m_universeMap[universe].multipartCache[path] = QByteArray(static_cast<int>(2), static_cast<char>(0));
         }
 
         values = m_universeMap[universe].multipartCache[path];
         if (values.length() <= valIdx)
             values.resize(valIdx + 1);
-        values[valIdx] = (char)value;
+        values[valIdx] = static_cast<char>(value);
         m_universeMap[universe].multipartCache[path] = values;
 
         //qDebug() << "Values to send:" << QString::number((uchar)values.at(0)) <<
         //            QString::number((uchar)values.at(1)) << values.length();
     }
     else
-        values.append((char)value); // single value path
+        values.append(static_cast<char>(value)); // single value path
 
     QString pTypes;
     pTypes.fill('f', values.length());
@@ -370,11 +370,11 @@ void OSCController::handlePacket(QUdpSocket* socket, QByteArray const& datagram,
                     for (int i = 0; i < values.length(); i++)
                     {
                         QString modPath = QString("%1_%2").arg(path).arg(i);
-                        emit valueChanged(universe, m_line, getHash(modPath), (uchar)values.at(i), modPath);
+                        emit valueChanged(universe, m_line, getHash(modPath), static_cast<uchar>(values.at(i)), modPath);
                     }
                 }
                 else
-                    emit valueChanged(universe, m_line, getHash(path), (uchar)values.at(0), path);
+                    emit valueChanged(universe, m_line, getHash(path), static_cast<uchar>(values.at(0)), path);
             }
         }
     }

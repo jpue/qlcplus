@@ -1443,7 +1443,7 @@ void VCMatrix::slotInputValueChanged(quint32 universe, quint32 channel, uchar va
 
     if (checkInputSource(universe, pagedCh, value, sender()))
     {
-        m_slider->setValue((int) value);
+        m_slider->setValue(static_cast<int>(value));
         return;
     }
 

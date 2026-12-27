@@ -287,7 +287,7 @@ void RGBMatrixEditor::updateSpeedDials()
     m_speedDials->show();
     m_speedDials->setFadeInSpeed(m_matrix->fadeInSpeed());
     m_speedDials->setFadeOutSpeed(m_matrix->fadeOutSpeed());
-    if ((int)m_matrix->duration() < 0)
+    if (static_cast<int>(m_matrix->duration()) < 0)
         m_speedDials->setDuration(m_matrix->duration());
     else
         m_speedDials->setDuration(m_matrix->duration() - m_matrix->fadeInSpeed());

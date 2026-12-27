@@ -394,7 +394,7 @@ void EditChannel::slotCapabilityCellSelected(int currentRow, int currentColumn,
         m_capabilityList->setItem(currentRow, COL_NAME, item);
 
         // QLCCapability reference
-        item->setData(Qt::UserRole, QVariant::fromValue((void *)cap));
+        item->setData(Qt::UserRole, QVariant::fromValue(static_cast<void*>(cap)));
 
         m_currentCapability = cap;
     }
@@ -428,7 +428,7 @@ void EditChannel::slotRemoveCapabilityClicked()
     if (item != NULL)
     {
         // This also deletes the capability
-        QLCCapability *cap = (QLCCapability *) item->data(Qt::UserRole).value<void *>();
+        QLCCapability *cap = static_cast<QLCCapability*>(item->data(Qt::UserRole).value<void *>());
         m_channel->removeCapability(cap);
         delete item;
     }
@@ -590,7 +590,7 @@ void EditChannel::refreshCapabilities()
         m_capabilityList->setItem(i, COL_NAME, item);
 
         // QLCCapability reference
-        item->setData(Qt::UserRole, QVariant::fromValue((void *)cap));
+        item->setData(Qt::UserRole, QVariant::fromValue(static_cast<void*>(cap)));
 
         if (cap->presetType() == QLCCapability::Picture && cap->resource(0).isValid())
         {
@@ -626,7 +626,7 @@ QLCCapability *EditChannel::currentCapability()
     QTableWidgetItem *item = m_capabilityList->item(row, COL_NAME);
 
     if (item != NULL)
-        cap = (QLCCapability*) item->data(Qt::UserRole).value<void *>();
+        cap = static_cast<QLCCapability*>(item->data(Qt::UserRole).value<void *>());
 
     return cap;
 }
@@ -636,7 +636,7 @@ QLCCapability *EditChannel::getRowCapability(int row)
     QLCCapability *cap = NULL;
     QTableWidgetItem *item = m_capabilityList->item(row, COL_NAME);
     if (item)
-        cap = (QLCCapability*) item->data(Qt::UserRole).value<void *>();
+        cap = static_cast<QLCCapability*>(item->data(Qt::UserRole).value<void *>());
 
     return cap;
 }

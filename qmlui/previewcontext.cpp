@@ -235,6 +235,6 @@ void ContextQuickView::keyReleaseEvent(QKeyEvent *e)
 void ContextQuickView::slotScreenChanged(QScreen *screen)
 {
     qDebug() << "Context screen changed";
-    qreal pixelDensity = qMax(screen->physicalDotsPerInch() *  0.039370, (qreal)screen->size().height() / 220.0);
+    qreal pixelDensity = qMax(screen->physicalDotsPerInch() *  0.039370, static_cast<qreal>(screen->size().height()) / 220.0);
     rootContext()->setContextProperty("screenPixelDensity", pixelDensity);
 }

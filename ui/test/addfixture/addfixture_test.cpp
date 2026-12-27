@@ -385,7 +385,7 @@ void AddFixture_Test::initialScanner()
     QCOMPARE(af.m_addressSpin->value(), 485);
 
     QVERIFY(af.m_channelsSpin->isEnabled() == false);
-    QCOMPARE(af.m_channelsSpin->value(), (int) fxi->channels());
+    QCOMPARE(af.m_channelsSpin->value(), static_cast<int>(fxi->channels()));
 
     QVERIFY(af.m_nameEdit->isEnabled() == true);
     QCOMPARE(af.m_nameEdit->text(), QString("My scanner"));

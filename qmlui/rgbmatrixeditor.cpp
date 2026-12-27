@@ -94,14 +94,14 @@ int RGBMatrixEditor::fixtureGroup() const
 
 void RGBMatrixEditor::setFixtureGroup(int fixtureGroup)
 {
-    if (m_matrix == nullptr || m_matrix->fixtureGroup() == (quint32)fixtureGroup)
+    if (m_matrix == nullptr || m_matrix->fixtureGroup() == static_cast<quint32>(fixtureGroup))
         return;
 
     QMutexLocker locker(&m_previewMutex);
     m_previewTimer->stop();
     m_group = m_doc->fixtureGroup(fixtureGroup);
     Tardis::instance()->enqueueAction(Tardis::RGBMatrixSetFixtureGroup, m_matrix->id(), m_matrix->fixtureGroup(), fixtureGroup);
-    m_matrix->setFixtureGroup((quint32)fixtureGroup);
+    m_matrix->setFixtureGroup(static_cast<quint32>(fixtureGroup));
     emit fixtureGroupChanged(fixtureGroup);
     emit previewSizeChanged();
     initPreviewData();
@@ -405,12 +405,12 @@ int RGBMatrixEditor::animationStyle() const
         if (m_matrix->algorithm()->type() == RGBAlgorithm::Image)
         {
             RGBImage *algo = static_cast<RGBImage*> (m_matrix->algorithm());
-            return (int)algo->animationStyle();
+            return static_cast<int>(algo->animationStyle());
         }
         else if (m_matrix->algorithm()->type() == RGBAlgorithm::Text)
         {
             RGBText *algo = static_cast<RGBText*> (m_matrix->algorithm());
-            return (int)algo->animationStyle();
+            return static_cast<int>(algo->animationStyle());
         }
     }
     return 0;
@@ -423,10 +423,10 @@ void RGBMatrixEditor::setAnimationStyle(int style)
         if (m_matrix->algorithm()->type() == RGBAlgorithm::Image)
         {
             RGBImage *algo = static_cast<RGBImage*> (m_matrix->algorithm());
-            if ((int)algo->animationStyle() == style)
+            if (static_cast<int>(algo->animationStyle()) == style)
                 return;
 
-            Tardis::instance()->enqueueAction(Tardis::RGBMatrixSetAnimationStyle, m_matrix->id(), (int)algo->animationStyle(), style);
+            Tardis::instance()->enqueueAction(Tardis::RGBMatrixSetAnimationStyle, m_matrix->id(), static_cast<int>(algo->animationStyle()), style);
             QMutexLocker algorithmLocker(&m_matrix->algorithmMutex());
             algo->setAnimationStyle(RGBImage::AnimationStyle(style));
             emit animationStyleChanged(style);
@@ -434,10 +434,10 @@ void RGBMatrixEditor::setAnimationStyle(int style)
         else if (m_matrix->algorithm()->type() == RGBAlgorithm::Text)
         {
             RGBText *algo = static_cast<RGBText*> (m_matrix->algorithm());
-            if ((int)algo->animationStyle() == style)
+            if (static_cast<int>(algo->animationStyle()) == style)
                 return;
 
-            Tardis::instance()->enqueueAction(Tardis::RGBMatrixSetAnimationStyle, m_matrix->id(), (int)algo->animationStyle(), style);
+            Tardis::instance()->enqueueAction(Tardis::RGBMatrixSetAnimationStyle, m_matrix->id(), static_cast<int>(algo->animationStyle()), style);
             QMutexLocker algorithmLocker(&m_matrix->algorithmMutex());
             algo->setAnimationStyle(RGBText::AnimationStyle(style));
             emit animationStyleChanged(style);

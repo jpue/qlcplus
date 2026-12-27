@@ -48,7 +48,7 @@ void RGBPlain_Test::mapping()
     RGBMap map;
     algo.rgbMap(QSize(2,2), qRgb(1,2,3), 0, map);
     QCOMPARE(map.size(),2);
-    QCOMPARE(map[0][0], (uint)qRgb(1,2,3));
+    QCOMPARE(map[0][0], static_cast<uint>(qRgb(1,2,3)));
 }
 
 QTEST_APPLESS_MAIN(RGBPlain_Test)

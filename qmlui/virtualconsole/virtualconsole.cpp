@@ -729,8 +729,8 @@ void VirtualConsole::moveWidget(VCWidget *widget, VCFrame *targetFrame, QPoint p
 
     if (snapping())
     {
-        pos.setX(qRound((qreal)pos.x() / snappingSize()) * snappingSize());
-        pos.setY(qRound((qreal)pos.y() / snappingSize()) * snappingSize());
+        pos.setX(qRound(static_cast<qreal>(pos.x()) / snappingSize()) * snappingSize());
+        pos.setY(qRound(static_cast<qreal>(pos.y()) / snappingSize()) * snappingSize());
     }
 
     QRectF wRect = widget->geometry();

@@ -107,7 +107,7 @@ void ConfigureHID::refreshList()
         if (dev->hasMergerMode())
         {
             QWidget* widget = createMergerModeWidget(dev->isMergerModeEnabled());
-            widget->setProperty(PROP_DEV, (qulonglong) dev);
+            widget->setProperty(PROP_DEV, reinterpret_cast<qulonglong>(dev));
             m_list->setItemWidget(item, KColumnMerger, widget);
         }
     }
@@ -157,7 +157,7 @@ void ConfigureHID::slotMergerModeChanged(int state)
     QVariant var = checkbox->property(PROP_DEV);
     Q_ASSERT(var.isValid() == true);
 
-    HIDDevice* dev = (HIDDevice*) var.toULongLong();
+    HIDDevice* dev = reinterpret_cast<HIDDevice*>(var.toULongLong());
     Q_ASSERT(dev != NULL);
 
     bool mergerModeEnabled = (state == Qt::Checked);

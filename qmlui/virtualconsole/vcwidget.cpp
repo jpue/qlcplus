@@ -1489,10 +1489,10 @@ bool VCWidget::saveXMLWindowState(QXmlStreamWriter *doc) const
     else
         doc->writeAttribute(KXMLQLCWindowStateVisible, KXMLQLCFalse);
 
-    doc->writeAttribute(KXMLQLCWindowStateX, QString::number((int)r.x()));
-    doc->writeAttribute(KXMLQLCWindowStateY, QString::number((int)r.y()));
-    doc->writeAttribute(KXMLQLCWindowStateWidth, QString::number((int)r.width()));
-    doc->writeAttribute(KXMLQLCWindowStateHeight, QString::number((int)r.height()));
+    doc->writeAttribute(KXMLQLCWindowStateX, QString::number(static_cast<int>(r.x())));
+    doc->writeAttribute(KXMLQLCWindowStateY, QString::number(static_cast<int>(r.y())));
+    doc->writeAttribute(KXMLQLCWindowStateWidth, QString::number(static_cast<int>(r.width())));
+    doc->writeAttribute(KXMLQLCWindowStateHeight, QString::number(static_cast<int>(r.height())));
     if (zIndex() != 0)
         doc->writeAttribute(KXMLQLCWindowStateZ, QString::number(zIndex()));
 

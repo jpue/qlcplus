@@ -100,7 +100,7 @@ void AudioTriggersConfiguration::updateTreeItem(QTreeWidgetItem *item, int idx)
     bar->setName(item->text(KColumnName));
 
     bar->debugInfo();
-    QComboBox *currCombo = (QComboBox *)m_tree->itemWidget(item, KColumnType);
+    QComboBox *currCombo = static_cast<QComboBox*>(m_tree->itemWidget(item, KColumnType));
     if (currCombo != NULL)
     {
         disconnect(currCombo, SIGNAL(currentIndexChanged(int)),
@@ -256,7 +256,7 @@ void AudioTriggersConfiguration::updateTree()
 
 void AudioTriggersConfiguration::slotTypeComboChanged(int comboIndex)
 {
-    QComboBox *combo = (QComboBox *)sender();
+    QComboBox *combo = static_cast<QComboBox*>(sender());
     int index = combo->itemData(comboIndex).toInt();
     QTreeWidgetItem *item = NULL;
     if (index == 1000)
@@ -271,7 +271,7 @@ void AudioTriggersConfiguration::slotTypeComboChanged(int comboIndex)
 
 void AudioTriggersConfiguration::slotDmxSelectionClicked()
 {
-    QToolButton *btn = (QToolButton *)sender();
+    QToolButton *btn = static_cast<QToolButton*>(sender());
     QVariant prop = btn->property("index");
     if (prop.isValid())
     {
@@ -296,7 +296,7 @@ void AudioTriggersConfiguration::slotDmxSelectionClicked()
 
 void AudioTriggersConfiguration::slotFunctionSelectionClicked()
 {
-    QToolButton *btn = (QToolButton *)sender();
+    QToolButton *btn = static_cast<QToolButton*>(sender());
     QVariant prop = btn->property("index");
     if (prop.isValid())
     {
@@ -320,7 +320,7 @@ void AudioTriggersConfiguration::slotFunctionSelectionClicked()
 
 void AudioTriggersConfiguration::slotWidgetSelectionClicked()
 {
-    QToolButton *btn = (QToolButton *)sender();
+    QToolButton *btn = static_cast<QToolButton*>(sender());
     QVariant prop = btn->property("index");
     if (prop.isValid())
     {
@@ -349,7 +349,7 @@ void AudioTriggersConfiguration::slotWidgetSelectionClicked()
 
 void AudioTriggersConfiguration::slotMinThresholdChanged(int val)
 {
-    QSpinBox *spin = (QSpinBox *)sender();
+    QSpinBox *spin = static_cast<QSpinBox*>(sender());
     QVariant prop = spin->property("index");
     if (prop.isValid())
     {
@@ -362,7 +362,7 @@ void AudioTriggersConfiguration::slotMinThresholdChanged(int val)
 
 void AudioTriggersConfiguration::slotMaxThresholdChanged(int val)
 {
-    QSpinBox *spin = (QSpinBox *)sender();
+    QSpinBox *spin = static_cast<QSpinBox*>(sender());
     QVariant prop = spin->property("index");
     if (prop.isValid())
     {
@@ -375,7 +375,7 @@ void AudioTriggersConfiguration::slotMaxThresholdChanged(int val)
 
 void AudioTriggersConfiguration::slotDivisorChanged(int val)
 {
-    QSpinBox *spin = (QSpinBox *)sender();
+    QSpinBox *spin = static_cast<QSpinBox*>(sender());
     QVariant prop = spin->property("index");
     if (prop.isValid())
     {

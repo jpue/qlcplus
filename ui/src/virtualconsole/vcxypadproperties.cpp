@@ -730,7 +730,7 @@ void VCXYPadProperties::slotAddPositionClicked()
     VCXYPadPreset *newPreset = new VCXYPadPreset(++m_lastAssignedID);
     newPreset->m_type = VCXYPadPreset::Position;
     newPreset->m_dmxPos = m_xyArea->position();
-    newPreset->m_name = QString("X:%1 - Y:%2").arg((int)newPreset->m_dmxPos.x()).arg((int)newPreset->m_dmxPos.y());
+    newPreset->m_name = QString("X:%1 - Y:%2").arg(static_cast<int>(newPreset->m_dmxPos.x())).arg(static_cast<int>(newPreset->m_dmxPos.y()));
     m_presetList.append(newPreset);
     updatePresetsTree();
     selectItemOnPresetsTree(newPreset->m_id);
@@ -966,7 +966,7 @@ void VCXYPadProperties::slotXYPadPositionChanged(const QPointF &pt)
         if (preset->m_type == VCXYPadPreset::Position &&
             preset->m_name.startsWith("X:"))
         {
-            preset->m_name = QString("X:%1 - Y:%2").arg((int)pt.x()).arg((int)pt.y());
+            preset->m_name = QString("X:%1 - Y:%2").arg(static_cast<int>(pt.x())).arg(static_cast<int>(pt.y()));
             m_presetNameEdit->blockSignals(true);
             m_presetNameEdit->setText(preset->m_name);
             m_presetNameEdit->blockSignals(false);

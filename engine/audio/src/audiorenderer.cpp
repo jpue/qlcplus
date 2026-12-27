@@ -82,7 +82,7 @@ void AudioRenderer::setFadeIn(uint fadeTime)
 
     quint32 sampleRate = m_adec->audioParameters().sampleRate();
     int channels = m_adec->audioParameters().channels();
-    qreal stepsCount = (qreal)fadeTime * ((qreal)(sampleRate * channels) / 1000);
+    qreal stepsCount = static_cast<qreal>(fadeTime) * (static_cast<qreal>(sampleRate * channels) / 1000);
     m_fadeStep = m_intensity / stepsCount;
     m_currentIntensity = 0;
 
@@ -96,7 +96,7 @@ void AudioRenderer::setFadeOut(uint fadeTime)
 
     quint32 sampleRate = m_adec->audioParameters().sampleRate();
     int channels = m_adec->audioParameters().channels();
-    qreal stepsCount = (qreal)fadeTime * ((qreal)(sampleRate * channels) / 1000);
+    qreal stepsCount = static_cast<qreal>(fadeTime) * (static_cast<qreal>(sampleRate * channels) / 1000);
     m_fadeStep = -(m_intensity / stepsCount);
     m_currentIntensity = m_intensity;
 
@@ -142,7 +142,7 @@ void AudioRenderer::run()
             //qDebug() << "Pending audio bytes: " << pendingAudioBytes;
             if (pendingAudioBytes == 0)
             {
-                audioDataRead = m_adec->read((char *)audioData, 8192);
+                audioDataRead = m_adec->read(reinterpret_cast<char*>(audioData), 8192);
                 if (audioDataRead == 0)
                 {
                     if (m_looped)
@@ -189,7 +189,7 @@ void AudioRenderer::run()
                         }
                         if (sampleSize >= 2)
                         {
-                            short sample = ((short)audioData[i+1] << 8) + (short)audioData[i];
+                            short sample = (static_cast<short>(audioData[i+1]) << 8) + static_cast<short>(audioData[i]);
                             sample *= scaleFactor;
                             audioData[i+1] = (sample >> 8) & 0x00FF;
                             audioData[i] = sample & 0x00FF;
@@ -215,7 +215,7 @@ void AudioRenderer::run()
                         }
                         */
                         else // this can be PCM_S8 or unknown. In any case perform byte per byte scaling
-                            audioData[i] = (unsigned char)((char)audioData[i] * scaleFactor);
+                            audioData[i] = static_cast<unsigned char>(static_cast<char>(audioData[i]) * scaleFactor);
                     }
                 }
                 audioDataWritten = writeAudio(audioData, audioDataRead);

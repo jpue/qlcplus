@@ -255,8 +255,8 @@ void App::init()
                     if (m_overscan == true)
                     {
                         // if overscan is requested, introduce a 5% margin
-                        w = (float)geometry.width() * 0.95;
-                        h = (float)geometry.height() * 0.95;
+                        w = static_cast<float>(geometry.width()) * 0.95;
+                        h = static_cast<float>(geometry.height()) * 0.95;
                     }
                     setGeometry((geometry.width() - w) / 2, (geometry.height() - h) / 2, w, h);
                 }
@@ -1167,7 +1167,7 @@ void App::slotControlPanic()
 
 void App::slotFadeAndStopAll()
 {
-    QAction *action = (QAction *)sender();
+    QAction *action = static_cast<QAction*>(sender());
     int timeout = action->data().toInt();
 
     m_doc->masterTimer()->fadeAndStopAll(timeout);
@@ -1502,7 +1502,7 @@ bool App::loadXML(QXmlStreamReader& doc, bool goToConsole, bool fromMemory)
                         QMessageBox::Ok);
         msg.setTextFormat(Qt::RichText);
         QSpacerItem* horizontalSpacer = new QSpacerItem(800, 0, QSizePolicy::Minimum, QSizePolicy::Expanding);
-        QGridLayout* layout = (QGridLayout*)msg.layout();
+        QGridLayout* layout = static_cast<QGridLayout*>(msg.layout());
         layout->addItem(horizontalSpacer, layout->rowCount(), 0, 1, layout->columnCount());
         msg.exec();
     }

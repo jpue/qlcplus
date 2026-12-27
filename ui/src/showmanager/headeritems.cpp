@@ -59,13 +59,13 @@ void ShowHeaderItem::paint(QPainter *painter, const QStyleOptionGraphicsItem *op
     painter->drawRect(0, 0, m_width, 35);
 
     if (m_type > Show::Time)
-        m_timeStep = ((float)(120 * HALF_SECOND_WIDTH) / (float)m_BPMValue) / (float)m_timeScale;
+        m_timeStep = (static_cast<float>(120 * HALF_SECOND_WIDTH) / static_cast<float>(m_BPMValue)) / static_cast<float>(m_timeScale);
 
     // draw vertical timing lines and time labels
     int tmpSec = 0;
     for (int i = 0; i < m_width / m_timeStep; i++)
     {
-        float xpos = ((float)i * m_timeStep) + 1;
+        float xpos = (static_cast<float>(i) * m_timeStep) + 1;
         painter->setPen(QPen(QColor(250, 250, 250, 255), 1));
         if (i%m_timeHit == 0)
         {

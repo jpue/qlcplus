@@ -130,7 +130,7 @@ FixtureRemap::FixtureRemap(Doc *doc, QWidget *parent)
             this, SLOT(slotUpdateConnections()));
 
     // retrieve the original project name from the QLC+ App class
-    App *mainApp = (App *)m_doc->parent();
+    App *mainApp = static_cast<App*>(m_doc->parent());
     QString prjName = mainApp->fileName();
 
     if (prjName.lastIndexOf(".") > 0)
@@ -815,7 +815,7 @@ void FixtureRemap::accept()
     QApplication::processEvents();
 
     /* Step 7 - save remapped project */
-    App *mainApp = (App *)m_doc->parent();
+    App *mainApp = static_cast<App*>(m_doc->parent());
     if (m_targetProjectLabel->text().endsWith(".qxw") == false)
         m_targetProjectLabel->setText(m_targetProjectLabel->text() + ".qxw");
     mainApp->setFileName(m_targetProjectLabel->text());

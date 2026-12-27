@@ -469,7 +469,7 @@ void VCSpeedDial::slotPresetClicked()
     {
         // Special case: infinite buttons should act as checkboxes
         // so the previous value can be restore when clicking 2 times on them
-        if (preset->m_value == (int)Function::infiniteSpeed())
+        if (preset->m_value == static_cast<int>(Function::infiniteSpeed()))
         {
             m_dial->toggleInfinite();
         }
@@ -563,22 +563,22 @@ void VCSpeedDial::slotFactoredValueChanged()
         {
             if (speeddialfunction.fadeInMultiplier != VCSpeedDialFunction::None)
             {
-                if ((uint)ms != Function::infiniteSpeed())
-                    function->setFadeInSpeed(ms * ((float)multipliers[speeddialfunction.fadeInMultiplier] / 1000.0));
+                if (static_cast<uint>(ms) != Function::infiniteSpeed())
+                    function->setFadeInSpeed(ms * (static_cast<float>(multipliers[speeddialfunction.fadeInMultiplier]) / 1000.0));
                 else
                     function->setFadeInSpeed(ms);
             }
             if (speeddialfunction.fadeOutMultiplier != VCSpeedDialFunction::None)
             {
-                if ((uint)ms != Function::infiniteSpeed())
-                    function->setFadeOutSpeed(ms * ((float)multipliers[speeddialfunction.fadeOutMultiplier] / 1000.0));
+                if (static_cast<uint>(ms) != Function::infiniteSpeed())
+                    function->setFadeOutSpeed(ms * (static_cast<float>(multipliers[speeddialfunction.fadeOutMultiplier]) / 1000.0));
                 else
                     function->setFadeOutSpeed(ms);
             }
             if (speeddialfunction.durationMultiplier != VCSpeedDialFunction::None)
             {
-                if ((uint)ms != Function::infiniteSpeed())
-                    function->setDuration(ms * ((float)multipliers[speeddialfunction.durationMultiplier] / 1000.0));
+                if (static_cast<uint>(ms) != Function::infiniteSpeed())
+                    function->setDuration(ms * (static_cast<float>(multipliers[speeddialfunction.durationMultiplier]) / 1000.0));
                 else
                     function->setDuration(ms);
             }
@@ -604,8 +604,7 @@ bool VCSpeedDial::resetFactorOnDialChange() const
 void VCSpeedDial::updateFeedback()
 {
     // Feedback to absolute input source
-    int fbv = (int)SCALE(float(m_dial->value()), float(m_absoluteValueMin),
-                     float(m_absoluteValueMax), float(0), float(UCHAR_MAX));
+    const int fbv = static_cast<int>(SCALE(float(m_dial->value()), float(m_absoluteValueMin), float(m_absoluteValueMax), float(0), float(UCHAR_MAX)));
 
     sendFeedback(fbv, absoluteInputSourceId);
 

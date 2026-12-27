@@ -523,7 +523,7 @@ void QLCFixtureEditor::slotRemoveChannel()
         for (int i = 0; i < m_modeList->topLevelItemCount(); ++i)
         {
             QTreeWidgetItem *item = m_modeList->topLevelItem(i);
-            QLCFixtureMode *mode = (QLCFixtureMode*)item->data(MODE_COL_NAME, PROP_PTR).toULongLong();
+            QLCFixtureMode *mode = reinterpret_cast<QLCFixtureMode*>(item->data(MODE_COL_NAME, PROP_PTR).toULongLong());
             quint32 chIndex = mode->channelNumber(channel);
             if (chIndex != QLCChannel::invalid())
                 mode->setChannelActsOn(chIndex, QLCChannel::invalid());
@@ -644,7 +644,7 @@ void QLCFixtureEditor::updateChannelItem(const QLCChannel *channel, QTreeWidgetI
     item->setText(CH_COL_NAME, channel->name());
     item->setIcon(CH_COL_NAME, channel->getIcon());
     item->setText(CH_COL_GRP, QLCChannel::groupToString(channel->group()));
-    item->setData(CH_COL_NAME, PROP_PTR, QVariant::fromValue((void *)channel));
+    item->setData(CH_COL_NAME, PROP_PTR, QVariant::fromValue(reinterpret_cast<const void*>(channel)));
 
     /* Destroy the existing list of children */
     QList <QTreeWidgetItem*> children(item->takeChildren());
@@ -742,7 +742,7 @@ QLCChannel *QLCFixtureEditor::currentChannel()
     // Convert the QVariant to a QLCChannel pointer and return it
     item = m_channelList->currentItem();
     if (item != NULL)
-        ch = (QLCChannel*) item->data(CH_COL_NAME, PROP_PTR).value<void *>();
+        ch = static_cast<QLCChannel*>(item->data(CH_COL_NAME, PROP_PTR).value<void *>());
 
     return ch;
 }
@@ -996,7 +996,7 @@ void QLCFixtureEditor::updateModeItem(const QLCFixtureMode *mode,
     Q_ASSERT(item != NULL);
 
     item->setText(MODE_COL_NAME, mode->name());
-    item->setData(MODE_COL_NAME, PROP_PTR, (qulonglong) mode);
+    item->setData(MODE_COL_NAME, PROP_PTR, reinterpret_cast<qulonglong>(mode));
     item->setText(MODE_COL_CHS, QString::number(mode->channels().size()));
     if (mode->heads().size() > 0)
         item->setText(MODE_COL_HEAD, QString::number(mode->heads().size()));
@@ -1030,7 +1030,7 @@ QLCFixtureMode *QLCFixtureEditor::currentMode()
     // Convert the string-form ulong to a QLCChannel pointer and return it
     item = m_modeList->currentItem();
     if (item != NULL)
-        mode = (QLCFixtureMode*) item->data(MODE_COL_NAME, PROP_PTR).toULongLong();
+        mode = reinterpret_cast<QLCFixtureMode*>(item->data(MODE_COL_NAME, PROP_PTR).toULongLong());
 
     return mode;
 }
@@ -1056,8 +1056,8 @@ void QLCFixtureEditor::refreshAliasList()
 
             QString capStr = QString("%1 - %2 [%3-%4]").arg(channel->name()).arg(cap->name()).arg(cap->min()).arg(cap->max());
             m_aliasCapCombo->addItem(capStr);
-            m_aliasCapCombo->setItemData(m_aliasCapCombo->count() - 1, QVariant::fromValue((void *)channel), Qt::UserRole);
-            m_aliasCapCombo->setItemData(m_aliasCapCombo->count() - 1, QVariant::fromValue((void *)cap), Qt::UserRole + 1);
+            m_aliasCapCombo->setItemData(m_aliasCapCombo->count() - 1, QVariant::fromValue(static_cast<void*>(channel)), Qt::UserRole);
+            m_aliasCapCombo->setItemData(m_aliasCapCombo->count() - 1, QVariant::fromValue(static_cast<void*>(cap)), Qt::UserRole + 1);
         }
     }
     checkAliasAddButton();
@@ -1071,14 +1071,14 @@ void QLCFixtureEditor::refreshAliasModes()
     if (currIndex < 0)
         return;
 
-    QLCChannel *selChannel = (QLCChannel *)m_aliasCapCombo->itemData(currIndex, Qt::UserRole).value<void *>();
+    QLCChannel *selChannel = static_cast<QLCChannel*>(m_aliasCapCombo->itemData(currIndex, Qt::UserRole).value<void *>());
     if (selChannel == NULL)
         return;
 
     foreach (QLCFixtureMode *mode, m_fixtureDef->modes())
     {
         if (mode->channel(selChannel->name()) != NULL)
-            m_modesCombo->addItem(mode->name(), QVariant::fromValue((void *)mode));
+            m_modesCombo->addItem(mode->name(), QVariant::fromValue(static_cast<void*>(mode)));
     }
     refreshAliasModeChannels();
 }
@@ -1117,7 +1117,7 @@ void QLCFixtureEditor::refreshAliasModeChannels()
     if (currIndex < 0)
         return;
 
-    QLCFixtureMode *selMode = (QLCFixtureMode *)m_modesCombo->itemData(currIndex, Qt::UserRole).value<void *>();
+    QLCFixtureMode *selMode = static_cast<QLCFixtureMode*>(m_modesCombo->itemData(currIndex, Qt::UserRole).value<void *>());
     if (selMode == NULL)
         return;
 
@@ -1159,7 +1159,7 @@ void QLCFixtureEditor::refreshAliasTree()
                 QString capStr = QString("%1 - %2 [%3-%4]").arg(channel->name()).arg(cap->name()).arg(cap->min()).arg(cap->max());
                 columns << capStr << alias.targetMode << alias.sourceChannel << alias.targetChannel;
                 QTreeWidgetItem *item = new QTreeWidgetItem(m_aliasTree, columns);
-                item->setData(0, Qt::UserRole, QVariant::fromValue((void *)cap));
+                item->setData(0, Qt::UserRole, QVariant::fromValue(static_cast<void*>(cap)));
             }
         }
     }
@@ -1187,13 +1187,12 @@ void QLCFixtureEditor::slotAddAliasClicked()
             << alias.sourceChannel << alias.targetChannel;
 
     // add the alias to the capability
-    QLCCapability *selCap = (QLCCapability *)m_aliasCapCombo->itemData(m_aliasCapCombo->currentIndex(),
-                                                                       Qt::UserRole + 1).value<void *>();
+    QLCCapability *selCap = static_cast<QLCCapability*>(m_aliasCapCombo->itemData(m_aliasCapCombo->currentIndex(), Qt::UserRole + 1).value<void *>());
     selCap->addAlias(alias);
 
     // add a visual entry
     QTreeWidgetItem *item = new QTreeWidgetItem(m_aliasTree, columns);
-    item->setData(0, Qt::UserRole, QVariant::fromValue((void *)selCap));
+    item->setData(0, Qt::UserRole, QVariant::fromValue(static_cast<void*>(selCap)));
 
     m_aliasTree->header()->resizeSections(QHeaderView::ResizeToContents);
 
@@ -1205,7 +1204,7 @@ void QLCFixtureEditor::slotRemoveAliasClicked()
     QTreeWidgetItem *item = m_aliasTree->currentItem();
     if (item != NULL)
     {
-        QLCCapability *cap = (QLCCapability *)item->data(0, Qt::UserRole).value<void *>();
+        QLCCapability *cap = static_cast<QLCCapability*>(item->data(0, Qt::UserRole).value<void *>());
         if (cap == NULL)
             return;
 

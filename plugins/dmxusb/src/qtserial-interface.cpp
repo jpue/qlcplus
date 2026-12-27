@@ -347,7 +347,7 @@ uchar QtSerialInterface::readByte(bool *ok)
         if (array.size() > 0)
         {
             if (ok) *ok = true;
-            return (uchar)array.at(0);
+            return static_cast<uchar>(array.at(0));
         }
     }
 

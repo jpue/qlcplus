@@ -65,7 +65,7 @@ void ChannelModifier::setModifierMap(QList<QPair<uchar, uchar> > map)
             // in a linear progression
             float dmxInc = 0;
             if (dmxPair.first - lastDMXPair.first > 0)
-                dmxInc = (float)(dmxPair.second - lastDMXPair.second) / (float)(dmxPair.first - lastDMXPair.first);
+                dmxInc = static_cast<float>(dmxPair.second - lastDMXPair.second) / static_cast<float>(dmxPair.first - lastDMXPair.first);
 
             // use a float variable here to be as more accurate as possible
             float floatVal = lastDMXPair.second;

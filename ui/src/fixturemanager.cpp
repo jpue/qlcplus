@@ -1185,7 +1185,7 @@ void FixtureManager::updateGroupMenu()
     foreach (FixtureGroup* grp, m_doc->fixtureGroups())
     {
         QAction* a = m_groupMenu->addAction(grp->name());
-        a->setData((qulonglong) grp);
+        a->setData(reinterpret_cast<qulonglong>(grp));
     }
 
     // Put a new group action to the group menu
@@ -1374,7 +1374,7 @@ void FixtureManager::slotAddRGBPanel()
 
         QLCFixtureDef *rowDef = NULL;
         QLCFixtureMode *rowMode = NULL;
-        quint32 address = (quint32)rgb.address();
+        quint32 address = static_cast<quint32>(rgb.address());
         int uniIndex = rgb.universeIndex();
         int currRow = 0;
         int rowInc = 1;
@@ -1842,7 +1842,7 @@ void FixtureManager::slotGroupSelected(QAction* action)
     if (action->data().isValid() == true)
     {
         // Existing group selected
-        grp = (FixtureGroup*) (action->data().toULongLong());
+        grp = reinterpret_cast<FixtureGroup*>(action->data().toULongLong());
         Q_ASSERT(grp != NULL);
     }
     else

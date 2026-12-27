@@ -171,7 +171,7 @@ void PeperoniDevice::extractName()
 
         /* Extract the name */
         len = libusb_get_string_descriptor_ascii(handle, m_descriptor.iProduct,
-                                               (uchar*) &buf, sizeof(buf));
+                                                 reinterpret_cast<uchar*>(&buf), sizeof(buf));
         if (len > 0)
         {
             m_name = QString(QByteArray(buf, len));
@@ -184,7 +184,7 @@ void PeperoniDevice::extractName()
 /*
         // UID
         len = libusb_get_string_descriptor_ascii(handle, m_descriptor.iSerialNumber,
-                                               (uchar*) &buf, sizeof(buf));
+                                                 reinterpret_cast<uchar*>(&buf), sizeof(buf));
         if (len > 0)
             m_serial = QString(QByteArray(buf, len));
         else
@@ -478,12 +478,12 @@ void PeperoniDevice::run()
 
             r = libusb_control_transfer(m_handle,
                                 kVendorInterfaceInRequestType,
-                                PEPERONI_RX_MEM_REQUEST,   // We are READING DMX data
-                                block,                     // Blocking does not work on all firmware versions -> don't block
-                                0,                         // Start at DMX address 0
-                                (uchar *)tmpBuffer.data(), // The DMX universe data
-                                tmpBuffer.size(),          // Size of DMX universe
-                                100);                      // Timeout (ms)
+                                PEPERONI_RX_MEM_REQUEST,                    // We are READING DMX data
+                                block,                                      // Blocking does not work on all firmware versions -> don't block
+                                0,                                          // Start at DMX address 0
+                                reinterpret_cast<uchar*>(tmpBuffer.data()), // The DMX universe data
+                                tmpBuffer.size(),                           // Size of DMX universe
+                                100);                                       // Timeout (ms)
 
             if (r < 0)
             {
@@ -500,7 +500,7 @@ void PeperoniDevice::run()
                                     PEPERONI_RX_STARTCODE,
                                     0,
                                     0,
-                                    (uchar *)&rxstartcode,
+                                    reinterpret_cast<uchar*>(&rxstartcode),
                                     sizeof(rxstartcode),
                                     10);
                 if (r < 0)
@@ -513,7 +513,7 @@ void PeperoniDevice::run()
                                         PEPERONI_RX_SLOTS,
                                         0,
                                         0,
-                                        (uchar *)&rxslots,
+                                        reinterpret_cast<uchar*>(&rxslots),
                                         sizeof(rxslots),
                                         10);
                     if (r < 0)
@@ -581,7 +581,7 @@ void PeperoniDevice::outputDMX(quint32 line, const QByteArray& universe)
                             PEPERONI_TX_MEM_REQUEST,  // We are WRITING DMX data
                             0,                        // Blocking does not work on all firmware versions -> don't block
                             0,                        // Start at DMX address 0
-                            (uchar*) universe.data(), // The DMX universe data
+                            reinterpret_cast<uchar*>(const_cast<char*>(universe.data())), // The DMX universe data
                             universe.size(),          // Size of DMX universe
                             50);                      // Timeout (ms)
 
@@ -613,7 +613,7 @@ void PeperoniDevice::outputDMX(quint32 line, const QByteArray& universe)
         int written = 0;
         r = libusb_bulk_transfer(m_handle,
                                  PEPERONI_BULK_OUT_ENDPOINT,
-                                 (uchar *)m_bulkBuffer.data(),
+                                 reinterpret_cast<uchar*>(m_bulkBuffer.data()),
                                  m_bulkBuffer.size(),
                                  &written,
                                  50);
@@ -669,7 +669,7 @@ void PeperoniDevice::outputDMX(quint32 line, const QByteArray& universe)
         int written = 0;
         r = libusb_bulk_transfer(m_handle,
                                  PEPERONI_BULK_OUT_ENDPOINT,
-                                 (uchar *)m_bulkBuffer.data(),
+                                 reinterpret_cast<uchar*>(m_bulkBuffer.data()),
                                  m_bulkBuffer.size(),
                                  &written,
                                  100); /* use larger timeout then specified in the command header above */
@@ -683,7 +683,7 @@ void PeperoniDevice::outputDMX(quint32 line, const QByteArray& universe)
             int read = 0;
             r = libusb_bulk_transfer(m_handle,
                                      PEPERONI_BULK_IN_ENDPOINT,
-                                     (uchar *)status,
+                                     reinterpret_cast<uchar*>(status),
                                      sizeof(status),
                                      &read,
                                      100); /* use larger timeout then specified in the command header above */

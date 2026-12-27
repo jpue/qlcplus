@@ -796,7 +796,7 @@ void RGBMatrix::write(MasterTimer *timer, QList<Universe *> universes)
                     resetElapsed();
                 }
             }
-            else if (elapsed() >= m_stepBeatDuration && (uint)timer->timeToNextBeat() > m_stepBeatDuration / 16)
+            else if (elapsed() >= m_stepBeatDuration && static_cast<uint>(timer->timeToNextBeat()) > m_stepBeatDuration / 16)
             {
                 qDebug() << "Elapsed exceeded";
                 roundCheck();

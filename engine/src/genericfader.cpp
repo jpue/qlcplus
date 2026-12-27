@@ -291,7 +291,7 @@ void GenericFader::write(Universe *universe, uint elapsedMs)
         else if (flags & FadeChannel::Flashing)
         {
             for (int i = 0; i < channelCount; i++)
-                universe->write(address + i, ((uchar *)&value)[channelCount - 1 - i],
+                universe->write(address + i, (reinterpret_cast<uchar*>(&value))[channelCount - 1 - i],
                                 flags & FadeChannel::ForceLTP ? true : false);
             continue;
         }

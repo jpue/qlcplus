@@ -446,7 +446,7 @@ void FixtureManager::removeFixtureReferences(const QList<quint32> &fxIDs)
 
                 tardis->enqueueAction(Tardis::EFXRemoveFixture, efx->id(),
                                       tardis->actionToByteArray(Tardis::EFXAddFixture, efx->id(),
-                                                                QVariant::fromValue((void *)ef)),
+                                                                QVariant::fromValue(static_cast<void*>(ef))),
                                       QVariant());
                 efx->removeFixture(ef);
                 delete ef;
@@ -1023,7 +1023,7 @@ void FixtureManager::updateGroupsTree(Doc *doc, TreeModel *treeModel, QString se
     // add the current universes as groups
     for (Fixture *fixture : fixtureList) // C++11
     {
-        if (fixture->universe() >= (quint32)uniNames.count())
+        if (fixture->universe() >= static_cast<quint32>(uniNames.count()))
             continue;
 
         QString universeName = uniNames.at(fixture->universe());
@@ -1183,7 +1183,7 @@ void FixtureManager::updateLinkedFixtureNode(quint32 itemID, bool add)
     if (fixture == nullptr)
         return;
 
-    if (fixture->universe() >= (quint32)uniNames.count())
+    if (fixture->universe() >= static_cast<quint32>(uniNames.count()))
         return;
 
     QString universeName = uniNames.at(fixture->universe());
@@ -1457,14 +1457,14 @@ void FixtureManager::addItemsToNewGroup(QList<quint32> itemIds)
             bins.push_back({x, w});
             return int(bins.size() - 1);
         }
-        return (int)bins.size()-1;
+        return static_cast<int>(bins.size())-1;
     };
 
     for (Item &it : items)
         it.col = binIndex(it.pos.x(), it.w);
 
     const int R = rows.size();
-    int C = qMax(1, (int)bins.size());
+    int C = qMax(1, static_cast<int>(bins.size()));
     QVector<QVector<bool>> occ(R, QVector<bool>(C, false));
 
     auto ensureCols = [&](int need) {
@@ -1664,7 +1664,7 @@ bool FixtureManager::addRGBPanel(QString name, qreal xPos, qreal yPos)
     int rows = propItem->property("rows").toInt();
     int columns = propItem->property("columns").toInt();
     int phyWidth = propItem->property("physicalWidth").toInt();
-    qreal phyHeight = propItem->property("physicalHeight").toReal() / (qreal)rows;
+    qreal phyHeight = propItem->property("physicalHeight").toReal() / static_cast<qreal>(rows);
 
     Fixture::Components components = Fixture::Components(propItem->property("components").toInt());
     PanelDirection direction = PanelDirection(propItem->property("direction").toInt());
@@ -1810,7 +1810,7 @@ bool FixtureManager::addRGBPanel(QString name, qreal xPos, qreal yPos)
         {
             qWarning() << "[addRGBPanel] cannot add fixture" << fxi->name();
             delete fxi;
-            yPos += (qreal)phyHeight;
+            yPos += static_cast<qreal>(phyHeight);
             currRow += rowInc;
             continue;
         }
@@ -1874,7 +1874,7 @@ bool FixtureManager::addRGBPanel(QString name, qreal xPos, qreal yPos)
         m_monProps->setFixturePosition(fxi->id(), 0, 0, pos);
         m_monProps->setFixtureRotation(fxi->id(), 0, 0, rot);
         slotFixtureAdded(fxi->id(), QVector3D(pos.x(), pos.y(), pos.z()));
-        yPos += (qreal)phyHeight;
+        yPos += static_cast<qreal>(phyHeight);
         currRow += rowInc;
     }
 

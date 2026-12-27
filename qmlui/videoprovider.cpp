@@ -250,16 +250,16 @@ void VideoContent::playContent()
     {
         QMetaObject::invokeMethod(root, "addPicture",
                                   Q_ARG(QVariant, QVariant::fromValue(m_video)),
-                                  Q_ARG(QVariant, (int)fadeIn),
-                                  Q_ARG(QVariant, (int)fadeOut));
+                                  Q_ARG(QVariant, static_cast<int>(fadeIn)),
+                                  Q_ARG(QVariant, static_cast<int>(fadeOut)));
     }
     else
     {
         QMetaObject::invokeMethod(root, "addVideo",
                                   Q_ARG(QVariant, QVariant::fromValue(m_video)),
-                                  Q_ARG(QVariant, (int)fadeIn),
-                                  Q_ARG(QVariant, (int)fadeOut),
-                                  Q_ARG(QVariant, (int)m_video->elapsed()));
+                                  Q_ARG(QVariant, static_cast<int>(fadeIn)),
+                                  Q_ARG(QVariant, static_cast<int>(fadeOut)),
+                                  Q_ARG(QVariant, static_cast<int>(m_video->elapsed())));
     }
 
     m_viewContext->setFlags(m_viewContext->flags() | Qt::WindowStaysOnTopHint);

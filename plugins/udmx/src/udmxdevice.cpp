@@ -120,7 +120,7 @@ void UDMXDevice::extractName()
 
         /* Extract the name */
         len = libusb_get_string_descriptor_ascii(handle, m_descriptor->iProduct,
-                                               (uchar*) &buf, sizeof(buf));
+                                                 reinterpret_cast<uchar*>(&buf), sizeof(buf));
         if (len > 0)
         {
             m_name = QString(QByteArray(buf, len));
@@ -234,7 +234,7 @@ void UDMXDevice::stop()
 void UDMXDevice::run()
 {
     // One "official" DMX frame can take (1s/44Hz) = 23ms
-    int frameTime = (int) floor(((double)1000 / m_frequency) + (double)0.5);
+    int frameTime = static_cast<int>(floor((1000.0 / m_frequency) + 0.5));
     int r = 0;
 
     // Wait for device to settle in case the device was opened just recently
@@ -261,7 +261,7 @@ void UDMXDevice::run()
                             UDMX_SET_CHANNEL_RANGE,     /* Command */
                             m_universe.size(),          /* Number of channels to set */
                             0,                          /* Starting index */
-                            (uchar *)m_universe.data(), /* Values to set */
+                            reinterpret_cast<uchar*>(m_universe.data()), /* Values to set */
                             m_universe.size(),          /* Size of values */
                             500);                       /* Timeout 500ms */
         if (r < 0)

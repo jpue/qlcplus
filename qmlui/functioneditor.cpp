@@ -186,7 +186,7 @@ void FunctionEditor::setFadeInSpeed(int fadeInSpeed)
     if (m_function == nullptr)
         return;
 
-    if (m_function->fadeInSpeed() == (uint)fadeInSpeed)
+    if (m_function->fadeInSpeed() == static_cast<uint>(fadeInSpeed))
         return;
 
     Tardis::instance()->enqueueAction(Tardis::FunctionSetFadeIn, m_function->id(), m_function->fadeInSpeed(), fadeInSpeed);
@@ -207,7 +207,7 @@ void FunctionEditor::setHoldSpeed(int holdSpeed)
     if (m_function == nullptr)
         return;
 
-    if (m_function->duration() - m_function->fadeInSpeed() == (uint)holdSpeed)
+    if (m_function->duration() - m_function->fadeInSpeed() == static_cast<uint>(holdSpeed))
         return;
 
     uint duration = Function::speedAdd(m_function->fadeInSpeed(), holdSpeed);
@@ -231,7 +231,7 @@ void FunctionEditor::setFadeOutSpeed(int fadeOutSpeed)
     if (m_function == nullptr)
         return;
 
-    if (m_function->fadeOutSpeed() == (uint)fadeOutSpeed)
+    if (m_function->fadeOutSpeed() == static_cast<uint>(fadeOutSpeed))
         return;
 
     Tardis::instance()->enqueueAction(Tardis::FunctionSetFadeOut, m_function->id(), m_function->fadeOutSpeed(), fadeOutSpeed);

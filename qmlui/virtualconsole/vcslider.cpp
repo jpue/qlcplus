@@ -1300,9 +1300,9 @@ void VCSlider::writeDMXLevel(MasterTimer* timer, QList<Universe *> universes)
     {
         float f = SCALE(float(modLevel), rangeLowLimit(), rangeHighLimit(), 0.0, 200.0);
 
-        if ((uchar)f != 0)
+        if (static_cast<uchar>(f) != 0)
         {
-            QColor modColor = m_cngPrimaryColor.lighter((uchar)f);
+            QColor modColor = m_cngPrimaryColor.lighter(static_cast<uchar>(f));
             r = modColor.red();
             g = modColor.green();
             b = modColor.blue();
@@ -1310,7 +1310,7 @@ void VCSlider::writeDMXLevel(MasterTimer* timer, QList<Universe *> universes)
             m = modColor.magenta();
             y = modColor.yellow();
 
-            modColor = m_cngSecondaryColor.lighter((uchar)f);
+            modColor = m_cngSecondaryColor.lighter(static_cast<uchar>(f));
             w = modColor.red();
             a = modColor.green();
             uv = modColor.blue();
@@ -1345,7 +1345,7 @@ void VCSlider::writeDMXLevel(MasterTimer* timer, QList<Universe *> universes)
                     }
                     else
                     {
-                        if (chValue != (uchar)monitorSliderValue)
+                        if (chValue != static_cast<uchar>(monitorSliderValue))
                         {
                             mixedDMXlevels = true;
                             // no need to proceed further as mixed values cannot
@@ -1421,15 +1421,15 @@ void VCSlider::writeDMXLevel(MasterTimer* timer, QList<Universe *> universes)
                 {
                     switch (qlcch->colour())
                     {
-                        case QLCChannel::Red: modLevel = (uchar)r; break;
-                        case QLCChannel::Green: modLevel = (uchar)g; break;
-                        case QLCChannel::Blue: modLevel = (uchar)b; break;
-                        case QLCChannel::Cyan: modLevel = (uchar)c; break;
-                        case QLCChannel::Magenta: modLevel = (uchar)m; break;
-                        case QLCChannel::Yellow: modLevel = (uchar)y; break;
-                        case QLCChannel::White: modLevel = (uchar)w; break;
-                        case QLCChannel::Amber: modLevel = (uchar)a; break;
-                        case QLCChannel::UV: modLevel = (uchar)uv; break;
+                        case QLCChannel::Red: modLevel = static_cast<uchar>(r); break;
+                        case QLCChannel::Green: modLevel = static_cast<uchar>(g); break;
+                        case QLCChannel::Blue: modLevel = static_cast<uchar>(b); break;
+                        case QLCChannel::Cyan: modLevel = static_cast<uchar>(c); break;
+                        case QLCChannel::Magenta: modLevel = static_cast<uchar>(m); break;
+                        case QLCChannel::Yellow: modLevel = static_cast<uchar>(y); break;
+                        case QLCChannel::White: modLevel = static_cast<uchar>(w); break;
+                        case QLCChannel::Amber: modLevel = static_cast<uchar>(a); break;
+                        case QLCChannel::UV: modLevel = static_cast<uchar>(uv); break;
                         default: break;
                     }
                 }

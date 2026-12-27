@@ -254,8 +254,8 @@ VCWidget *VCFrame::addWidget(QQuickItem *parent, QString wType, QPoint pos)
 
     if (m_vc->snapping())
     {
-        pos.setX(qRound((qreal)pos.x() / m_vc->snappingSize()) * m_vc->snappingSize());
-        pos.setY(qRound((qreal)pos.y() / m_vc->snappingSize()) * m_vc->snappingSize());
+        pos.setX(qRound(static_cast<qreal>(pos.x()) / m_vc->snappingSize()) * m_vc->snappingSize());
+        pos.setY(qRound(static_cast<qreal>(pos.y()) / m_vc->snappingSize()) * m_vc->snappingSize());
     }
 
     switch (type)
@@ -421,8 +421,8 @@ void VCFrame::addWidget(QQuickItem *parent, VCWidget *widget, QPoint pos)
 {
     if (m_vc->snapping())
     {
-        pos.setX(qRound((qreal)pos.x() / m_vc->snappingSize()) * m_vc->snappingSize());
-        pos.setY(qRound((qreal)pos.y() / m_vc->snappingSize()) * m_vc->snappingSize());
+        pos.setX(qRound(static_cast<qreal>(pos.x()) / m_vc->snappingSize()) * m_vc->snappingSize());
+        pos.setY(qRound(static_cast<qreal>(pos.y()) / m_vc->snappingSize()) * m_vc->snappingSize());
     }
 
     QQmlEngine::setObjectOwnership(widget, QQmlEngine::CppOwnership);
@@ -462,8 +462,8 @@ void VCFrame::addWidgetMatrix(QQuickItem *parent, QString matrixType, QPoint pos
 
     if (m_vc->snapping())
     {
-        pos.setX(qRound((qreal)pos.x() / m_vc->snappingSize()) * m_vc->snappingSize());
-        pos.setY(qRound((qreal)pos.y() / m_vc->snappingSize()) * m_vc->snappingSize());
+        pos.setX(qRound(static_cast<qreal>(pos.x()) / m_vc->snappingSize()) * m_vc->snappingSize());
+        pos.setY(qRound(static_cast<qreal>(pos.y()) / m_vc->snappingSize()) * m_vc->snappingSize());
     }
 
     QQmlEngine::setObjectOwnership(frame, QQmlEngine::CppOwnership);
@@ -559,8 +559,8 @@ void VCFrame::addFunctions(QQuickItem *parent, QVariantList idsList, QPoint pos,
 
     if (m_vc->snapping())
     {
-        pos.setX(qRound((qreal)pos.x() / m_vc->snappingSize()) * m_vc->snappingSize());
-        pos.setY(qRound((qreal)pos.y() / m_vc->snappingSize()) * m_vc->snappingSize());
+        pos.setX(qRound(static_cast<qreal>(pos.x()) / m_vc->snappingSize()) * m_vc->snappingSize());
+        pos.setY(qRound(static_cast<qreal>(pos.y()) / m_vc->snappingSize()) * m_vc->snappingSize());
     }
 
     QPoint currPos = pos;

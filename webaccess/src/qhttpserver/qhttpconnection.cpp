@@ -50,7 +50,7 @@ QHttpConnection::QHttpConnection(QTcpSocket *socket, QObject *parent)
       m_pollTimer(NULL),
       userData(nullptr)
 {
-    m_parser = (http_parser *)malloc(sizeof(http_parser));
+    m_parser = static_cast<http_parser*>(malloc(sizeof(http_parser)));
     http_parser_init(m_parser, HTTP_REQUEST);
 
     m_parserSettings = new http_parser_settings();

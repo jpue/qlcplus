@@ -731,15 +731,15 @@ void InputOutputMap_Test::blackout()
         for (int i = 0; i < 512; i++)
         {
             if (i == 42)
-                QVERIFY(stub->m_universe[offset + i] == (char) 0);
+                QVERIFY(stub->m_universe[offset + i] == static_cast<char>(0));
             else if (u == 0)
-                QVERIFY(stub->m_universe[offset + i] == (char) 'a');
+                QVERIFY(stub->m_universe[offset + i] == static_cast<char>('a'));
             else if (u == 1)
-                QVERIFY(stub->m_universe[offset + i] == (char) 'b');
+                QVERIFY(stub->m_universe[offset + i] == static_cast<char>('b'));
             else if (u == 2)
-                QVERIFY(stub->m_universe[offset + i] == (char) 'c');
+                QVERIFY(stub->m_universe[offset + i] == static_cast<char>('c'));
             else if (u == 3)
-                QVERIFY(stub->m_universe[offset + i] == (char) 'd');
+                QVERIFY(stub->m_universe[offset + i] == static_cast<char>('d'));
         }
 
         offset += 512;
@@ -761,15 +761,15 @@ void InputOutputMap_Test::blackout()
         for (int i = 0; i < 512; i++)
         {
             if (i == 42)
-                QVERIFY(stub->m_universe[offset + i] == (char) 0);
+                QVERIFY(stub->m_universe[offset + i] == static_cast<char>(0));
             else if (u == 0)
-                QVERIFY(stub->m_universe[offset + i] == (char) 'a');
+                QVERIFY(stub->m_universe[offset + i] == static_cast<char>('a'));
             else if (u == 1)
-                QVERIFY(stub->m_universe[offset + i] == (char) 'b');
+                QVERIFY(stub->m_universe[offset + i] == static_cast<char>('b'));
             else if (u == 2)
-                QVERIFY(stub->m_universe[offset + i] == (char) 'c');
+                QVERIFY(stub->m_universe[offset + i] == static_cast<char>('c'));
             else if (u == 3)
-                QVERIFY(stub->m_universe[offset + i] == (char) 'd');
+                QVERIFY(stub->m_universe[offset + i] == static_cast<char>('d'));
         }
 
         offset += 512;
@@ -827,15 +827,15 @@ void InputOutputMap_Test::blackout()
         for (int i = 0; i < 512; i++)
         {
             if (i == 42)
-                QVERIFY(stub->m_universe[offset + i] == (char) 0);
+                QVERIFY(stub->m_universe[offset + i] == static_cast<char>(0));
             else if (u == 0)
-                QVERIFY(stub->m_universe[offset + i] == (char) 'a');
+                QVERIFY(stub->m_universe[offset + i] == static_cast<char>('a'));
             else if (u == 1)
-                QVERIFY(stub->m_universe[offset + i] == (char) 'b');
+                QVERIFY(stub->m_universe[offset + i] == static_cast<char>('b'));
             else if (u == 2)
-                QVERIFY(stub->m_universe[offset + i] == (char) 'c');
+                QVERIFY(stub->m_universe[offset + i] == static_cast<char>('c'));
             else if (u == 3)
-                QVERIFY(stub->m_universe[offset + i] == (char) 'd');
+                QVERIFY(stub->m_universe[offset + i] == static_cast<char>('d'));
         }
 
         offset += 512;

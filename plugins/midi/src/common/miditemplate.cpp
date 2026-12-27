@@ -140,7 +140,7 @@ bool MidiTemplate::loadXML(QXmlStreamReader& doc)
                 {
                     bool ok;
                     int byte = byteList.at(i).toInt(&ok , 16);
-                    initMessage.append((char)byte);
+                    initMessage.append(static_cast<char>(byte));
                 }
                 setInitMessage(initMessage);
                 qDebug() << Q_FUNC_INFO << "Loaded message with size:" << initMessage.length();

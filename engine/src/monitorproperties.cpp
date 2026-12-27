@@ -238,12 +238,12 @@ quint32 MonitorProperties::fixtureSubID(quint32 headIndex, quint32 linkedIndex) 
 
 quint16 MonitorProperties::fixtureHeadIndex(quint32 mapID) const
 {
-    return (quint16)(mapID >> 16);
+    return static_cast<quint16>(mapID >> 16);
 }
 
 quint16 MonitorProperties::fixtureLinkedIndex(quint32 mapID) const
 {
-    return (quint16)(mapID & 0x0000FFFF);
+    return static_cast<quint16>(mapID & 0x0000FFFF);
 }
 
 bool MonitorProperties::containsItem(quint32 fid, quint16 head, quint16 linked)

@@ -140,7 +140,7 @@ void VCClockProperties::accept()
         QTreeWidgetItem *item = m_scheduleTree->topLevelItem(i);
         VCClockSchedule sch;
         sch.setFunction(item->data(KColumnName, Qt::UserRole).toUInt());
-        QTimeEdit *timeEdit = (QTimeEdit *)m_scheduleTree->itemWidget(item, KColumnTime);
+        QTimeEdit *timeEdit = static_cast<QTimeEdit*>(m_scheduleTree->itemWidget(item, KColumnTime));
         if (timeEdit != NULL)
         {
             QDateTime dt;

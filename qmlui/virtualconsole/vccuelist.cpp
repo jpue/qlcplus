@@ -989,7 +989,7 @@ void VCCueList::slotProgressTimeout()
 
         if (step.m_fadeIn == Function::infiniteSpeed())
             status = ProgressInfinite;
-        else if (step.m_elapsed <= (quint32)step.m_fadeIn)
+        else if (step.m_elapsed <= static_cast<quint32>(step.m_fadeIn))
             status = ProgressFadeIn;
         else
             status = ProgressHold;
@@ -1000,7 +1000,7 @@ void VCCueList::slotProgressTimeout()
         {
             if (status == ProgressFadeIn && step.m_fadeIn != Function::defaultSpeed())
             {
-                progress = ((double)step.m_elapsed / (double)step.m_fadeIn);
+                progress = (static_cast<double>(step.m_elapsed) / static_cast<double>(step.m_fadeIn));
                 m_item->setProperty("progressValue", progress);
                 m_item->setProperty("progressText", QString("-%1").arg(Function::speedToString(step.m_fadeIn - step.m_elapsed)));
             }
@@ -1012,7 +1012,7 @@ void VCCueList::slotProgressTimeout()
         }
         else
         {
-            progress = ((double)step.m_elapsed / (double)step.m_duration);
+            progress = (static_cast<double>(step.m_elapsed) / static_cast<double>(step.m_duration));
             m_item->setProperty("progressValue", progress);
             m_item->setProperty("progressText", QString("-%1").arg(Function::speedToString(step.m_duration - step.m_elapsed)));
         }

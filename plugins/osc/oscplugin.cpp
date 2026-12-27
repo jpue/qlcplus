@@ -103,7 +103,7 @@ bool OSCPlugin::requestLine(quint32 line)
 {
     int retryCount = 0;
 
-    while (line >= (quint32)m_IOmapping.length())
+    while (line >= static_cast<quint32>(m_IOmapping.length()))
     {
         qDebug() << "[OSC] cannot open line" << line << "(available:" << m_IOmapping.length() << ")";
         if (m_ifaceWaitTime)
@@ -135,7 +135,7 @@ QStringList OSCPlugin::outputs()
 
 QString OSCPlugin::outputInfo(quint32 output)
 {
-    if (output >= (quint32)m_IOmapping.length())
+    if (output >= static_cast<quint32>(m_IOmapping.length()))
         return QString();
 
     QString str;
@@ -182,7 +182,7 @@ bool OSCPlugin::openOutput(quint32 output, quint32 universe)
 
 void OSCPlugin::closeOutput(quint32 output, quint32 universe)
 {
-    if (output >= (quint32)m_IOmapping.length())
+    if (output >= static_cast<quint32>(m_IOmapping.length()))
         return;
 
     removeFromMap(output, universe, Output);
@@ -202,7 +202,7 @@ void OSCPlugin::writeUniverse(quint32 universe, quint32 output, const QByteArray
 {
     Q_UNUSED(dataChanged)
 
-    if (output >= (quint32)m_IOmapping.count())
+    if (output >= static_cast<quint32>(m_IOmapping.count()))
         return;
 
     OSCController *controller = m_IOmapping[output].controller;
@@ -250,7 +250,7 @@ bool OSCPlugin::openInput(quint32 input, quint32 universe)
 
 void OSCPlugin::closeInput(quint32 input, quint32 universe)
 {
-    if (input >= (quint32)m_IOmapping.length())
+    if (input >= static_cast<quint32>(m_IOmapping.length()))
         return;
 
     removeFromMap(input, universe, Input);
@@ -268,7 +268,7 @@ void OSCPlugin::closeInput(quint32 input, quint32 universe)
 
 QString OSCPlugin::inputInfo(quint32 input)
 {
-    if (input >= (quint32)m_IOmapping.length())
+    if (input >= static_cast<quint32>(m_IOmapping.length()))
         return QString();
 
     QString str;
@@ -295,7 +295,7 @@ QString OSCPlugin::inputInfo(quint32 input)
 void OSCPlugin::sendFeedBack(quint32 universe, quint32 input,
                              quint32 channel, uchar value, const QVariant &params)
 {
-    if (input >= (quint32)m_IOmapping.count())
+    if (input >= static_cast<quint32>(m_IOmapping.count()))
         return;
 
     OSCController *controller = m_IOmapping[input].controller;
@@ -331,7 +331,7 @@ bool OSCPlugin::canConfigure() const
 void OSCPlugin::setParameter(quint32 universe, quint32 line, Capability type,
                               QString name, QVariant value)
 {
-    if (line >= (quint32)m_IOmapping.length())
+    if (line >= static_cast<quint32>(m_IOmapping.length()))
         return;
 
     OSCController *controller = m_IOmapping.at(line).controller;

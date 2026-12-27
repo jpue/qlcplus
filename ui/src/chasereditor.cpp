@@ -1067,7 +1067,7 @@ void ChaserEditor::updateSpeedDials()
     default:
     case Chaser::Common:
     {
-        if ((int)m_chaser->duration() < 0)
+        if (static_cast<int>(m_chaser->duration()) < 0)
             m_speedDials->setDuration(m_chaser->duration());
         else
             m_speedDials->setDuration(m_chaser->duration() - m_chaser->fadeInSpeed());

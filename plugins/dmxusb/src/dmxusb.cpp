@@ -242,7 +242,7 @@ void DMXUSB::closeInput(quint32 input, quint32 universe)
             widget->type() == DMXUSBWidget::ProMk2 ||
             widget->type() == DMXUSBWidget::UltraPro)
         {
-            EnttecDMXUSBPro* pro = (EnttecDMXUSBPro*) widget;
+            EnttecDMXUSBPro* pro = static_cast<EnttecDMXUSBPro*>(widget);
             disconnect(pro, SIGNAL(valueChanged(quint32,quint32,quint32,uchar)),
                        this, SIGNAL(valueChanged(quint32,quint32,quint32,uchar)));
         }

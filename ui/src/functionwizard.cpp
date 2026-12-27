@@ -415,13 +415,9 @@ void FunctionWizard::updateResultFunctionsTree()
             QTreeWidgetItem *funcItem = funcGrpItem->child(c);
             if (funcItem->checkState(KFunctionName) == Qt::Checked)
             {
-                int type = funcItem->data(KFunctionName, Qt::UserRole).toInt();
-                int subType = PaletteGenerator::All;
-                if (funcItem->checkState(KFunctionOddEven) == Qt::Checked)
-                    subType = PaletteGenerator::OddEven;
-                PaletteGenerator *palette = new PaletteGenerator(m_doc, fxList,
-                                                                 (PaletteGenerator::PaletteType)type,
-                                                                 (PaletteGenerator::PaletteSubType)subType);
+                const PaletteGenerator::PaletteType type = static_cast<PaletteGenerator::PaletteType>(funcItem->data(KFunctionName, Qt::UserRole).toInt());
+                const PaletteGenerator::PaletteSubType subType = (funcItem->checkState(KFunctionOddEven) == Qt::Checked) ? PaletteGenerator::OddEven : PaletteGenerator::All;
+                PaletteGenerator *palette = new PaletteGenerator(m_doc, fxList, type, subType);
                 m_paletteList.append(palette);
 
                 foreach (Scene *scene, palette->scenes())
@@ -472,7 +468,7 @@ void FunctionWizard::addWidgetItem(QTreeWidgetItem *grpItem, QString name, int t
     item->setText(KWidgetName, name );
     item->setCheckState(KWidgetName, Qt::Unchecked);
     item->setData(KWidgetName, Qt::UserRole, type);
-    item->setData(KWidgetName, Qt::UserRole + 1, QVariant::fromValue((void*)fxGrpItem));
+    item->setData(KWidgetName, Qt::UserRole + 1, QVariant::fromValue(static_cast<void*>(fxGrpItem)));
     item->setData(KWidgetName, Qt::UserRole + 2, QVariant::fromValue(channels[0]));
     item->setIcon(KWidgetName, VCWidget::typeToIcon(type));
     if(name.toLower().contains("speed")) item->setIcon(KWidgetName, QIcon(":/knob.png"));
@@ -627,7 +623,7 @@ void FunctionWizard::updateWidgetsTree()
             frame->setIcon(KWidgetName, VCWidget::typeToIcon(VCWidget::FrameWidget));
             frame->setData(KWidgetName, Qt::UserRole, VCWidget::FrameWidget);
         }
-        frame->setData(KWidgetName, Qt::UserRole + 1, QVariant::fromValue((void *)palette));
+        frame->setData(KWidgetName, Qt::UserRole + 1, QVariant::fromValue(static_cast<void*>(palette)));
         frame->setFlags(frame->flags() | Qt::ItemIsUserCheckable | Qt::ItemIsAutoTristate);
         frame->setCheckState(KWidgetName, Qt::Unchecked);
 
@@ -653,7 +649,7 @@ void FunctionWizard::updateWidgetsTree()
             item->setIcon(KWidgetName, VCWidget::typeToIcon(VCWidget::ButtonWidget));
             item->setCheckState(KWidgetName, Qt::Unchecked);
             item->setData(KWidgetName, Qt::UserRole, VCWidget::ButtonWidget);
-            item->setData(KWidgetName, Qt::UserRole + 1, QVariant::fromValue((void *)scene));
+            item->setData(KWidgetName, Qt::UserRole + 1, QVariant::fromValue(static_cast<void*>(scene)));
 
         }
         foreach (Chaser *chaser, palette->chasers())
@@ -664,7 +660,7 @@ void FunctionWizard::updateWidgetsTree()
             item->setIcon(KWidgetName, VCWidget::typeToIcon(VCWidget::CueListWidget));
             item->setCheckState(KWidgetName, Qt::Unchecked);
             item->setData(KWidgetName, Qt::UserRole, VCWidget::CueListWidget);
-            item->setData(KWidgetName, Qt::UserRole + 1, QVariant::fromValue((void *)chaser));
+            item->setData(KWidgetName, Qt::UserRole + 1, QVariant::fromValue(static_cast<void*>(chaser)));
         }
 
         foreach (RGBMatrix *matrix, palette->matrices())
@@ -679,7 +675,7 @@ void FunctionWizard::updateWidgetsTree()
             item->setIcon(KWidgetName, VCWidget::typeToIcon(VCWidget::ButtonWidget));
             item->setCheckState(KWidgetName, Qt::Unchecked);
             item->setData(KWidgetName, Qt::UserRole, VCWidget::ButtonWidget);
-            item->setData(KWidgetName, Qt::UserRole + 1, QVariant::fromValue((void *)matrix));
+            item->setData(KWidgetName, Qt::UserRole + 1, QVariant::fromValue(static_cast<void*>(matrix)));
         }
 
         if (palette->scenes().count() > 0)
@@ -698,7 +694,7 @@ void FunctionWizard::updateWidgetsTree()
             item->setCheckState(KWidgetName, Qt::Unchecked);
             item->setData(KWidgetName, Qt::UserRole, VCWidget::SliderWidget);
             Scene *firstScene = palette->scenes().at(0);
-            item->setData(KWidgetName, Qt::UserRole + 1, QVariant::fromValue((void *)firstScene));
+            item->setData(KWidgetName, Qt::UserRole + 1, QVariant::fromValue(static_cast<void*>(firstScene)));
         }
     }
 
@@ -719,7 +715,7 @@ void FunctionWizard::updateWidgetsTree()
         frame->setText(KWidgetName, "Channels - " + fxGrpItem->text(KFixtureColumnName));
         frame->setIcon(KWidgetName, VCWidget::typeToIcon(VCWidget::FrameWidget));
         frame->setData(KWidgetName, Qt::UserRole, VCWidget::FrameWidget);
-        frame->setData(KWidgetName, Qt::UserRole + 1, QVariant::fromValue((void *)NULL));
+        frame->setData(KWidgetName, Qt::UserRole + 1, QVariant::fromValue(static_cast<void*>(NULL)));
         frame->setFlags(frame->flags() | Qt::ItemIsUserCheckable | Qt::ItemIsAutoTristate);
         frame->setCheckState(KWidgetName, Qt::Unchecked);
         frame->setExpanded(true);
@@ -731,7 +727,7 @@ void FunctionWizard::updateWidgetsTree()
         Fixture* fxi = m_doc->fixture(fxID);
         Q_ASSERT(fxi != NULL);
 
-        frame->setData(KWidgetName, Qt::UserRole + 1, QVariant::fromValue((void *)fxi));
+        frame->setData(KWidgetName, Qt::UserRole + 1, QVariant::fromValue(static_cast<void*>(fxi)));
 
         quint8 fixtureCount = fxGrpItem->childCount();
         quint8 headCount = fxi->heads();
@@ -1039,17 +1035,17 @@ QSize FunctionWizard::recursiveCreateWidget(QTreeWidgetItem *item, VCWidget *par
 
             if (type)
             {
-                func = (Function *) childItem->data(KWidgetName, Qt::UserRole + 1).value<void *>();
+                func = static_cast<Function*>(childItem->data(KWidgetName, Qt::UserRole + 1).value<void *>());
             }
             else
             {
-                fxGrpItem = (QTreeWidgetItem *) childItem->data(KWidgetName, Qt::UserRole + 1).value<void *>();
+                fxGrpItem = static_cast<QTreeWidgetItem*>(childItem->data(KWidgetName, Qt::UserRole + 1).value<void *>());
                 channel = childItem->data(KWidgetName, Qt::UserRole + 2).toUInt();
             }
 
             if (childItem->text(KWidgetName).contains("Page"))
             {
-                VCFrame *frame = (VCFrame *)parent;
+                VCFrame *frame = static_cast<VCFrame*>(parent);
                 frame->setMultipageMode(true);
 
                 if (childItem->childCount() > 0)
@@ -1186,7 +1182,7 @@ void FunctionWizard::addWidgetsToVirtualConsole()
             int pType = 0;
             if (!wItem->text(KWidgetName).contains("Channels"))
             {
-                PaletteGenerator *pal = (PaletteGenerator *) wItem->data(KWidgetName, Qt::UserRole + 1).value<void *>();
+                const PaletteGenerator *pal = static_cast<PaletteGenerator*>(wItem->data(KWidgetName, Qt::UserRole + 1).value<void *>());
                 pType = pal->type();
             }
 

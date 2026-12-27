@@ -98,7 +98,7 @@ void SequenceItem::paint(QPainter *painter, const QStyleOptionGraphicsItem *opti
         // draw fade in line
         if (stepFadeIn > 0)
         {
-            int fadeXpos = xpos + ((timeUnit * (float)stepFadeIn) / 1000);
+            const int fadeXpos = xpos + ((timeUnit * static_cast<float>(stepFadeIn)) / 1000);
             // doesn't even draw it if too small
             if (fadeXpos - xpos > 5)
             {
@@ -106,7 +106,7 @@ void SequenceItem::paint(QPainter *painter, const QStyleOptionGraphicsItem *opti
                 painter->drawLine(xpos, TRACK_HEIGHT - 4, fadeXpos, 1);
             }
         }
-        float stepWidth = ((timeUnit * (float)stepDuration) / 1000);
+        const float stepWidth = ((timeUnit * static_cast<float>(stepDuration)) / 1000);
         // draw selected step
         if (stepIdx == m_selectedStep)
         {
@@ -127,7 +127,7 @@ void SequenceItem::paint(QPainter *painter, const QStyleOptionGraphicsItem *opti
         // draw fade out line
         if (stepFadeOut > 0)
         {
-            int fadeXpos = xpos + ((timeUnit * (float)stepFadeOut) / 1000);
+            int fadeXpos = xpos + ((timeUnit * static_cast<float>(stepFadeOut)) / 1000);
             // doesn't even draw it if too small
             if (fadeXpos - xpos > 5)
             {

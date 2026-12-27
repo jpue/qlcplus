@@ -75,7 +75,7 @@ void ConfigureMidiPlugin::slotMidiChannelValueChanged(int value)
     QVariant var = widget->property(PROP_DEV);
     Q_ASSERT(var.isValid() == true);
 
-    MidiDevice* dev = (MidiDevice*) var.toULongLong();
+    MidiDevice* dev = reinterpret_cast<MidiDevice*>(var.toULongLong());
     Q_ASSERT(dev != NULL);
 
     // Zero is a special value for OMNI mode
@@ -93,10 +93,10 @@ void ConfigureMidiPlugin::slotModeActivated(int index)
     QVariant var = combo->property(PROP_DEV);
     Q_ASSERT(var.isValid() == true);
 
-    MidiDevice* dev = (MidiDevice*) var.toULongLong();
+    MidiDevice* dev = reinterpret_cast<MidiDevice*>(var.toULongLong());
     Q_ASSERT(dev != NULL);
 
-    MidiDevice::Mode mode = (MidiDevice::Mode) combo->itemData(index).toInt();
+    MidiDevice::Mode mode = static_cast<MidiDevice::Mode>(combo->itemData(index).toInt());
     dev->setMode(mode);
 }
 
@@ -108,7 +108,7 @@ void ConfigureMidiPlugin::slotInitMessageActivated(int index)
     QVariant var = combo->property(PROP_DEV);
     Q_ASSERT(var.isValid() == true);
 
-    MidiDevice* dev = (MidiDevice*) var.toULongLong();
+    MidiDevice* dev = reinterpret_cast<MidiDevice*>(var.toULongLong());
     Q_ASSERT(dev != NULL);
 
     QString initMessage = combo->itemText(index);
@@ -123,7 +123,7 @@ void ConfigureMidiPlugin::slotInitMessageChanged(QString midiTemplateName)
     QVariant var = combo->property(PROP_DEV);
     Q_ASSERT(var.isValid() == true);
 
-    MidiDevice* dev = (MidiDevice*) var.toULongLong();
+    MidiDevice* dev = reinterpret_cast<MidiDevice*>(var.toULongLong());
     Q_ASSERT(dev != NULL);
     dev->setMidiTemplateName(midiTemplateName);
 }
@@ -144,15 +144,15 @@ void ConfigureMidiPlugin::slotUpdateTree()
         item->setText(COL_NAME, dev->name());
 
         QWidget* widget = createMidiChannelWidget(dev->midiChannel());
-        widget->setProperty(PROP_DEV, (qulonglong) dev);
+        widget->setProperty(PROP_DEV, reinterpret_cast<qulonglong>(dev));
         m_tree->setItemWidget(item, COL_CHANNEL, widget);
 
         widget = createModeWidget(dev->mode());
-        widget->setProperty(PROP_DEV, (qulonglong) dev);
+        widget->setProperty(PROP_DEV, reinterpret_cast<qulonglong>(dev));
         m_tree->setItemWidget(item, COL_MODE, widget);
 
         widget = createInitMessageWidget(dev->midiTemplateName());
-        widget->setProperty(PROP_DEV, (qulonglong) dev);
+        widget->setProperty(PROP_DEV, reinterpret_cast<qulonglong>(dev));
         m_tree->setItemWidget(item, COL_INITMESSAGE, widget);
     }
 
@@ -167,15 +167,15 @@ void ConfigureMidiPlugin::slotUpdateTree()
         item->setText(COL_NAME, dev->name());
 
         QWidget* widget = createMidiChannelWidget(dev->midiChannel());
-        widget->setProperty(PROP_DEV, (qulonglong) dev);
+        widget->setProperty(PROP_DEV, reinterpret_cast<qulonglong>(dev));
         m_tree->setItemWidget(item, COL_CHANNEL, widget);
 
         widget = createModeWidget(dev->mode());
-        widget->setProperty(PROP_DEV, (qulonglong) dev);
+        widget->setProperty(PROP_DEV, reinterpret_cast<qulonglong>(dev));
         m_tree->setItemWidget(item, COL_MODE, widget);
 
         widget = createInitMessageWidget(dev->midiTemplateName());
-        widget->setProperty(PROP_DEV, (qulonglong) dev);
+        widget->setProperty(PROP_DEV, reinterpret_cast<qulonglong>(dev));
         m_tree->setItemWidget(item, COL_INITMESSAGE, widget);
     }
 

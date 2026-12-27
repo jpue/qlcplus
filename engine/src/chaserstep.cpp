@@ -247,14 +247,14 @@ bool ChaserStep::loadXML(QXmlStreamReader &root, int& stepNumber, Doc *doc)
 
     if (holdFound == true)
     {
-        if ((int)hold < 0)
+        if (static_cast<int>(hold) < 0)
             duration = hold;
         else
             duration = fadeIn + hold;
     }
     else
     {
-        if ((int)duration < 0)
+        if (static_cast<int>(duration) < 0)
             hold = duration;
         else
             hold = duration - fadeIn;

@@ -351,7 +351,7 @@ void InputOutputManager::slotDeleteUniverse()
 {
     int uniIdx = m_list->currentRow();
 
-    Q_ASSERT((uniIdx + 1) == (int)(m_ioMap->universesCount()));
+    Q_ASSERT((uniIdx + 1) == static_cast<int>(m_ioMap->universesCount()));
 
     // Check if the universe is patched
     if (m_ioMap->isUniversePatched(uniIdx) == true)

@@ -182,7 +182,7 @@ QString MidiPlugin::outputInfo(quint32 output)
     }
     else
     {
-        if (output < (quint32)outputs().length())
+        if (output < static_cast<quint32>(outputs().length()))
             str += QString("<H3>%1 %2</H3>").arg(tr("Invalid Output")).arg(outputs()[output]);
     }
 
@@ -303,7 +303,7 @@ QString MidiPlugin::inputInfo(quint32 input)
     }
     else
     {
-        if (input < (quint32)inputs().length())
+        if (input < static_cast<quint32>(inputs().length()))
             str += QString("<H3>%1 %2</H3>").arg(tr("Invalid Input")).arg(inputs()[input]);
     }
 

@@ -37,13 +37,13 @@ NetworkPacketizer::NetworkPacketizer()
 void NetworkPacketizer::initializePacket(QByteArray &packet, int opCode) const
 {
     packet.clear();
-    packet.append((char)0xE6);            // protocol ID MSB
-    packet.append((char)0x86);            // protocol ID LSB
-    packet.append((char)(opCode >> 8));   // opCode MSB
-    packet.append((char)opCode & 0x00FF); // opCode LSB
-    packet.append((char)0x00);            // sections number
-    packet.append((char)0x00);            // sections length MSB
-    packet.append((char)0x00);            // sections length LSB
+    packet.append(char(0xE6));            // protocol ID MSB
+    packet.append(char(0x86));            // protocol ID LSB
+    packet.append(char(opCode >> 8));   // opCode MSB
+    packet.append(char(opCode & 0x00FF)); // opCode LSB
+    packet.append(char(0x00));            // sections number
+    packet.append(char(0x00));            // sections length MSB
+    packet.append(char(0x00));            // sections length LSB
 }
 
 void NetworkPacketizer::addSection(QByteArray &packet, QVariant value) const
@@ -57,17 +57,17 @@ void NetworkPacketizer::addSection(QByteArray &packet, QVariant value) const
     {
         case QMetaType::Bool:
             packet.append(BoolType);   // section type
-            packet.append(value.toBool() ? (char)0x01 : (char)0x00);
+            packet.append(value.toBool() ? char(0x01) : char(0x00));
         break;
         case QMetaType::Int:
         case QMetaType::UInt:
         {
             int intVal = value.toInt();
             packet.append(IntType);                 // section type
-            packet.append((char)(intVal >> 24));    // section data MSB3
-            packet.append((char)(intVal >> 16));    // section data MSB2
-            packet.append((char)(intVal >> 8));     // section data MSB1
-            packet.append((char)(intVal & 0x00FF)); // section data LSB
+            packet.append(static_cast<char>(intVal >> 24));    // section data MSB3
+            packet.append(static_cast<char>(intVal >> 16));    // section data MSB2
+            packet.append(static_cast<char>(intVal >> 8));     // section data MSB1
+            packet.append(static_cast<char>(intVal & 0x00FF)); // section data LSB
         }
         break;
         case QMetaType::Double:
@@ -81,8 +81,8 @@ void NetworkPacketizer::addSection(QByteArray &packet, QVariant value) const
         {
             QByteArray ba = value.toByteArray();
             packet.append(ByteArrayType);                // section type
-            packet.append((char)(ba.length() >> 8));     // section length MSB
-            packet.append((char)(ba.length() & 0x00FF)); // section length LSB
+            packet.append(static_cast<char>(ba.length() >> 8));     // section length MSB
+            packet.append(static_cast<char>(ba.length() & 0x00FF)); // section length LSB
             packet.append(ba);
         }
         break;
@@ -90,8 +90,8 @@ void NetworkPacketizer::addSection(QByteArray &packet, QVariant value) const
         {
             QByteArray strVal = value.toString().toUtf8();
             packet.append(StringType);                       // section type
-            packet.append((char)(strVal.length() >> 8));     // section length MSB
-            packet.append((char)(strVal.length() & 0x00FF)); // section length LSB
+            packet.append(static_cast<char>(strVal.length() >> 8));     // section length MSB
+            packet.append(static_cast<char>(strVal.length() & 0x00FF)); // section length LSB
             packet.append(strVal);
         }
         break;
@@ -136,14 +136,14 @@ void NetworkPacketizer::addSection(QByteArray &packet, QVariant value) const
         {
             QSize size = value.toSize();
             packet.append(SizeType);
-            packet.append((char)(size.width() >> 24));
-            packet.append((char)(size.width() >> 16));
-            packet.append((char)(size.width() >> 8));
-            packet.append((char)(size.width() & 0x00FF));
-            packet.append((char)(size.height() >> 24));
-            packet.append((char)(size.height() >> 16));
-            packet.append((char)(size.height() >> 8));
-            packet.append((char)(size.height() & 0x00FF));
+            packet.append(static_cast<char>(size.width() >> 24));
+            packet.append(static_cast<char>(size.width() >> 16));
+            packet.append(static_cast<char>(size.width() >> 8));
+            packet.append(static_cast<char>(size.width() & 0x00FF));
+            packet.append(static_cast<char>(size.height() >> 24));
+            packet.append(static_cast<char>(size.height() >> 16));
+            packet.append(static_cast<char>(size.height() >> 8));
+            packet.append(static_cast<char>(size.height() & 0x00FF));
         }
         break;
         case QMetaType::QColor:
@@ -152,10 +152,10 @@ void NetworkPacketizer::addSection(QByteArray &packet, QVariant value) const
             QColor color = value.value<QColor>();
             QRgb rgb = color.isValid() ? color.rgb() : 0;
             packet.append(ColorType);               // section type
-            packet.append((char)(rgb >> 24));    // section data MSB3
-            packet.append((char)(rgb >> 16));    // section data MSB2
-            packet.append((char)(rgb >> 8));     // section data MSB1
-            packet.append((char)(rgb & 0x00FF)); // section data LSB
+            packet.append(static_cast<char>(rgb >> 24));    // section data MSB3
+            packet.append(static_cast<char>(rgb >> 16));    // section data MSB2
+            packet.append(static_cast<char>(rgb >> 8));     // section data MSB1
+            packet.append(static_cast<char>(rgb & 0x00FF)); // section data LSB
         }
         break;
         case QMetaType::QFont:
@@ -163,8 +163,8 @@ void NetworkPacketizer::addSection(QByteArray &packet, QVariant value) const
             QFont font = value.value<QFont>();
             QByteArray strVal = font.toString().toUtf8();
             packet.append(FontType);                         // section type
-            packet.append((char)(strVal.length() >> 8));     // section length MSB
-            packet.append((char)(strVal.length() & 0x00FF)); // section length LSB
+            packet.append(static_cast<char>(strVal.length() >> 8));     // section length MSB
+            packet.append(static_cast<char>(strVal.length() & 0x00FF)); // section length LSB
             packet.append(strVal);
         }
         break;
@@ -190,49 +190,49 @@ void NetworkPacketizer::addSection(QByteArray &packet, QVariant value) const
             {
                 SceneValue scv = value.value<SceneValue>();
                 packet.append(SceneValueType);
-                packet.append((char)(scv.fxi >> 24));    // MSB3
-                packet.append((char)(scv.fxi >> 16));    // MSB2
-                packet.append((char)(scv.fxi >> 8));     // MSB1
-                packet.append((char)(scv.fxi & 0x00FF)); // LSB
-                packet.append((char)(scv.channel >> 8));     // MSB
-                packet.append((char)(scv.channel & 0x00FF)); // LSB
-                packet.append((char)(scv.value & 0x00FF));   // LSB
+                packet.append(static_cast<char>(scv.fxi >> 24));    // MSB3
+                packet.append(static_cast<char>(scv.fxi >> 16));    // MSB2
+                packet.append(static_cast<char>(scv.fxi >> 8));     // MSB1
+                packet.append(static_cast<char>(scv.fxi & 0x00FF)); // LSB
+                packet.append(static_cast<char>(scv.channel >> 8));     // MSB
+                packet.append(static_cast<char>(scv.channel & 0x00FF)); // LSB
+                packet.append(static_cast<char>(scv.value & 0x00FF));   // LSB
             }
             else if (value.canConvert<UIntPair>())
             {
                 UIntPair pairVal = value.value<UIntPair>();
                 packet.append(UIntPairType);
-                packet.append((char)(pairVal.first >> 24));    // MSB3
-                packet.append((char)(pairVal.first >> 16));    // MSB2
-                packet.append((char)(pairVal.first >> 8));     // MSB1
-                packet.append((char)(pairVal.first & 0x00FF)); // LSB
-                packet.append((char)(pairVal.second >> 24));    // MSB3
-                packet.append((char)(pairVal.second >> 16));    // MSB2
-                packet.append((char)(pairVal.second >> 8));     // MSB1
-                packet.append((char)(pairVal.second & 0x00FF)); // LSB
+                packet.append(static_cast<char>(pairVal.first >> 24));    // MSB3
+                packet.append(static_cast<char>(pairVal.first >> 16));    // MSB2
+                packet.append(static_cast<char>(pairVal.first >> 8));     // MSB1
+                packet.append(static_cast<char>(pairVal.first & 0x00FF)); // LSB
+                packet.append(static_cast<char>(pairVal.second >> 24));    // MSB3
+                packet.append(static_cast<char>(pairVal.second >> 16));    // MSB2
+                packet.append(static_cast<char>(pairVal.second >> 8));     // MSB1
+                packet.append(static_cast<char>(pairVal.second & 0x00FF)); // LSB
             }
             else if (value.canConvert<StringIntPair>())
             {
                 StringIntPair pairVal = value.value<StringIntPair>();
                 packet.append(StringIntPairType);
                 QByteArray strVal = pairVal.first.toUtf8();
-                packet.append((char)(strVal.length() >> 8));     // string length MSB
-                packet.append((char)(strVal.length() & 0x00FF)); // string length LSB
+                packet.append(static_cast<char>(strVal.length() >> 8));     // string length MSB
+                packet.append(static_cast<char>(strVal.length() & 0x00FF)); // string length LSB
                 packet.append(strVal);
-                packet.append((char)(pairVal.second >> 24));    // MSB3
-                packet.append((char)(pairVal.second >> 16));    // MSB2
-                packet.append((char)(pairVal.second >> 8));     // MSB1
-                packet.append((char)(pairVal.second & 0x00FF)); // LSB
+                packet.append(static_cast<char>(pairVal.second >> 24));    // MSB3
+                packet.append(static_cast<char>(pairVal.second >> 16));    // MSB2
+                packet.append(static_cast<char>(pairVal.second >> 8));     // MSB1
+                packet.append(static_cast<char>(pairVal.second & 0x00FF)); // LSB
             }
             else if (value.canConvert<StringDoublePair>())
             {
                 StringDoublePair pairVal = value.value<StringDoublePair>();
                 packet.append(StringDoublePairType);
                 QByteArray strVal = pairVal.first.toUtf8();
-                packet.append((char)(strVal.length() >> 8));     // string length MSB
-                packet.append((char)(strVal.length() & 0x00FF)); // string length LSB
+                packet.append(static_cast<char>(strVal.length() >> 8));     // string length MSB
+                packet.append(static_cast<char>(strVal.length() & 0x00FF)); // string length LSB
                 packet.append(strVal);
-                char *byteArray = (char*)&pairVal.second;
+                const char *byteArray = reinterpret_cast<char*>(&pairVal.second);
                 for (int ds = 0; ds < int(sizeof(double)); ds++)
                     packet.append(byteArray[ds]);
             }
@@ -241,12 +241,12 @@ void NetworkPacketizer::addSection(QByteArray &packet, QVariant value) const
                 StringStringPair pairVal = value.value<StringStringPair>();
                 packet.append(StringStringPairType);
                 QByteArray strVal = pairVal.first.toUtf8();
-                packet.append((char)(strVal.length() >> 8));     // string length MSB
-                packet.append((char)(strVal.length() & 0x00FF)); // string length LSB
+                packet.append(static_cast<char>(strVal.length() >> 8));     // string length MSB
+                packet.append(static_cast<char>(strVal.length() & 0x00FF)); // string length LSB
                 packet.append(strVal);
                 strVal = pairVal.second.toUtf8();
-                packet.append((char)(strVal.length() >> 8));     // string length MSB
-                packet.append((char)(strVal.length() & 0x00FF)); // string length LSB
+                packet.append(static_cast<char>(strVal.length() >> 8));     // string length MSB
+                packet.append(static_cast<char>(strVal.length() & 0x00FF)); // string length LSB
                 packet.append(strVal);
             }
             else
@@ -296,7 +296,7 @@ int NetworkPacketizer::decodePacket(QByteArray &packet, int &opCode, QVariantLis
     /* Check the protocol ID presence. There's no way to tell where the next
      * packet begins, so give up on the whole buffer instead of resyncing
      * byte by byte on data that will never be valid */
-    if (packet.at(0) != (char)0xE6 || packet.at(1) != (char)0x86)
+    if (packet.at(0) != char(0xE6) || packet.at(1) != char(0x86))
     {
         qWarning() << "[Packetizer] Invalid protocol ID. Discarding" << packet.length() << "bytes";
         return 0;
@@ -304,12 +304,12 @@ int NetworkPacketizer::decodePacket(QByteArray &packet, int &opCode, QVariantLis
 
     bytes_read += 2;
 
-    opCode = ((quint8)packet.at(bytes_read) << 8) + (quint8)packet.at(bytes_read + 1);
+    opCode = static_cast<quint8>(packet.at(bytes_read) << 8) + static_cast<quint8>(packet.at(bytes_read + 1));
     bytes_read += 2;
 
     sections_number = packet.at(bytes_read++);
 
-    sections_length = ((quint8)packet.at(bytes_read) << 8) + (quint8)packet.at(bytes_read + 1);
+    sections_length = static_cast<quint8>(packet.at(bytes_read) << 8) + static_cast<quint8>(packet.at(bytes_read + 1));
     bytes_read += 2;
 
     if (packet.length() < HEADER_LENGTH + sections_length)
@@ -367,7 +367,7 @@ int NetworkPacketizer::decodePacket(QByteArray &packet, int &opCode, QVariantLis
             break;
         }
 
-        quint8 sType = (quint8)ba.at(bytes_read++);
+        quint8 sType = static_cast<quint8>(ba.at(bytes_read++));
 
         switch(sType)
         {
@@ -375,15 +375,15 @@ int NetworkPacketizer::decodePacket(QByteArray &packet, int &opCode, QVariantLis
             {
                 if (int err = ensureBytes(1, "bool value"))
                     return err;
-                sections.append(QVariant((bool)ba.at(bytes_read++)));
+                sections.append(QVariant(static_cast<bool>(ba.at(bytes_read++))));
             }
             break;
             case IntType:
             {
                 if (int err = ensureBytes(4, "int value"))
                     return err;
-                int intVal = ((quint8)ba.at(bytes_read) << 24) + ((quint8)ba.at(bytes_read + 1) << 16) +
-                             ((quint8)ba.at(bytes_read + 2) << 8) + (quint8)ba.at(bytes_read + 3);
+                int intVal = static_cast<quint8>(ba.at(bytes_read) << 24) + static_cast<quint8>(ba.at(bytes_read + 1) << 16) +
+                             static_cast<quint8>(ba.at(bytes_read + 2) << 8) + static_cast<quint8>(ba.at(bytes_read + 3));
                 bytes_read += 4;
                 sections.append(QVariant(intVal));
             }
@@ -403,7 +403,7 @@ int NetworkPacketizer::decodePacket(QByteArray &packet, int &opCode, QVariantLis
                 if (int err = ensureBytes(2, "string length"))
                     return err;
                 QString strVal;
-                quint16 sLength = ((quint16)(quint8)ba.at(bytes_read) << 8) + (quint8)ba.at(bytes_read + 1);
+                quint16 sLength = static_cast<quint16>(ba.at(bytes_read) << 8) + static_cast<quint8>(ba.at(bytes_read + 1));
                 bytes_read += 2;
                 if (int err = ensureBytes(sLength, "string payload"))
                     return err;
@@ -427,7 +427,7 @@ int NetworkPacketizer::decodePacket(QByteArray &packet, int &opCode, QVariantLis
             {
                 if (int err = ensureBytes(2, "bytearray length"))
                     return err;
-                quint16 sLength = ((quint16)(quint8)ba.at(bytes_read) << 8) + (quint8)ba.at(bytes_read + 1);
+                quint16 sLength = static_cast<quint16>(ba.at(bytes_read) << 8) + static_cast<quint8>(ba.at(bytes_read + 1));
                 bytes_read += 2;
                 if (int err = ensureBytes(sLength, "bytearray payload"))
                     return err;
@@ -479,8 +479,8 @@ int NetworkPacketizer::decodePacket(QByteArray &packet, int &opCode, QVariantLis
             {
                 if (int err = ensureBytes(4, "color payload"))
                     return err;
-                QRgb rgbVal = ((quint8)ba.at(bytes_read) << 24) + ((quint8)ba.at(bytes_read + 1) << 16) +
-                             ((quint8)ba.at(bytes_read + 2) << 8) + (quint8)ba.at(bytes_read + 3);
+                QRgb rgbVal = static_cast<quint8>(ba.at(bytes_read) << 24) + static_cast<quint8>(ba.at(bytes_read + 1) << 16) +
+                             static_cast<quint8>(ba.at(bytes_read + 2) << 8) + static_cast<quint8>(ba.at(bytes_read + 3));
                 bytes_read += 4;
                 sections.append(QVariant(rgbVal ? QColor(rgbVal) : QColor()));
             }
@@ -489,11 +489,11 @@ int NetworkPacketizer::decodePacket(QByteArray &packet, int &opCode, QVariantLis
             {
                 if (int err = ensureBytes(8, "size payload"))
                     return err;
-                int width = ((quint8)ba.at(bytes_read) << 24) + ((quint8)ba.at(bytes_read + 1) << 16) +
-                            ((quint8)ba.at(bytes_read + 2) << 8) + (quint8)ba.at(bytes_read + 3);
+                int width = static_cast<quint8>(ba.at(bytes_read) << 24) + static_cast<quint8>(ba.at(bytes_read + 1) << 16) +
+                            static_cast<quint8>(ba.at(bytes_read + 2) << 8) + static_cast<quint8>(ba.at(bytes_read + 3));
                 bytes_read += 4;
-                int height = ((quint8)ba.at(bytes_read) << 24) + ((quint8)ba.at(bytes_read + 1) << 16) +
-                             ((quint8)ba.at(bytes_read + 2) << 8) + (quint8)ba.at(bytes_read + 3);
+                int height = static_cast<quint8>(ba.at(bytes_read) << 24) + static_cast<quint8>(ba.at(bytes_read + 1) << 16) +
+                             static_cast<quint8>(ba.at(bytes_read + 2) << 8) + static_cast<quint8>(ba.at(bytes_read + 3));
                 bytes_read += 4;
                 sections.append(QVariant(QSize(width, height)));
             }
@@ -503,12 +503,12 @@ int NetworkPacketizer::decodePacket(QByteArray &packet, int &opCode, QVariantLis
                 if (int err = ensureBytes(7, "scenevalue payload"))
                     return err;
                 SceneValue scv;
-                scv.fxi = ((quint8)ba.at(bytes_read) << 24) + ((quint8)ba.at(bytes_read + 1) << 16) +
-                           ((quint8)ba.at(bytes_read + 2) << 8) + (quint8)ba.at(bytes_read + 3);
+                scv.fxi = static_cast<quint8>(ba.at(bytes_read) << 24) + static_cast<quint8>(ba.at(bytes_read + 1) << 16) +
+                           static_cast<quint8>(ba.at(bytes_read + 2) << 8) + static_cast<quint8>(ba.at(bytes_read + 3));
                 bytes_read += 4;
-                scv.channel = ((quint8)ba.at(bytes_read) << 8) + (quint8)ba.at(bytes_read + 1);
+                scv.channel = static_cast<quint8>(ba.at(bytes_read) << 8) + static_cast<quint8>(ba.at(bytes_read + 1));
                 bytes_read += 2;
-                scv.value = (quint8)ba.at(bytes_read++);
+                scv.value = static_cast<quint8>(ba.at(bytes_read++));
 
                 QVariant var;
                 var.setValue(scv);
@@ -520,11 +520,11 @@ int NetworkPacketizer::decodePacket(QByteArray &packet, int &opCode, QVariantLis
                 if (int err = ensureBytes(8, "uintpair payload"))
                     return err;
                 UIntPair pairVal;
-                pairVal.first = ((quint8)ba.at(bytes_read) << 24) + ((quint8)ba.at(bytes_read + 1) << 16) +
-                                ((quint8)ba.at(bytes_read + 2) << 8) + (quint8)ba.at(bytes_read + 3);
+                pairVal.first = static_cast<quint8>(ba.at(bytes_read) << 24) + static_cast<quint8>(ba.at(bytes_read + 1) << 16) +
+                                static_cast<quint8>(ba.at(bytes_read + 2) << 8) + static_cast<quint8>(ba.at(bytes_read + 3));
                 bytes_read += 4;
-                pairVal.second = ((quint8)ba.at(bytes_read) << 24) + ((quint8)ba.at(bytes_read + 1) << 16) +
-                                 ((quint8)ba.at(bytes_read + 2) << 8) + (quint8)ba.at(bytes_read + 3);
+                pairVal.second = static_cast<quint8>(ba.at(bytes_read) << 24) + static_cast<quint8>(ba.at(bytes_read + 1) << 16) +
+                                 static_cast<quint8>(ba.at(bytes_read + 2) << 8) + static_cast<quint8>(ba.at(bytes_read + 3));
                 bytes_read += 4;
                 QVariant var;
                 var.setValue(pairVal);
@@ -537,7 +537,7 @@ int NetworkPacketizer::decodePacket(QByteArray &packet, int &opCode, QVariantLis
                     return err;
                 StringIntPair pairVal;
                 QString strVal;
-                quint16 sLength = ((quint16)(quint8)ba.at(bytes_read) << 8) + (quint8)ba.at(bytes_read + 1);
+                quint16 sLength = static_cast<quint16>(ba.at(bytes_read) << 8) + static_cast<quint8>(ba.at(bytes_read + 1));
                 bytes_read += 2;
                 if (int err = ensureBytes(sLength, "string/int pair string payload"))
                     return err;
@@ -548,8 +548,8 @@ int NetworkPacketizer::decodePacket(QByteArray &packet, int &opCode, QVariantLis
 
                 if (int err = ensureBytes(4, "string/int pair int payload"))
                     return err;
-                pairVal.second = ((quint8)ba.at(bytes_read) << 24) + ((quint8)ba.at(bytes_read + 1) << 16) +
-                                 ((quint8)ba.at(bytes_read + 2) << 8) + (quint8)ba.at(bytes_read + 3);
+                pairVal.second = static_cast<quint8>(ba.at(bytes_read) << 24) + static_cast<quint8>(ba.at(bytes_read + 1) << 16) +
+                                 static_cast<quint8>(ba.at(bytes_read + 2) << 8) + static_cast<quint8>(ba.at(bytes_read + 3));
                 bytes_read += 4;
 
                 QVariant var;
@@ -563,7 +563,7 @@ int NetworkPacketizer::decodePacket(QByteArray &packet, int &opCode, QVariantLis
                     return err;
                 StringDoublePair pairVal;
                 QString strVal;
-                quint16 sLength = ((quint16)(quint8)ba.at(bytes_read) << 8) + (quint8)ba.at(bytes_read + 1);
+                quint16 sLength = static_cast<quint16>(ba.at(bytes_read) << 8) + static_cast<quint8>(ba.at(bytes_read + 1));
                 bytes_read += 2;
                 if (int err = ensureBytes(sLength, "string/double pair string payload"))
                     return err;
@@ -576,7 +576,7 @@ int NetworkPacketizer::decodePacket(QByteArray &packet, int &opCode, QVariantLis
                     return err;
                 QByteArray dba = ba.mid(bytes_read, sizeof(double));
 
-                pairVal.second = *((double*)dba.data());
+                pairVal.second = *reinterpret_cast<double*>(dba.data());
                 bytes_read += dba.length();
 
                 QVariant var;
@@ -590,7 +590,7 @@ int NetworkPacketizer::decodePacket(QByteArray &packet, int &opCode, QVariantLis
                     return err;
                 StringStringPair pairVal;
                 QString strVal;
-                quint16 sLength = ((quint16)(quint8)ba.at(bytes_read) << 8) + (quint8)ba.at(bytes_read + 1);
+                quint16 sLength = static_cast<quint16>(ba.at(bytes_read) << 8) + static_cast<quint8>(ba.at(bytes_read + 1));
                 bytes_read += 2;
                 if (int err = ensureBytes(sLength, "string/string pair first payload"))
                     return err;
@@ -601,7 +601,7 @@ int NetworkPacketizer::decodePacket(QByteArray &packet, int &opCode, QVariantLis
 
                 if (int err = ensureBytes(2, "string/string pair second length"))
                     return err;
-                sLength = ((quint16)(quint8)ba.at(bytes_read) << 8) + (quint8)ba.at(bytes_read + 1);
+                sLength = static_cast<quint16>(ba.at(bytes_read) << 8) + static_cast<quint8>(ba.at(bytes_read + 1));
                 bytes_read += 2;
                 if (int err = ensureBytes(sLength, "string/string pair second payload"))
                     return err;

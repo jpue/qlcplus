@@ -300,7 +300,7 @@ void Show::moveTrack(Track *track, int direction)
 
     foreach (quint32 id, m_tracks.keys())
     {
-        qint32 signedID = (qint32)id;
+        qint32 signedID = static_cast<qint32>(id);
         if (signedID > maxID) maxID = signedID;
         if (direction == -1 && signedID > swapID && signedID < trkID)
             swapID = signedID;

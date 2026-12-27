@@ -229,7 +229,7 @@ void MonitorGraphicsView::updateGrid()
 {
     int itemsCount = m_gridItems.count();
     for (int i = 0; i < itemsCount; i++)
-        m_scene->removeItem((QGraphicsItem *)m_gridItems.takeLast());
+        m_scene->removeItem(static_cast<QGraphicsItem*>(m_gridItems.takeLast()));
 
     if (m_gridEnabled == true)
     {

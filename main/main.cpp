@@ -121,7 +121,7 @@ void qlcMessageHandler(QtMsgType type, const QMessageLogContext &context, const 
         if (QLCArgs::logToFile == true && QLCArgs::logFile.isOpen())
         {
             QLCArgs::logFile.write(localMsg);
-            QLCArgs::logFile.write((char *)"\n");
+            QLCArgs::logFile.write("\n");
             QLCArgs::logFile.flush();
         }
         fprintf(stderr, "%s\n", localMsg.constData());

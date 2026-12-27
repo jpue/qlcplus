@@ -60,7 +60,7 @@ HIDJsDevice::HIDJsDevice(HIDPlugin* parent, quint32 line, struct hid_device_info
                 assembleDevicesName(info),
                 QString(info->path))
 {
-    m_dev_info = (struct hid_device_info*) malloc (sizeof(struct hid_device_info));
+    m_dev_info = static_cast<struct hid_device_info*>(malloc(sizeof(struct hid_device_info)));
     memcpy(m_dev_info, info, sizeof(struct hid_device_info));
     m_capabilities = QLCIOPlugin::Input;
 }

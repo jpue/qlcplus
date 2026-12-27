@@ -61,7 +61,7 @@ QIcon Scene::getIcon() const
 
 quint32 Scene::totalDuration()
 {
-    return (quint32)duration();
+    return static_cast<quint32>(duration());
 }
 
 /*****************************************************************************

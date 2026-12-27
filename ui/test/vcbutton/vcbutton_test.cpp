@@ -69,7 +69,7 @@ void VCButton_Test::initial()
 
     VCButton btn(&w, m_doc);
     QCOMPARE(btn.objectName(), QString("VCButton"));
-    QCOMPARE(btn.frameStyle(), (int) KVCFrameStyleNone);
+    QCOMPARE(btn.frameStyle(), static_cast<int>(KVCFrameStyleNone));
     QCOMPARE(btn.caption(), QString());
     QCOMPARE(btn.size(), QSize(50, 50));
     QCOMPARE(btn.function(), Function::invalidId());
@@ -136,7 +136,7 @@ void VCButton_Test::action()
 
     QCOMPARE(VCButton::actionToString(VCButton::Toggle), QString("Toggle"));
     QCOMPARE(VCButton::actionToString(VCButton::Flash), QString("Flash"));
-    QCOMPARE(VCButton::actionToString((VCButton::Action) 31337), QString("Toggle"));
+    QCOMPARE(VCButton::actionToString(static_cast<VCButton::Action>(31337)), QString("Toggle"));
     QCOMPARE(VCButton::stringToAction("Toggle"), VCButton::Toggle);
     QCOMPARE(VCButton::stringToAction("Flash"), VCButton::Flash);
     QCOMPARE(VCButton::stringToAction("Foobar"), VCButton::Toggle);

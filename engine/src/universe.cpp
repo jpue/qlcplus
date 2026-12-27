@@ -853,7 +853,7 @@ void Universe::disconnectInputPatch()
 
 void Universe::setChannelCapability(ushort channel, QLCChannel::Group group, ChannelType forcedType)
 {
-    if (channel >= (ushort)m_channelsMask->length())
+    if (channel >= static_cast<ushort>(m_channelsMask->length()))
         return;
 
     if (Utils::vectorRemove(m_intensityChannels, channel))
@@ -907,7 +907,7 @@ void Universe::setChannelCapability(ushort channel, QLCChannel::Group group, Cha
 
 uchar Universe::channelCapabilities(ushort channel) const
 {
-    if (channel >= (ushort)m_channelsMask->length())
+    if (channel >= static_cast<ushort>(m_channelsMask->length()))
         return Undefined;
 
     return m_channelsMask->at(channel);
@@ -930,7 +930,7 @@ void Universe::setChannelDefaultValue(ushort channel, uchar value)
 
 void Universe::setChannelModifier(ushort channel, ChannelModifier *modifier)
 {
-    if (channel >= (ushort)m_modifiers.count())
+    if (channel >= static_cast<ushort>(m_modifiers.count()))
         return;
 
     m_modifiers[channel] = modifier;
@@ -954,7 +954,7 @@ void Universe::setChannelModifier(ushort channel, ChannelModifier *modifier)
 
 void Universe::resetChannelCapability(ushort channel)
 {
-    if (channel >= (ushort)m_channelsMask->length())
+    if (channel >= static_cast<ushort>(m_channelsMask->length()))
         return;
 
     if (Utils::vectorRemove(m_intensityChannels, channel))
@@ -972,7 +972,7 @@ void Universe::resetChannelCapability(ushort channel)
 
 ChannelModifier *Universe::channelModifier(ushort channel)
 {
-    if (channel >= (ushort)m_modifiers.count())
+    if (channel >= static_cast<ushort>(m_modifiers.count()))
         return NULL;
 
     return m_modifiers.at(channel);
@@ -1023,7 +1023,7 @@ bool Universe::write(int address, uchar value, bool forceLTP)
 
     if (m_channelsMask->at(address) & HTP)
     {
-        if (forceLTP == false && value < (uchar)m_preGMValues->at(address))
+        if (forceLTP == false && value < static_cast<uchar>(m_preGMValues->at(address)))
         {
             return false;
         }
@@ -1049,9 +1049,9 @@ bool Universe::writeMultiple(int address, quint32 value, int channelCount)
 
         // preserve non HTP channels for blackout
         if ((m_channelsMask->at(address + i) & HTP) == 0)
-            (*m_blackoutValues)[address + i] = ((uchar *)&value)[channelCount - 1 - i];
+            (*m_blackoutValues)[address + i] = (reinterpret_cast<uchar*>(&value))[channelCount - 1 - i];
 
-        (*m_preGMValues)[address + i] = ((uchar *)&value)[channelCount - 1 - i];
+        (*m_preGMValues)[address + i] = (reinterpret_cast<uchar*>(&value))[channelCount - 1 - i];
 
         updatePostGMValue(address + i);
     }
@@ -1082,12 +1082,12 @@ bool Universe::writeRelative(int address, quint32 value, int channelCount)
         for (int i = 0; i < channelCount; i++)
             currentValue = (currentValue << 8) + uchar(m_preGMValues->at(address + i));
 
-        currentValue = qint32(CLAMP((qint32)currentValue + (qint32)value - RELATIVE_ZERO_16BIT, 0, 0xFFFF));
+        currentValue = qint32(CLAMP(static_cast<qint32>(currentValue) + static_cast<qint32>(value) - RELATIVE_ZERO_16BIT, 0, 0xFFFF));
 
         for (int i = 0; i < channelCount; i++)
         {
-            (*m_preGMValues)[address + i] = ((uchar *)&currentValue)[channelCount - 1 - i];
-            (*m_blackoutValues)[address + i] = ((uchar *)&currentValue)[channelCount - 1 - i];
+            (*m_preGMValues)[address + i] = (reinterpret_cast<uchar*>(&currentValue))[channelCount - 1 - i];
+            (*m_blackoutValues)[address + i] = (reinterpret_cast<uchar*>(&currentValue))[channelCount - 1 - i];
             updatePostGMValue(address + i);
         }
     }

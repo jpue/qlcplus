@@ -110,12 +110,12 @@ quint32 QLCInputSource::channel() const
 void QLCInputSource::setPage(ushort pgNum)
 {
     quint32 chCopy = m_channel & 0x0000FFFF;
-    m_channel = ((quint32)pgNum << 16) | chCopy;
+    m_channel = (static_cast<quint32>(pgNum) << 16) | chCopy;
 }
 
 ushort QLCInputSource::page() const
 {
-    return (ushort)(m_channel >> 16);
+    return static_cast<ushort>(m_channel >> 16);
 }
 
 void QLCInputSource::setID(quint32 id)
@@ -263,7 +263,7 @@ void QLCInputSource::updateInputValue(uchar value)
 
         // ...then step the actual item value (kept in sync via feedback) by
         // the sensitivity, so the encoder acts relative to the current position
-        m_outputValue = CLAMP(m_outputValue + (char)m_sensitivity, 0, UCHAR_MAX);
+        m_outputValue = CLAMP(m_outputValue + static_cast<char>(m_sensitivity), 0, UCHAR_MAX);
         uchar newValue = m_outputValue;
         locker.unlock();
         emit inputValueChanged(m_universe, m_channel, newValue);

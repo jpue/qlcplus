@@ -194,9 +194,9 @@ void MonitorFixture_Test::channelValueStyles()
         QCOMPARE(mof.m_channelLabels[i]->text(), str.asprintf("<B>%.3d</B>", i + fxi->address() + 1));
 
         QVERIFY(mof.m_valueLabels[i] != NULL);
-        QCOMPARE(mof.m_valueLabels[i]->text(), str.asprintf("%.3d", (int) ceil(SCALE(qreal((i + 1) * 10),
-                                                                                     qreal(0), qreal(UCHAR_MAX),
-                                                                                     qreal(0), qreal(100)))));
+        QCOMPARE(mof.m_valueLabels[i]->text(), str.asprintf("%.3d", static_cast<int>(ceil(SCALE(qreal((i + 1) * 10),
+                                                                                                qreal(0), qreal(UCHAR_MAX),
+                                                                                                qreal(0), qreal(100))))));
     }
 }
 

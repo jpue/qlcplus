@@ -211,7 +211,7 @@ void SpeedDial::setValue(int ms, bool emitValue)
     m_value = ms;
     setSpinValues(ms);
 
-    if (ms == (int) Function::infiniteSpeed())
+    if (ms == static_cast<int>(Function::infiniteSpeed()))
         m_infiniteCheck->setChecked(true);
     else
         m_infiniteCheck->setChecked(false);
@@ -269,7 +269,7 @@ void SpeedDial::updateTapTimer()
     if (m_tapTickTimer)
         m_tapTickTimer->stop();
 
-    if (m_value != (int) Function::infiniteSpeed()
+    if (m_value != static_cast<int>(Function::infiniteSpeed())
        && m_tapTickTimer == NULL)
     {
         m_tapTickTimer = new QTimer();
@@ -304,7 +304,7 @@ void SpeedDial::setSpinValues(int ms)
     m_sec->blockSignals(true);
     m_ms->blockSignals(true);
 
-    if (ms == (int) Function::infiniteSpeed())
+    if (ms == static_cast<int>(Function::infiniteSpeed()))
     {
         m_hrs->setValue(m_hrs->minimum());
         m_min->setValue(m_min->minimum());

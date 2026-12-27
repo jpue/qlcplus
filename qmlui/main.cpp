@@ -190,7 +190,7 @@ int main(int argc, char *argv[])
                     if (logFile.isOpen())
                     {
                         logFile.write(localMsg);
-                        logFile.write((char *)"\n");
+                        logFile.write("\n");
                         logFile.flush();
                     }
 

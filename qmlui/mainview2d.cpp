@@ -426,7 +426,7 @@ void MainView2D::updateFixtureItem(Fixture *fixture, quint16 headIndex, quint16 
     // so treat this as a special case and go straight to the point
     if (fixture->type() == QLCFixtureDef::Dimmer)
     {
-        qreal value = (qreal)fixture->channelValueAt(headIndex) / 255.0;
+        qreal value = static_cast<qreal>(fixture->channelValueAt(headIndex)) / 255.0;
         QMetaObject::invokeMethod(fxItem, "setHeadIntensity",
                 Q_ARG(QVariant, 0),
                 Q_ARG(QVariant, value));
@@ -456,7 +456,7 @@ void MainView2D::updateFixtureItem(Fixture *fixture, quint16 headIndex, quint16 
         qreal intensityValue = 1.0;
 
         if (headDimmerChannel != QLCChannel::invalid())
-            intensityValue = (qreal)fixture->channelValueAt(headDimmerChannel) / 255;
+            intensityValue = static_cast<qreal>(fixture->channelValueAt(headDimmerChannel)) / 255;
 
         if (headDimmerChannel != masterDimmerChannel)
             intensityValue *= masterDimmerValue;

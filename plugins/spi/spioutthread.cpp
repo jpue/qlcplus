@@ -135,8 +135,8 @@ void SPIOutThread::writeData(const QByteArray &data)
         // on Simon Newton's measurements on a Raspberry Pi
         // where 512 bytes at 1Mhz takes about 70ms to be sent
 
-        double byteWriteTimeuS = (double)(70000.0 / ((double)m_speed / 1000000.0)) / 512.0; // time taken to write a byte
-        m_estimatedWireTime = byteWriteTimeuS * (double)data.size();
+        const double byteWriteTimeuS = static_cast<double>(70000.0 / (static_cast<double>(m_speed) / 1000000.0)) / 512.0; // time taken to write a byte
+        m_estimatedWireTime = byteWriteTimeuS * static_cast<double>(data.size());
         m_dataSize = data.size();
         qDebug() << "[SPI out thread] estimated sleep time:" << m_estimatedWireTime;
     }

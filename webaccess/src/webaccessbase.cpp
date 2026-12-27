@@ -677,7 +677,7 @@ bool WebAccessBase::handleCommonWebSocketCommand(QHttpConnection *conn, const We
                 return true;
             }
 
-            m_auth->addUser(username, password, (WebAccessUserLevel)level);
+            m_auth->addUser(username, password, static_cast<WebAccessUserLevel>(level));
         }
         else if (cmdList.at(1) == "DEL_USER")
         {
@@ -710,7 +710,7 @@ bool WebAccessBase::handleCommonWebSocketCommand(QHttpConnection *conn, const We
                 return true;
             }
 
-            m_auth->setUserLevel(username, (WebAccessUserLevel)level);
+            m_auth->setUserLevel(username, static_cast<WebAccessUserLevel>(level));
         }
         else
         {

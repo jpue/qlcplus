@@ -155,9 +155,9 @@ void Velleman::writeUniverse(quint32 universe, quint32 output, const QByteArray 
         return;
 
     qDebug() << "Sending" << data.size() << "bytes";
-    SetChannelCount((qint32)data.size());
+    SetChannelCount(static_cast<qint32>(data.size()));
     for (int i = 0; i < data.size(); i++)
-        m_values[i] = (qint32)(uchar(data.at(i)));
+        m_values[i] = static_cast<qint32>(uchar(data.at(i)));
 
     SetAllData(m_values);
 }

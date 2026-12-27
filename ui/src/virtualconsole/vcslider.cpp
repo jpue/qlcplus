@@ -714,7 +714,7 @@ void VCSlider::slotUniverseWritten(quint32 idx, const QByteArray &universeData)
             continue;
 
         quint32 dmx_ch = absAddress & 0x01FF;
-        if (dmx_ch >= (quint32)universeData.length())
+        if (dmx_ch >= static_cast<quint32>(universeData.length()))
             continue;
 
         uchar chValue = universeData.at(dmx_ch);
@@ -725,7 +725,7 @@ void VCSlider::slotUniverseWritten(quint32 idx, const QByteArray &universeData)
         }
         else
         {
-            if (chValue != (uchar)monitorSliderValue)
+            if (chValue != static_cast<uchar>(monitorSliderValue))
             {
                 mixedDMXlevels = true;
                 // no need to proceed further as mixed values cannot
@@ -806,13 +806,13 @@ void VCSlider::setClickAndGoWidgetFromLevel(uchar level)
             f = SCALE(float(level), float(m_slider->minimum()),
                       float(m_slider->maximum()), float(0), float(200));
 
-        if ((uchar)f == 0)
+        if (static_cast<uchar>(f) == 0)
         {
             px.fill(Qt::black);
         }
         else
         {
-            QColor modColor = m_cngRGBvalue.lighter((uchar)f);
+            QColor modColor = m_cngRGBvalue.lighter(static_cast<uchar>(f));
             px.fill(modColor);
         }
         m_cngButton->setIcon(px);

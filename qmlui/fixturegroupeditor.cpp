@@ -619,7 +619,7 @@ void FixtureGroupEditor::transformSelection(int transformation)
     {
         for (int x = 0; x < trImage.width(); x++)
         {
-            unsigned int pixel = 0x00FFFFFF & (unsigned int)trImage.pixel(x, y);
+            const unsigned int pixel = 0x00FFFFFF & static_cast<unsigned int>(trImage.pixel(x, y));
             //qDebug() << x << y << "pixel:" << QString::number(pixel);
 
             if (pixel == 0)

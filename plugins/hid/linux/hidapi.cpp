@@ -102,7 +102,7 @@ static __u32 detect_kernel_version(void)
 
 static hid_device *new_hid_device(void)
 {
-    hid_device *dev = (hid_device *)calloc(1, sizeof(hid_device));
+    hid_device *dev = static_cast<hid_device*>(calloc(1, sizeof(hid_device)));
 	dev->device_handle = -1;
 	dev->blocking = 1;
 	dev->uses_numbered_reports = 0;
@@ -118,10 +118,10 @@ static wchar_t *utf8_to_wchar_t(const char *utf8)
 
 	if (utf8) {
 		size_t wlen = mbstowcs(NULL, utf8, 0);
-		if ((size_t) -1 == wlen) {
+		if (static_cast<size_t>(-1) == wlen) {
 			return wcsdup(L"");
 		}
-        ret = (wchar_t *)calloc(wlen+1, sizeof(wchar_t));
+        ret = reinterpret_cast<wchar_t*>(calloc(wlen+1, sizeof(wchar_t)));
 		mbstowcs(ret, utf8, wlen+1);
 		ret[wlen] = 0x0000;
 	}
@@ -313,11 +313,11 @@ static int get_device_string(hid_device *dev, enum device_string_id key, wchar_t
 						break;
 					case DEVICE_STRING_PRODUCT:
 						retm = mbstowcs(string, product_name_utf8, maxlen);
-						ret = (retm == (size_t)-1)? -1: 0;
+						ret = (retm == static_cast<size_t>(-1))? -1: 0;
 						break;
 					case DEVICE_STRING_SERIAL:
 						retm = mbstowcs(string, serial_number_utf8, maxlen);
-						ret = (retm == (size_t)-1)? -1: 0;
+						ret = (retm == static_cast<size_t>(-1))? -1: 0;
 						break;
 					case DEVICE_STRING_COUNT:
 					default:
@@ -346,7 +346,7 @@ static int get_device_string(hid_device *dev, enum device_string_id key, wchar_t
 					if (str) {
 						/* Convert the string from UTF-8 to wchar_t */
 						retm = mbstowcs(string, str, maxlen);
-						ret = (retm == (size_t)-1)? -1: 0;
+						ret = (retm == static_cast<size_t>(-1))? -1: 0;
 						goto end;
 					}
 				}
@@ -478,7 +478,7 @@ struct hid_device_info  HID_API_EXPORT *hid_enumerate(unsigned short vendor_id, 
 			struct hid_device_info *tmp;
 
 			/* VID/PID match. Create the record. */
-            tmp = (hid_device_info *)malloc(sizeof(struct hid_device_info));
+            tmp = reinterpret_cast<hid_device_info*>(malloc(sizeof(struct hid_device_info)));
 			if (cur_dev) {
 				cur_dev->next = tmp;
 			}

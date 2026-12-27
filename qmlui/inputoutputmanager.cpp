@@ -120,7 +120,7 @@ QVariant InputOutputManager::universesListModel() const
 
     QVariantMap allMap;
     allMap.insert("mLabel", tr("All universes"));
-    allMap.insert("mValue", (int)Universe::invalid());
+    allMap.insert("mValue", static_cast<int>(Universe::invalid()));
     universesList.append(allMap);
 
     for (Universe *uni : m_ioMap->universes())
@@ -544,7 +544,7 @@ QVariant InputOutputManager::universeInputSources(int universe)
             }
             quint32 uni = m_ioMap->inputMapping(pluginName, i);
             if (uni == InputOutputMap::invalidUniverse() ||
-               (uni == (quint32)universe || plugin->capabilities() & QLCIOPlugin::Infinite))
+               (uni == static_cast<quint32>(universe) || plugin->capabilities() & QLCIOPlugin::Infinite))
             {
                 QVariantMap lineMap;
                 lineMap.insert("universe", universe);
@@ -585,7 +585,7 @@ QVariant InputOutputManager::universeOutputSources(int universe)
             }
             quint32 uni = m_ioMap->outputMapping(pluginName, i);
             if (uni == InputOutputMap::invalidUniverse() ||
-               (uni == (quint32)universe || plugin->capabilities() & QLCIOPlugin::Infinite))
+               (uni == static_cast<quint32>(universe) || plugin->capabilities() & QLCIOPlugin::Infinite))
             {
                 QVariantMap lineMap;
                 lineMap.insert("universe", universe);
@@ -626,7 +626,7 @@ QVariant InputOutputManager::universeFeedbackSources(int universe)
     {
         quint32 uni = m_ioMap->outputMapping(pluginName, i);
         if (uni == InputOutputMap::invalidUniverse() ||
-           (uni == (quint32)universe || (plugin && plugin->capabilities() & QLCIOPlugin::Infinite)))
+           (uni == static_cast<quint32>(universe) || (plugin && plugin->capabilities() & QLCIOPlugin::Infinite)))
         {
             QVariantMap lineMap;
             lineMap.insert("universe", universe);
@@ -700,7 +700,7 @@ bool InputOutputManager::setFeedbackPatch(int universe, bool enable)
 
 void InputOutputManager::setFeedbackLine(int universe, QString plugin, int line)
 {
-    m_ioMap->setOutputPatch(universe, plugin, "", "", (quint32)line, true);
+    m_ioMap->setOutputPatch(universe, plugin, "", "", static_cast<quint32>(line), true);
     m_doc->setModified();
 }
 

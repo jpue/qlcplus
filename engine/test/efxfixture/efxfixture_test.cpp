@@ -459,10 +459,10 @@ void EFXFixture_Test::setPoint8bit()
     QCOMPARE(fader->channels().count(), 2);
     universe->processFaders(MasterTimer::tick());
 
-    QCOMPARE((int)universe->preGMValues()[m_fixture8bitAddress + 0], 5);
-    QCOMPARE((int)universe->preGMValues()[m_fixture8bitAddress + 1], 1);
-    QCOMPARE((int)universe->preGMValues()[m_fixture8bitAddress + 2], 0); /* No LSB channels */
-    QCOMPARE((int)universe->preGMValues()[m_fixture8bitAddress + 3], 0); /* No LSB channels */
+    QCOMPARE(static_cast<int>(universe->preGMValues()[m_fixture8bitAddress + 0]), 5);
+    QCOMPARE(static_cast<int>(universe->preGMValues()[m_fixture8bitAddress + 1]), 1);
+    QCOMPARE(static_cast<int>(universe->preGMValues()[m_fixture8bitAddress + 2]), 0); /* No LSB channels */
+    QCOMPARE(static_cast<int>(universe->preGMValues()[m_fixture8bitAddress + 3]), 0); /* No LSB channels */
 }
 
 void EFXFixture_Test::setPoint16bit()
@@ -479,10 +479,10 @@ void EFXFixture_Test::setPoint16bit()
     ef.setPointPanTilt(ua, fader, 5.4, 1.5); // PMSB: 5, PLSB: 0.4, TMSB: 1 (102), TLSB: 0.5(127)
     QCOMPARE(fader->channels().count(), 4);
     universe->processFaders(MasterTimer::tick());
-    QCOMPARE((int)universe->preGMValues()[m_fixture16bitAddress + 0], 5);
-    QCOMPARE((int)universe->preGMValues()[m_fixture16bitAddress + 1], 1);
-    QCOMPARE((int)universe->preGMValues()[m_fixture16bitAddress + 2], 102); /* 255 * 0.4 */
-    QCOMPARE((int)universe->preGMValues()[m_fixture16bitAddress + 3], 127); /* 255 * 0.5 */
+    QCOMPARE(static_cast<int>(universe->preGMValues()[m_fixture16bitAddress + 0]), 5);
+    QCOMPARE(static_cast<int>(universe->preGMValues()[m_fixture16bitAddress + 1]), 1);
+    QCOMPARE(static_cast<int>(universe->preGMValues()[m_fixture16bitAddress + 2]), 102); /* 255 * 0.4 */
+    QCOMPARE(static_cast<int>(universe->preGMValues()[m_fixture16bitAddress + 3]), 127); /* 255 * 0.5 */
 }
 
 void EFXFixture_Test::setPointPanOnly()
@@ -499,10 +499,10 @@ void EFXFixture_Test::setPointPanOnly()
     ef.setPointPanTilt(ua, fader, 5.4, 1.5); // PMSB: 5, PLSB: 0.4, TMSB: 1 (102), TLSB: 0.5(127)
     QCOMPARE(fader->channels().count(), 1);
     universe->processFaders(MasterTimer::tick());
-    QCOMPARE((int)universe->preGMValues()[m_fixturePanOnlyAddress + 0], 5); /* Pan */
-    QCOMPARE((int)universe->preGMValues()[m_fixturePanOnlyAddress + 1], 0);
-    QCOMPARE((int)universe->preGMValues()[m_fixturePanOnlyAddress + 2], 0);
-    QCOMPARE((int)universe->preGMValues()[m_fixturePanOnlyAddress + 3], 0);
+    QCOMPARE(static_cast<int>(universe->preGMValues()[m_fixturePanOnlyAddress + 0]), 5); /* Pan */
+    QCOMPARE(static_cast<int>(universe->preGMValues()[m_fixturePanOnlyAddress + 1]), 0);
+    QCOMPARE(static_cast<int>(universe->preGMValues()[m_fixturePanOnlyAddress + 2]), 0);
+    QCOMPARE(static_cast<int>(universe->preGMValues()[m_fixturePanOnlyAddress + 3]), 0);
 }
 
 void EFXFixture_Test::setPointLedBar()
@@ -520,10 +520,10 @@ void EFXFixture_Test::setPointLedBar()
     QCOMPARE(fader->channels().count(), 1);
     universe->processFaders(MasterTimer::tick());
 
-    QCOMPARE((int)universe->preGMValues()[m_fixtureLedBarAddress + 0], 1); /* Tilt */
-    QCOMPARE((int)universe->preGMValues()[m_fixtureLedBarAddress + 1], 0);
-    QCOMPARE((int)universe->preGMValues()[m_fixtureLedBarAddress + 2], 0);
-    QCOMPARE((int)universe->preGMValues()[m_fixtureLedBarAddress + 3], 0);
+    QCOMPARE(static_cast<int>(universe->preGMValues()[m_fixtureLedBarAddress + 0]), 1); /* Tilt */
+    QCOMPARE(static_cast<int>(universe->preGMValues()[m_fixtureLedBarAddress + 1]), 0);
+    QCOMPARE(static_cast<int>(universe->preGMValues()[m_fixtureLedBarAddress + 2]), 0);
+    QCOMPARE(static_cast<int>(universe->preGMValues()[m_fixtureLedBarAddress + 3]), 0);
 }
 
 

@@ -56,7 +56,7 @@ void RGBAlgorithm::setColors(QVector<QColor> colors)
 
 QColor RGBAlgorithm::getColor(uint i) const
 {
-    if (i >= (uint)m_colors.count())
+    if (i >= static_cast<uint>(m_colors.count()))
         return QColor();
 
     return m_colors[i];

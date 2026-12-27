@@ -606,13 +606,13 @@ void MonitorFixtureItem::contextMenuEvent(QGraphicsSceneContextMenuEvent *)
 void MonitorFixtureItem::computeTiltPosition(FixtureHead *h, uchar value)
 {
     // find the TILT degrees based on value
-    h->m_tiltDegrees = ((double)value * h->m_tiltMaxDegrees) / (256.0 - 1/256) - (h->m_tiltMaxDegrees / 2);
+    h->m_tiltDegrees = (static_cast<double>(value) * h->m_tiltMaxDegrees) / (256.0 - 1/256) - (h->m_tiltMaxDegrees / 2);
     //qDebug() << "TILT degrees:" << h->m_tiltDegrees;
 }
 
 void MonitorFixtureItem::computePanPosition(FixtureHead *h, uchar value)
 {
     // find the PAN degrees based on value
-    h->m_panDegrees = ((double)value * h->m_panMaxDegrees) / (256.0 - 1/256) - (h->m_panMaxDegrees / 2);
+    h->m_panDegrees = (static_cast<double>(value) * h->m_panMaxDegrees) / (256.0 - 1/256) - (h->m_panMaxDegrees / 2);
     //qDebug() << "PAN degrees:" << h->m_panDegrees;
 }

@@ -102,7 +102,7 @@ void ShowManager::setCurrentShowID(int currentShowID)
 {
     if (m_currentShow != nullptr)
     {
-        if (m_currentShow->id() == (quint32)currentShowID)
+        if (m_currentShow->id() == static_cast<quint32>(currentShowID))
             return;
         disconnect(m_currentShow, SIGNAL(timeChanged(quint32)), this, SLOT(slotTimeChanged(quint32)));
         disconnect(m_currentShow, SIGNAL(showFinished()), this, SLOT(slotShowFinished()));
@@ -222,13 +222,13 @@ QVariantList ShowManager::getSnapEdges(quint32 excludeFuncId,
 
             if (timeDivision() == Show::Time)
             {
-                startX = ((double)sf->startTime() * m_tickSize) / (m_timeScale * 1000.0);
-                endX = ((double)endTime * m_tickSize) / (m_timeScale * 1000.0);
+                startX = (static_cast<double>(sf->startTime()) * m_tickSize) / (m_timeScale * 1000.0);
+                endX = (static_cast<double>(endTime) * m_tickSize) / (m_timeScale * 1000.0);
             }
             else
             {
-                startX = (m_tickSize / beatsDivision) * ((double)sf->startTime() / 1000.0);
-                endX = (m_tickSize / beatsDivision) * ((double)endTime / 1000.0);
+                startX = (m_tickSize / beatsDivision) * (static_cast<double>(sf->startTime()) / 1000.0);
+                endX = (m_tickSize / beatsDivision) * (static_cast<double>(endTime) / 1000.0);
             }
 
             // filter: skip items entirely outside the visible viewport
@@ -305,8 +305,8 @@ void ShowManager::setTimeDivision(Show::TimeDivision division)
                 if (func == nullptr || func->tempoType() != Function::Beats)
                     continue;
 
-                quint32 startBeats = qRound((double)sf->startTime() / 1000.0);
-                quint32 durationBeats = qRound((double)sf->duration() / 1000.0);
+                quint32 startBeats = qRound(static_cast<double>(sf->startTime()) / 1000.0);
+                quint32 durationBeats = qRound(static_cast<double>(sf->duration()) / 1000.0);
                 if (durationBeats == 0)
                     durationBeats = 1;
 
@@ -599,7 +599,7 @@ void ShowManager::addItems(QQuickItem *parent, int trackIdx, int startTime, QVar
            Function keeps its own tempo type regardless of the Show's
            division, convert it to that Function's unit when they differ,
            using the live BPM */
-        quint32 itemStartTime = (quint32)startTime;
+        quint32 itemStartTime = static_cast<quint32>(startTime);
         bool showIsBeats = timeDivision() != Show::Time;
         bool funcIsBeats = func->tempoType() == Function::Beats;
 
@@ -1725,7 +1725,7 @@ void ShowManager::setSelectedItemsLock(bool lock)
 
 void ShowManager::slotTimeChanged(quint32 msec_time)
 {
-    m_currentTime = (int)msec_time;
+    m_currentTime = static_cast<int>(msec_time);
     emit currentTimeChanged(m_currentTime);
 }
 

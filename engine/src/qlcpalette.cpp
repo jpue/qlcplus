@@ -700,7 +700,7 @@ QList<SceneValue> QLCPalette::valuesFromFixtures(Doc *doc, QList<quint32> fixtur
                     qreal tiltDeg = qRadiansToDegrees(qAcos(QVector3D::dotProduct(dir, lya)));
 
                     QLCPhysical phy = fixture->fixtureMode()->physical();
-                    tiltDeg = qBound(0.0, tiltDeg, (qreal)(phy.focusTiltMax() / 2));
+                    tiltDeg = qBound(0.0, tiltDeg, static_cast<qreal>(phy.focusTiltMax() / 2));
 
                     if (itemFlags & MonitorProperties::InvertedTiltFlag)
                         tiltDeg = phy.focusTiltMax() / 2 + tiltDeg;

@@ -288,15 +288,15 @@ void ClickAndGoWidget::setupPresetPicker()
     QRect screen = scr->availableGeometry();
 
     m_cols = 2;
-    m_rows = qCeil((qreal)m_resources.size() / 2);
+    m_rows = qCeil(static_cast<qreal>(m_resources.size()) / 2);
     m_width = m_cellWidth * m_cols;
     m_height = CELL_H * m_rows + TITLE_H;
 
     // first check if the menu fits vertically
     if (m_height > screen.height())
     {
-        m_rows = qFloor((qreal)screen.height() / CELL_H);
-        m_cols = qCeil((qreal)m_resources.size() / m_rows);
+        m_rows = qFloor(static_cast<qreal>(screen.height()) / CELL_H);
+        m_cols = qCeil(static_cast<qreal>(m_resources.size()) / m_rows);
         m_width = m_cellWidth * m_cols;
         m_height = CELL_H * m_rows + TITLE_H;
     }
@@ -353,7 +353,7 @@ void ClickAndGoWidget::mousePressEvent(QMouseEvent *event)
         if (event->pos().x() <= 10)
             emit levelChanged(0);
         else if (event->pos().x() > 10 && event->pos().x() < 256)
-            emit levelChanged((uchar)(event->pos().x() - 10));
+            emit levelChanged(static_cast<uchar>(event->pos().x() - 10));
         else
             emit levelChanged(255);
     }
@@ -372,7 +372,7 @@ void ClickAndGoWidget::mousePressEvent(QMouseEvent *event)
                         float(0),
                         float(m_cellWidth),
                         float(0), float(res.m_resHighLimit - res.m_resLowLimit));
-            emit levelAndPresetChanged((uchar)f + res.m_resLowLimit, res.m_thumbnail);
+            emit levelAndPresetChanged(static_cast<uchar>(f) + res.m_resLowLimit, res.m_thumbnail);
         }
     }
     QWidget::mousePressEvent(event);
@@ -385,7 +385,7 @@ void ClickAndGoWidget::mouseMoveEvent(QMouseEvent *event)
         if (event->pos().x() <= 10)
             emit levelChanged(0);
         else if (event->pos().x() > 10 && event->pos().x() < 256)
-            emit levelChanged((uchar)(event->pos().x() - 10));
+            emit levelChanged(static_cast<uchar>(event->pos().x() - 10));
         else
             emit levelChanged(255);
     }

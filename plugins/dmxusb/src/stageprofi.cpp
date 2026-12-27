@@ -213,13 +213,13 @@ void Stageprofi::run()
             QByteArray fastTrans;
             if (i < 256)
             {
-                fastTrans.append((char)0xE2);
-                fastTrans.append((char)i);
+                fastTrans.append(static_cast<char>(0xE2));
+                fastTrans.append(static_cast<char>(i));
             }
             else
             {
-                fastTrans.append((char)0xE3);
-                fastTrans.append((char)(i - 256));
+                fastTrans.append(static_cast<char>(0xE3));
+                fastTrans.append(static_cast<char>(i - 256));
             }
             fastTrans.append(val);
 

@@ -192,14 +192,14 @@ void OS2LPlugin::slotProcessNewTCPConnection()
 
 void OS2LPlugin::slotHostDisconnected()
 {
-    QTcpSocket *socket = (QTcpSocket *)sender();
+    QTcpSocket *socket = static_cast<QTcpSocket*>(sender());
     QHostAddress senderAddress = socket->peerAddress();
     qDebug() << "Host with address" << senderAddress.toString() << "disconnected!";
 }
 
 void OS2LPlugin::slotProcessTCPPackets()
 {
-    QTcpSocket *socket = (QTcpSocket *)sender();
+    QTcpSocket *socket = static_cast<QTcpSocket*>(sender());
     if (socket == NULL)
         return;
 

@@ -125,7 +125,7 @@ void HPMPrivate::run()
                 if (action.isEmpty() || vendor.isEmpty() || product.isEmpty())
                 {
                     qWarning() << Q_FUNC_INFO << "Unable to get device properties"
-                               << (void*) dev << "Action:" << QString(action);
+                               << static_cast<void*>(dev) << "Action:" << QString(action);
                 }
                 else if (action == QString(DEVICE_ACTION_ADD))
                 {

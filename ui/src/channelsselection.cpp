@@ -165,7 +165,7 @@ void ChannelsSelection::updateFixturesTree()
                 QComboBox *combo = new QComboBox();
                 combo->addItem("HTP", false);
                 combo->addItem("LTP", false);
-                combo->setProperty("treeItem", QVariant::fromValue((void *)item));
+                combo->setProperty("treeItem", QVariant::fromValue(static_cast<void*>(item)));
                 m_channelsTree->setItemWidget(item, KColumnBehaviour, combo);
 
                 int bIdx = 1;
@@ -187,7 +187,7 @@ void ChannelsSelection::updateFixturesTree()
                     button->setText("...");
                 else
                     button->setText(mod->name());
-                button->setProperty("treeItem", QVariant::fromValue((void *)item));
+                button->setProperty("treeItem", QVariant::fromValue(static_cast<void*>(item)));
                 m_channelsTree->setItemWidget(item, KColumnModifier, button);
 
                 connect(combo, SIGNAL(currentIndexChanged(int)),
@@ -280,14 +280,14 @@ void ChannelsSelection::slotItemExpanded()
 void ChannelsSelection::slotComboChanged(int idx)
 {
     Q_UNUSED(idx)
-    QComboBox *combo = (QComboBox *)sender();
+    QComboBox *combo = static_cast<QComboBox*>(sender());
     if (combo != NULL)
     {
         combo->setStyleSheet("QWidget {color:red}");
         if (m_applyAllCheck->isChecked() == true)
         {
             QVariant var = combo->property("treeItem");
-            QTreeWidgetItem *item = (QTreeWidgetItem *) var.value<void *>();
+            QTreeWidgetItem *item = static_cast<QTreeWidgetItem*>(var.value<void *>());
 
             foreach (QTreeWidgetItem *chItem, getSameChannels(item))
             {
@@ -306,7 +306,7 @@ void ChannelsSelection::slotComboChanged(int idx)
 
 void ChannelsSelection::slotModifierButtonClicked()
 {
-    QPushButton *button = (QPushButton *)sender();
+    QPushButton *button = static_cast<QPushButton*>(sender());
     if (button == NULL)
         return;
 
@@ -323,7 +323,7 @@ void ChannelsSelection::slotModifierButtonClicked()
     if (m_applyAllCheck->isChecked() == true)
     {
         QVariant var = button->property("treeItem");
-        QTreeWidgetItem *item = (QTreeWidgetItem *) var.value<void *>();
+        QTreeWidgetItem *item = static_cast<QTreeWidgetItem*>(var.value<void *>());
 
         foreach (QTreeWidgetItem *chItem, getSameChannels(item))
         {
@@ -364,7 +364,7 @@ void ChannelsSelection::accept()
                         if (chanItem->checkState(KColumnSelection) == Qt::Unchecked)
                             excludeList.append(c);
 
-                        QComboBox *combo = (QComboBox *)m_channelsTree->itemWidget(chanItem, KColumnBehaviour);
+                        QComboBox *combo = static_cast<QComboBox*>(m_channelsTree->itemWidget(chanItem, KColumnBehaviour));
                         if (combo != NULL)
                         {
                             if (combo->currentIndex() == 0) // HTP
@@ -380,11 +380,11 @@ void ChannelsSelection::accept()
                                     forcedLTPList.append(c);
                             }
                         }
-                        QPushButton *button = (QPushButton *)m_channelsTree->itemWidget(chanItem, KColumnModifier);
+                        QPushButton *button = static_cast<QPushButton*>(m_channelsTree->itemWidget(chanItem, KColumnModifier));
                         if (button != NULL)
                         {
                             ChannelModifier *mod = m_doc->modifiersCache()->modifier(button->text());
-                            fxi->setChannelModifier((quint32)c, mod);
+                            fxi->setChannelModifier(static_cast<quint32>(c), mod);
                         }
                     }
                     else

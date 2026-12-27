@@ -191,7 +191,7 @@ void FunctionManager::setFunctionFilter(quint32 filter, bool enable)
 
 int FunctionManager::functionsFilter() const
 {
-    return (int)m_filter;
+    return static_cast<int>(m_filter);
 }
 
 QString FunctionManager::searchFilter() const
@@ -641,7 +641,7 @@ void FunctionManager::selectFunctionID(quint32 fID, bool multiSelection)
 
 QString FunctionManager::getEditorResource(int funcID)
 {
-    Function *f = m_doc->function((quint32)funcID);
+    Function *f = m_doc->function(static_cast<quint32>(funcID));
     if (f == nullptr)
         return "qrc:/FunctionManager.qml";
 
@@ -690,7 +690,7 @@ void FunctionManager::setEditorFunction(quint32 fID, bool requestUI, bool back)
         m_sceneEditor = nullptr;
     }
 
-    if ((int)fID == -1)
+    if (static_cast<int>(fID) == -1)
     {
         m_editorFunctionPath.clear();
         emit isEditingChanged(false);

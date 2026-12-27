@@ -288,7 +288,7 @@ bool EFXFixture::loadXML(QXmlStreamReader &root)
         else if (root.name() == KXMLQLCEFXFixtureMode)
         {
             /* Fixture Mode */
-            setMode ((Mode) root.readElementText().toInt());
+            setMode(static_cast<Mode>(root.readElementText().toInt()));
         }
         else if (root.name() == KXMLQLCEFXFixtureDirection)
         {

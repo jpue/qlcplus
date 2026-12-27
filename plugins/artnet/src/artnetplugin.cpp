@@ -104,7 +104,7 @@ bool ArtNetPlugin::requestLine(quint32 line)
 {
     int retryCount = 0;
 
-    while (line >= (quint32)m_IOmapping.length())
+    while (line >= static_cast<quint32>(m_IOmapping.length()))
     {
         qDebug() << "[ArtNet] cannot open line" << line << "(available:" << m_IOmapping.length() << ")";
         if (m_ifaceWaitTime)
@@ -136,7 +136,7 @@ QStringList ArtNetPlugin::outputs()
 
 QString ArtNetPlugin::outputInfo(quint32 output)
 {
-    if (output >= (quint32)m_IOmapping.length())
+    if (output >= static_cast<quint32>(m_IOmapping.length()))
         return QString();
 
     QString str;
@@ -203,7 +203,7 @@ bool ArtNetPlugin::openOutput(quint32 output, quint32 universe)
 
 void ArtNetPlugin::closeOutput(quint32 output, quint32 universe)
 {
-    if (output >= (quint32)m_IOmapping.length())
+    if (output >= static_cast<quint32>(m_IOmapping.length()))
         return;
 
     removeFromMap(output, universe, Output);
@@ -221,7 +221,7 @@ void ArtNetPlugin::closeOutput(quint32 output, quint32 universe)
 
 void ArtNetPlugin::writeUniverse(quint32 universe, quint32 output, const QByteArray &data, bool dataChanged)
 {
-    if (output >= (quint32)m_IOmapping.count())
+    if (output >= static_cast<quint32>(m_IOmapping.count()))
         return;
 
     ArtNetController *controller = m_IOmapping.at(output).controller;
@@ -270,7 +270,7 @@ bool ArtNetPlugin::openInput(quint32 input, quint32 universe)
 
 void ArtNetPlugin::closeInput(quint32 input, quint32 universe)
 {
-    if (input >= (quint32)m_IOmapping.length())
+    if (input >= static_cast<quint32>(m_IOmapping.length()))
         return;
 
     removeFromMap(input, universe, Input);
@@ -288,7 +288,7 @@ void ArtNetPlugin::closeInput(quint32 input, quint32 universe)
 
 QString ArtNetPlugin::inputInfo(quint32 input)
 {
-    if (input >= (quint32)m_IOmapping.length())
+    if (input >= static_cast<quint32>(m_IOmapping.length()))
         return QString();
 
     QString str;
@@ -335,7 +335,7 @@ bool ArtNetPlugin::canConfigure() const
 void ArtNetPlugin::setParameter(quint32 universe, quint32 line, Capability type,
                                 QString name, QVariant value)
 {
-    if (line >= (quint32)m_IOmapping.length())
+    if (line >= static_cast<quint32>(m_IOmapping.length()))
         return;
 
     ArtNetController *controller = m_IOmapping.at(line).controller;
@@ -398,7 +398,7 @@ int ArtNetPlugin::rdmTransportFlags(quint32 universe, quint32 line)
 
 bool ArtNetPlugin::sendRDMFrame(quint32 universe, quint32 line, RDMFrameType type, const QByteArray &frame)
 {
-    if (line >= (quint32)m_IOmapping.count())
+    if (line >= static_cast<quint32>(m_IOmapping.count()))
         return false;
 
     ArtNetController *controller = m_IOmapping.at(line).controller;
@@ -410,7 +410,7 @@ bool ArtNetPlugin::sendRDMFrame(quint32 universe, quint32 line, RDMFrameType typ
 
 bool ArtNetPlugin::requestRDMTod(quint32 universe, quint32 line)
 {
-    if (line >= (quint32)m_IOmapping.count())
+    if (line >= static_cast<quint32>(m_IOmapping.count()))
         return false;
 
     ArtNetController *controller = m_IOmapping.at(line).controller;

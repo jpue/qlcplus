@@ -822,7 +822,7 @@ void VCCueList::slotCurrentStepChanged(int stepNumber)
         int stepsCount = m_tree->topLevelItemCount();
         if (stepsCount < 256)
         {
-            stepVal = 256.0 / (float)stepsCount; //divide up the full 0..255 range
+            stepVal = 256.0 / static_cast<float>(stepsCount); //divide up the full 0..255 range
             stepVal = qFloor((stepVal * 100000.0) + 0.5) / 100000.0; //round to 5 decimals to fix corner cases
         }
         else
@@ -831,7 +831,7 @@ void VCCueList::slotCurrentStepChanged(int stepNumber)
         }
 
         // value->step# truncates down in slotSideFaderValueChanged; so use ceiling for step#->value
-        float slValue = stepVal * (float)stepNumber;
+        float slValue = stepVal * static_cast<float>(stepNumber);
         if (slValue > 255)
             slValue = 255.0;
 
@@ -963,7 +963,7 @@ void VCCueList::slotProgressTimeout()
         int newstatus;
         if (step.m_fadeIn == Function::defaultSpeed())
             newstatus = 1;
-        else if (step.m_elapsed > (quint32)step.m_fadeIn)
+        else if (step.m_elapsed > static_cast<quint32>(step.m_fadeIn))
             newstatus = 1;
         else
             newstatus = 0;
@@ -980,7 +980,7 @@ void VCCueList::slotProgressTimeout()
         {
             if (newstatus == 0 && step.m_fadeIn != Function::defaultSpeed())
             {
-                double progress = ((double)step.m_elapsed / (double)step.m_fadeIn) * (double)m_progress->width();
+                double progress = (static_cast<double>(step.m_elapsed) / static_cast<double>(step.m_fadeIn)) * static_cast<double>(m_progress->width());
                 m_progress->setFormat(QString("-%1").arg(Function::speedToString(step.m_fadeIn - step.m_elapsed)));
                 m_progress->setValue(progress);
 
@@ -997,7 +997,7 @@ void VCCueList::slotProgressTimeout()
         }
         else
         {
-            double progress = ((double)step.m_elapsed / (double)step.m_duration) * (double)m_progress->width();
+            double progress = (static_cast<double>(step.m_elapsed) / static_cast<double>(step.m_duration)) * static_cast<double>(m_progress->width());
             m_progress->setFormat(QString("-%1").arg(Function::speedToString(step.m_duration - step.m_elapsed)));
             m_progress->setValue(progress);
 
@@ -1017,7 +1017,7 @@ QString VCCueList::progressText() const
 
 double VCCueList::progressPercent() const
 {
-    return ((double)m_progress->value() * 100) / (double)m_progress->width();
+    return (static_cast<double>(m_progress->value()) * 100) / static_cast<double>(m_progress->width());
 }
 
 void VCCueList::startChaser(int startIndex)
@@ -1254,12 +1254,12 @@ void VCCueList::slotSideFaderValueChanged(int value)
         int newStep = value; // by default we assume the Chaser has more than 256 steps
         if (ch->stepsCount() < 256)
         {
-            float stepSize = 256.0 / (float)ch->stepsCount();  //divide up the full 0..255 range
+            float stepSize = 256.0 / static_cast<float>(ch->stepsCount());  //divide up the full 0..255 range
             stepSize = qFloor((stepSize * 100000.0) + 0.5) / 100000.0; //round to 5 decimals to fix corner cases
             if (value >= 256.0 - stepSize)
                 newStep = ch->stepsCount() - 1;
             else
-                newStep = qFloor((float)value / stepSize);
+                newStep = qFloor(static_cast<float>(value) / stepSize);
             //qDebug() << "value:" << value << " new step:" << newStep << " stepSize:" << stepSize;
         }
 
@@ -1486,9 +1486,9 @@ void VCCueList::slotInputValueChanged(quint32 universe, quint32 channel, uchar v
         if (sideFaderMode() == None)
             return;
 
-        float val = SCALE((float) value, (float) 0, (float) UCHAR_MAX,
-                          (float) m_sideFader->minimum(),
-                          (float) m_sideFader->maximum());
+        float val = SCALE(static_cast<float>(value), static_cast<float>(0), static_cast<float>(UCHAR_MAX),
+                          static_cast<float>(m_sideFader->minimum()),
+                          static_cast<float>(m_sideFader->maximum()));
         m_sideFader->setValue(val);
     }
 }

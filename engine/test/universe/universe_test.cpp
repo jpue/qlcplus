@@ -453,7 +453,7 @@ void Universe_Test::reset()
     // Reset all
     m_uni->reset();
     for (i = 0; i < 128; i++)
-        QCOMPARE((int)m_uni->postGMValues()->at(i), 0);
+        QCOMPARE(static_cast<int>(m_uni->postGMValues()->at(i)), 0);
 }
 
 void Universe_Test::passthroughHTP()

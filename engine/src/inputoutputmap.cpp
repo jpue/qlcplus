@@ -279,7 +279,7 @@ bool InputOutputMap::isUniversePatched(int index) const
 
 quint32 InputOutputMap::universesCount() const
 {
-    return (quint32)m_universeArray.count();
+    return static_cast<quint32>(m_universeArray.count());
 }
 
 QList<Universe *> InputOutputMap::universes() const
@@ -1148,13 +1148,13 @@ void InputOutputMap::slotProcessBeat(int bpm)
     {
         // no tempo estimate available: derive the BPM number from the
         // wall-clock spacing of the beat signals
-        int elapsedBpm = qRound(60000.0 / (float)elapsed);
-        float currBpmTime = 60000.0 / (float)m_currentBPM;
+        const int elapsedBpm = qRound(60000.0 / static_cast<float>(elapsed));
+        const float currBpmTime = 60000.0 / static_cast<float>(m_currentBPM);
         // here we check if the difference between the current BPM duration
         // and the current time elapsed is within a range of +/-1ms.
         // If it isn't, then the BPM number has really changed, otherwise
         // it's just a tiny time drift
-        if (qAbs((float)elapsed - currBpmTime) > 1)
+        if (qAbs(static_cast<float>(elapsed) - currBpmTime) > 1)
             setBpmNumber(elapsedBpm);
     }
 

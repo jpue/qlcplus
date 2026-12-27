@@ -156,7 +156,7 @@ void DmxDumpFactory::slotSelectSceneButtonClicked()
             if (fxi == NULL)
                 continue;
             quint32 absAddress = fxi->channelAddress(scv.channel);
-            if (chMask.length() > (int)absAddress)
+            if (chMask.length() > static_cast<int>(absAddress))
                 chMask[absAddress] = 1;
         }
         m_properties->setChannelsMask(chMask);
@@ -185,7 +185,7 @@ void DmxDumpFactory::updateWidgetsTree(int type)
 {
     m_addtoTree->clear();
     VCFrame *contents = VirtualConsole::instance()->contents();
-    QList<VCWidget *> widgetsList = getChildren((VCWidget *)contents, type);
+    QList<VCWidget *> widgetsList = getChildren(reinterpret_cast<VCWidget*>(contents), type);
 
     foreach (QObject *object, widgetsList)
     {
@@ -267,7 +267,7 @@ void DmxDumpFactory::accept()
                     quint32 absAddress = fxi->channelAddress(channel);
 
                     /* Skip fixtures patched outside of the existing universes */
-                    if (absAddress >= (quint32)dumpMask.size())
+                    if (absAddress >= static_cast<quint32>(dumpMask.size()))
                         continue;
 
                     if (m_dumpAllRadio->isChecked())

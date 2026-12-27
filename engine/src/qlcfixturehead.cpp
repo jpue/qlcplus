@@ -176,7 +176,7 @@ void QLCFixtureHead::cacheChannels(const QLCFixtureMode* mode)
 
     foreach (quint32 i, m_channels)
     {
-        if ((int)i >= mode->channels().size())
+        if (static_cast<int>(i) >= mode->channels().size())
         {
             qDebug() << "Head contains undefined channel" << i;
             continue;

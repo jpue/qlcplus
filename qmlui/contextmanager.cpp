@@ -1682,13 +1682,13 @@ void ContextManager::slotChannelValueChanged(quint32 fxID, quint32 channel, quin
 
 void ContextManager::setColorValue(QColor col, QColor wauv)
 {
-    setChannelValueByType((int)QLCChannel::Red, col.red());
-    setChannelValueByType((int)QLCChannel::Green, col.green());
-    setChannelValueByType((int)QLCChannel::Blue, col.blue());
+    setChannelValueByType(static_cast<int>(QLCChannel::Red), col.red());
+    setChannelValueByType(static_cast<int>(QLCChannel::Green), col.green());
+    setChannelValueByType(static_cast<int>(QLCChannel::Blue), col.blue());
 
-    setChannelValueByType((int)QLCChannel::White, wauv.red());
-    setChannelValueByType((int)QLCChannel::Amber, wauv.green());
-    setChannelValueByType((int)QLCChannel::UV, wauv.blue());
+    setChannelValueByType(static_cast<int>(QLCChannel::White), wauv.red());
+    setChannelValueByType(static_cast<int>(QLCChannel::Amber), wauv.green());
+    setChannelValueByType(static_cast<int>(QLCChannel::UV), wauv.blue());
 
     // Set CMY only on heads that have all three C, M, Y channels (same rule as
     // color palettes). A lone C/M/Y LED emitter (e.g. RGBWA+Cyan) is left untouched.
@@ -1789,8 +1789,8 @@ void ContextManager::setPositionValue(int type, float degrees, bool isRelative)
 
 void ContextManager::setPositionCenter()
 {
-    setChannelValueByType((int)QLCChannel::Pan, 127);
-    setChannelValueByType((int)QLCChannel::Tilt, 127);
+    setChannelValueByType(static_cast<int>(QLCChannel::Pan), 127);
+    setChannelValueByType(static_cast<int>(QLCChannel::Tilt), 127);
 }
 
 void ContextManager::setBeamDegrees(float degrees, bool isRelative)
@@ -1823,12 +1823,12 @@ void ContextManager::setBeamDegrees(float degrees, bool isRelative)
 
 void ContextManager::highlightFixtureSelection()
 {
-    setChannelValueByType((int)QLCChannel::Red, UCHAR_MAX);
-    setChannelValueByType((int)QLCChannel::Green, UCHAR_MAX);
-    setChannelValueByType((int)QLCChannel::Blue, UCHAR_MAX);
-    //setChannelValueByType((int)QLCChannel::White, UCHAR_MAX);
+    setChannelValueByType(static_cast<int>(QLCChannel::Red), UCHAR_MAX);
+    setChannelValueByType(static_cast<int>(QLCChannel::Green), UCHAR_MAX);
+    setChannelValueByType(static_cast<int>(QLCChannel::Blue), UCHAR_MAX);
+    //setChannelValueByType(static_cast<int>(QLCChannel::White), UCHAR_MAX);
 
-    setChannelValueByType((int)QLCChannel::Intensity, UCHAR_MAX);
+    setChannelValueByType(static_cast<int>(QLCChannel::Intensity), UCHAR_MAX);
 
     // search for shutter open and lamp on
     for (quint32 &itemID : m_selectedFixtures)
@@ -1879,9 +1879,9 @@ void ContextManager::slotPresetChanged(const QLCChannel *channel, quint8 value)
 
         if (fixture->fixtureDef() != nullptr && fixture->fixtureMode() != nullptr)
         {
-            quint32 chIdx = fixture->fixtureMode()->channelNumber((QLCChannel *)channel);
+            quint32 chIdx = fixture->fixtureMode()->channelNumber(const_cast<QLCChannel*>(channel));
             if (chIdx != QLCChannel::invalid())
-                setChannelValueByType((int)channel->group(), value, false, chIdx);
+                setChannelValueByType(static_cast<int>(channel->group()), value, false, chIdx);
         }
     }
 }

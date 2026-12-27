@@ -174,7 +174,7 @@ QVariantList FixtureRemapManager::buildFlatModel(Doc *doc)
             chEntry.insert("name",       QString("%1: %2").arg(c + 1).arg(ch ? ch->name() : "?"));
             chEntry.insert("address",    QString());
             chEntry.insert("universe",   QString());
-            chEntry.insert("chIdx",      (int)c);
+            chEntry.insert("chIdx",      static_cast<int>(c));
             chEntry.insert("chIcon",     ch ? ch->getIconNameFromGroup(ch->group(), true) : QString());
             list.append(chEntry);
         }
@@ -492,7 +492,7 @@ void FixtureRemapManager::connectToTarget(quint32 tgtFxiId, int tgtCh)
     if (m_pendingSourceFxId == Fixture::invalidId() || m_pendingSourceCh < 0)
         return;
 
-    addConnection(m_pendingSourceFxId, (quint32)m_pendingSourceCh, tgtFxiId, (quint32)tgtCh);
+    addConnection(m_pendingSourceFxId, static_cast<quint32>(m_pendingSourceCh), tgtFxiId, static_cast<quint32>(tgtCh));
 
     m_pendingSourceFxId = Fixture::invalidId();
     m_pendingSourceCh   = -1;

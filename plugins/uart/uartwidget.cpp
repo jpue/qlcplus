@@ -138,7 +138,7 @@ void UARTWidget::run()
     m_serialPort->setRequestToSend(false);
 
     // One "official" DMX frame can take (1s/44Hz) = 23ms
-    int frameTime = (int) floor(((double)1000 / 30) + (double)0.5);
+    constexpr int frameTime = static_cast<int>(floor((1000.0 / 30.0) + 0.5));
     m_granularity = Bad;
 
     QElapsedTimer time;

@@ -163,16 +163,16 @@ QStringList Video::getPictureCapabilities()
  *********************************************************************/
 void Video::setTotalDuration(quint32 duration)
 {
-    if (m_videoDuration == (qint64)duration)
+    if (m_videoDuration == static_cast<qint64>(duration))
         return;
 
-    m_videoDuration = (qint64)duration;
+    m_videoDuration = static_cast<qint64>(duration);
     emit totalTimeChanged(m_videoDuration);
 }
 
 quint32 Video::totalDuration()
 {
-    return (quint32)m_videoDuration;
+    return static_cast<quint32>(m_videoDuration);
 }
 
 QSize Video::resolution() const

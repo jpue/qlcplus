@@ -742,7 +742,7 @@ void VCSliderProperties::checkMajorColor(int *comp, int *max, int type)
     if (*comp > *max)
     {
         *max = *comp;
-        m_slider->setClickAndGoType((ClickAndGoWidget::ClickAndGo)type);
+        m_slider->setClickAndGoType(static_cast<ClickAndGoWidget::ClickAndGo>(type));
     }
 }
 

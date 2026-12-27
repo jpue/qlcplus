@@ -476,7 +476,7 @@ void WebAccess::slotHandleWebSocketRequest(QHttpConnection *conn, QString data)
     VCWidget *widget = m_vc->widget(widgetID);
     uchar value = 0;
     if (cmdList.count() > 1)
-        value = (uchar)cmdList[1].toInt();
+        value = static_cast<uchar>(cmdList[1].toInt());
 
     if (widget != NULL)
     {

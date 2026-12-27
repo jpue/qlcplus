@@ -202,7 +202,7 @@ bool LibFTDIInterface::open()
     QByteArray sba = serial().toLatin1();
     const char *ser = NULL;
     if (serial().isEmpty() == false)
-        ser = (const char *)sba.data();
+        ser = sba.data();
 
     // Choose output based on id
     if (ftdi_set_interface(&m_handle, get_ftdi_interface()) < 0)
@@ -389,7 +389,7 @@ bool LibFTDIInterface::setBreak(bool on)
 
 bool LibFTDIInterface::write(const QByteArray& data)
 {
-    if (ftdi_write_data(&m_handle, (uchar*) data.data(), data.size()) < 0)
+    if (ftdi_write_data(&m_handle, reinterpret_cast<uchar*>(const_cast<char*>(data.data())), data.size()) < 0)
     {
         qWarning() << Q_FUNC_INFO << name() << ftdi_get_error_string(&m_handle);
         return false;
@@ -404,12 +404,12 @@ QByteArray LibFTDIInterface::read(int size)
 {
     uchar* buffer = NULL;
 
-    buffer = (uchar*) malloc(sizeof(uchar) * size);
+    buffer = static_cast<uchar*>(malloc(sizeof(uchar) * size));
     Q_ASSERT(buffer != NULL);
 
     QByteArray array;
     int read = ftdi_read_data(&m_handle, buffer, size);
-    array = QByteArray((char*)buffer, read);
+    array = QByteArray(reinterpret_cast<char*>(buffer), read);
 
     free(buffer);
 

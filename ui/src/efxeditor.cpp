@@ -507,7 +507,7 @@ void EFXEditor::updateModeColumn(QTreeWidgetItem* item, EFXFixture* ef)
         QComboBox* combo = new QComboBox(m_tree);
         combo->setAutoFillBackground(true);
         combo->addItems(ef->modeList());
-        combo->setProperty(PROPERTY_FIXTURE, (qulonglong) ef);
+        combo->setProperty(PROPERTY_FIXTURE, reinterpret_cast<qulonglong>(ef));
         m_tree->setItemWidget(item, KColumnMode, combo);
 
         const int index = combo->findText(ef->modeToString(ef->mode()));
@@ -531,7 +531,7 @@ void EFXEditor::updateStartOffsetColumn(QTreeWidgetItem* item, EFXFixture* ef)
         spin->setValue(ef->startOffset());
         spin->setSuffix(QChar(0x00b0)); // degree
         m_tree->setItemWidget(item, KColumnStartOffset, spin);
-        spin->setProperty(PROPERTY_FIXTURE, (qulonglong) ef);
+        spin->setProperty(PROPERTY_FIXTURE, reinterpret_cast<qulonglong>(ef));
         connect(spin, SIGNAL(valueChanged(int)),
                 this, SLOT(slotFixtureStartOffsetChanged(int)));
     }
@@ -586,7 +586,7 @@ void EFXEditor::updateSpeedDials()
     m_speedDials->setWindowTitle(m_efx->name());
     m_speedDials->setFadeInSpeed(m_efx->fadeInSpeed());
     m_speedDials->setFadeOutSpeed(m_efx->fadeOutSpeed());
-    if ((int)m_efx->duration() < 0)
+    if (static_cast<int>(m_efx->duration()) < 0)
         m_speedDials->setDuration(m_efx->duration());
     else
         m_speedDials->setDuration(m_efx->duration() - m_efx->fadeInSpeed() - m_efx->fadeOutSpeed());
@@ -637,7 +637,7 @@ void EFXEditor::slotFixtureModeChanged(int index)
     QComboBox *combo = qobject_cast<QComboBox*>(QObject::sender());
     Q_ASSERT(combo != NULL);
 
-    EFXFixture *ef = (EFXFixture*) combo->property(PROPERTY_FIXTURE).toULongLong();
+    EFXFixture *ef = reinterpret_cast<EFXFixture*>(combo->property(PROPERTY_FIXTURE).toULongLong());
     Q_ASSERT(ef != NULL);
 
     ef->setMode(ef->stringToMode (combo->itemText(index)));
@@ -650,7 +650,7 @@ void EFXEditor::slotFixtureStartOffsetChanged(int startOffset)
 {
     QSpinBox *spin = qobject_cast<QSpinBox*>(QObject::sender());
     Q_ASSERT(spin != NULL);
-    EFXFixture *ef = (EFXFixture*) spin->property(PROPERTY_FIXTURE).toULongLong();
+    EFXFixture *ef = reinterpret_cast<EFXFixture*>(spin->property(PROPERTY_FIXTURE).toULongLong());
     Q_ASSERT(ef != NULL);
     ef->setStartOffset(startOffset);
 

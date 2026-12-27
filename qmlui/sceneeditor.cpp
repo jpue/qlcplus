@@ -227,7 +227,7 @@ void SceneEditor::registerFixtureConsole(int index, QQuickItem *item)
         values = m_channelsCache[fixtureID];
 
     for (int i = 0; i < values.length(); i++)
-        dmxValues.append(QString::number((uchar)values.at(i)));
+        dmxValues.append(QString::number(static_cast<uchar>(values.at(i))));
 
     item->setProperty("values", QVariant::fromValue(dmxValues));
 
@@ -253,7 +253,7 @@ double SceneEditor::channelValue(quint32 fxID, quint32 channel) const
     if (m_scene == nullptr)
         return 0;
 
-    return (double)m_scene->value(fxID, channel);
+    return static_cast<double>(m_scene->value(fxID, channel));
 }
 
 void SceneEditor::slotSceneValueChanged(SceneValue scv)

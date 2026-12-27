@@ -123,7 +123,7 @@ void Velleman_Test::writeUniverse()
     _StartDeviceCalled = 0;
     _StopDeviceCalled = 0;
 
-    QByteArray data(512, (char) 0);
+    QByteArray data(512, static_cast<char>(0));
     data[1] = 63;
     data[15] = 112;
     data[127] = 42;

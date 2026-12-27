@@ -117,7 +117,7 @@ int AudioDecoderSndFile::bitrate()
 
 qint64 AudioDecoderSndFile::read(char *audio, qint64 maxSize)
 {
-    return sizeof(short)* sf_read_short  (m_sndfile, (short *)audio, maxSize / sizeof(short));
+    return sizeof(short) * sf_read_short(m_sndfile, reinterpret_cast<short*>(audio), maxSize / sizeof(short));
 }
 
 void AudioDecoderSndFile::seek(qint64 pos)

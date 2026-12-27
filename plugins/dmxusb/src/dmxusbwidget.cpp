@@ -123,7 +123,7 @@ QList<DMXUSBWidget *> DMXUSBWidget::widgets()
         // check if protocol must be forced on an interface
         if (types.contains(iface->serial()) == true)
         {
-            DMXUSBWidget::Type type = (DMXUSBWidget::Type) types[iface->serial()].toInt();
+            DMXUSBWidget::Type type = static_cast<DMXUSBWidget::Type>(types[iface->serial()].toInt());
             switch (type)
             {
                 case DMXUSBWidget::OpenTX:

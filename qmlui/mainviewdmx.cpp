@@ -152,12 +152,12 @@ void MainViewDMX::updateFixture(Fixture *fixture)
     QByteArray fxValues = fixture->channelValues();
     QVariantList dmxValues;
 
-    int channelsCount = (int)fixture->channels();
+    int channelsCount = static_cast<int>(fixture->channels());
     int valuesCount = fxValues.size();
 
     for (int i = 0; i < channelsCount; i++)
     {
-        uchar value = i < valuesCount ? (uchar)fxValues.at(i) : 0;
+        uchar value = i < valuesCount ? static_cast<uchar>(fxValues.at(i)) : 0;
         dmxValues.append(QString::number(value));
     }
 

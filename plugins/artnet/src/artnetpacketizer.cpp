@@ -36,7 +36,7 @@ ArtNetPacketizer::ArtNetPacketizer()
 
     // version 14 by default
     m_commonHeader.append('\0');
-    m_commonHeader.append((char)0x0e);
+    m_commonHeader.append(static_cast<char>(0x0e));
 
     m_sequence[0] = 1;
     m_sequence[1] = 1;
@@ -58,7 +58,7 @@ void ArtNetPacketizer::setupArtNetPoll(QByteArray& data)
     data.append(m_commonHeader);
     const char opCodeMSB = (ARTNET_POLL >> 8);
     data[9] = opCodeMSB;
-    data.append((char)0x02); // TalkToMe
+    data.append(static_cast<char>(0x02)); // TalkToMe
     data.append('\0'); // Priority
 }
 
@@ -73,65 +73,65 @@ void ArtNetPacketizer::setupArtNetPollReply(QByteArray &data, QHostAddress ipAdd
     QString ipStr = ipAddr.toString();
     QStringList ipAddrList = ipStr.split(".");
     foreach (QString val, ipAddrList)
-        data.append((char)val.toInt()); // IP address[4]
-    data.append((char)0x36);     // Port LSB
-    data.append((char)0x19);     // Port MSB
-    data.append((char)0x04);     // Version MSB
-    data.append((char)0x20);     // Version LSB
-    data.append((char)((universe >> 8) & 0xFF)); // NetSwitch (universe bits 14-8)Add commentMore actions
-    data.append((char)((universe >> 4) & 0x0F)); // SubSwitch (universe bits 7-4)
-    data.append((char)0xFF);     // OEM Value MSB
-    data.append((char)0xFF);     // OEM Value LSB
-    data.append((char)0x00);     // UBEA version
-    data.append((char)0xF0);     // Status1 - Ready and booted
-    data.append((char)0xFF);     // ESTA Manufacturer MSB
-    data.append((char)0xFF);     // ESTA Manufacturer LSB
+        data.append(static_cast<char>(val.toInt())); // IP address[4]
+    data.append(static_cast<char>(0x36));     // Port LSB
+    data.append(static_cast<char>(0x19));     // Port MSB
+    data.append(static_cast<char>(0x04));     // Version MSB
+    data.append(static_cast<char>(0x20));     // Version LSB
+    data.append(static_cast<char>(((universe >> 8) & 0xFF))); // NetSwitch (universe bits 14-8)Add commentMore actions
+    data.append(static_cast<char>(((universe >> 4) & 0x0F))); // SubSwitch (universe bits 7-4)
+    data.append(static_cast<char>(0xFF));     // OEM Value MSB
+    data.append(static_cast<char>(0xFF));     // OEM Value LSB
+    data.append(static_cast<char>(0x00));     // UBEA version
+    data.append(static_cast<char>(0xF0));     // Status1 - Ready and booted
+    data.append(static_cast<char>(0xFF));     // ESTA Manufacturer MSB
+    data.append(static_cast<char>(0xFF));     // ESTA Manufacturer LSB
 
     data.append("QLC+");   // Short Name
     for (i = 0; i < 14; i++)
-        data.append((char)0x00); // 14 bytes of stuffing
+        data.append(static_cast<char>(0x00)); // 14 bytes of stuffing
     data.append("Q Light Controller Plus - ArtNet interface"); // Long Name
     for (i = 0; i < 22; i++) // 64-42 bytes of stuffing. 42 is the length of the long name
-        data.append((char)0x00);
+        data.append(static_cast<char>(0x00));
 
     for (i = 0; i < 64; i++)
-        data.append((char)0x00); // Node report
-    data.append((char)0x00);     // NumPortsHi
-    data.append((char)0x01);     // NumPortsLo
-    data.append(isInput ? (char)0x40 : (char)0x80); // PortTypes[0]: can input or output DMX512 data
-    data.append((char)0x00);     // PortTypes[1]: nothing
-    data.append((char)0x00);     // PortTypes[2]: nothing
-    data.append((char)0x00);     // PortTypes[3]: nothing
+        data.append(static_cast<char>(0x00)); // Node report
+    data.append(static_cast<char>(0x00));     // NumPortsHi
+    data.append(static_cast<char>(0x01));     // NumPortsLo
+    data.append(isInput ? static_cast<char>(0x40) : static_cast<char>(0x80)); // PortTypes[0]: can input or output DMX512 data
+    data.append(static_cast<char>(0x00));     // PortTypes[1]: nothing
+    data.append(static_cast<char>(0x00));     // PortTypes[2]: nothing
+    data.append(static_cast<char>(0x00));     // PortTypes[3]: nothing
 
-    data.append(isInput ? (char)0x80 : (char)0x00); // GoodInput[0] - input status port 1
-    data.append((char)0x00);     // GoodInput[1] - input status port 2
-    data.append((char)0x00);     // GoodInput[2] - input status port 3
-    data.append((char)0x00);     // GoodInput[3] - input status port 4
+    data.append(isInput ? static_cast<char>(0x80) : static_cast<char>(0x00)); // GoodInput[0] - input status port 1
+    data.append(static_cast<char>(0x00));     // GoodInput[1] - input status port 2
+    data.append(static_cast<char>(0x00));     // GoodInput[2] - input status port 3
+    data.append(static_cast<char>(0x00));     // GoodInput[3] - input status port 4
 
-    data.append(isInput ? (char)0x00 : (char)0x80); // GoodOutputA[0] - output status port 1
-    data.append((char)0x00);     // GoodOutputA[0] - output status port 2
-    data.append((char)0x00);     // GoodOutputA[0] - output status port 3
-    data.append((char)0x00);     // GoodOutputA[0] - output status port 4
+    data.append(isInput ? static_cast<char>(0x00) : static_cast<char>(0x80)); // GoodOutputA[0] - output status port 1
+    data.append(static_cast<char>(0x00));     // GoodOutputA[0] - output status port 2
+    data.append(static_cast<char>(0x00));     // GoodOutputA[0] - output status port 3
+    data.append(static_cast<char>(0x00));     // GoodOutputA[0] - output status port 4
 
-    data.append(isInput ? (char)universe : (char)0x00); // SwIn[0] - port 1
-    data.append((char)0x00);     // SwIn[1] - port 2
-    data.append((char)0x00);     // SwIn[2] - port 3
-    data.append((char)0x00);     // SwIn[3] - port 4
+    data.append(isInput ? static_cast<char>(universe) : static_cast<char>(0x00)); // SwIn[0] - port 1
+    data.append(static_cast<char>(0x00));     // SwIn[1] - port 2
+    data.append(static_cast<char>(0x00));     // SwIn[2] - port 3
+    data.append(static_cast<char>(0x00));     // SwIn[3] - port 4
 
-    data.append(isInput ? (char)0x00 : (char)universe); // SwOut[0] - port 1
-    data.append((char)0x00);     // SwOut[1] - port 2
-    data.append((char)0x00);     // SwOut[2] - port 3
-    data.append((char)0x00);     // SwOut[3] - port 4
+    data.append(isInput ? static_cast<char>(0x00) : static_cast<char>(universe)); // SwOut[0] - port 1
+    data.append(static_cast<char>(0x00));     // SwOut[1] - port 2
+    data.append(static_cast<char>(0x00));     // SwOut[2] - port 3
+    data.append(static_cast<char>(0x00));     // SwOut[3] - port 4
     for (i = 0; i < 7; i++)
-        data.append((char)0x00);  // SwVideo, SwMacro, SwRemote and 4 spare bytes
+        data.append(static_cast<char>(0x00));  // SwVideo, SwMacro, SwRemote and 4 spare bytes
     QStringList MAC = MACaddr.split(":");
     foreach (QString couple, MAC)
     {
         bool ok;
-        data.append((char)couple.toInt(&ok, 16));
+        data.append(static_cast<char>(couple.toInt(&ok, 16)));
     }
     for (i = 0; i < 32; i++)
-        data.append((char)0x00); // bindIp[4], BindIndex, Status2 and filler
+        data.append(static_cast<char>(0x00)); // bindIp[4], BindIndex, Status2 and filler
 }
 
 void ArtNetPacketizer::setupArtNetDmx(QByteArray& data, const int &universe, const QByteArray &values)
@@ -142,12 +142,12 @@ void ArtNetPacketizer::setupArtNetDmx(QByteArray& data, const int &universe, con
     data[9] = opCodeMSB;
     data.append(m_sequence[universe]); // Sequence
     data.append('\0'); // Physical
-    data.append((char)(universe & 0x00FF));
-    data.append((char)(universe >> 8));
+    data.append(static_cast<char>(universe & 0x00FF));
+    data.append(static_cast<char>(universe >> 8));
     int padLength = values.isEmpty() ? 2 : (values.length() % 2); // length must be even in the range 2-512
     int len = values.length() + padLength;
-    data.append((char)(len >> 8));
-    data.append((char)(len & 0x00FF));
+    data.append(static_cast<char>(len >> 8));
+    data.append(static_cast<char>(len & 0x00FF));
     data.append(values);
     data.append(QByteArray(padLength, 0));
 
@@ -172,10 +172,10 @@ void ArtNetPacketizer::setupArtNetTodRequest(QByteArray &data, const int &univer
     data.append(char(0x00)); // Spare6
     data.append(char(0x00)); // Spare7
 
-    data.append((char)(universe >> 8));     // Net
-    data.append(char(0x00));                // Command: TodFull
-    data.append(char(0x01));                // AddCount
-    data.append((char)(universe & 0x00FF)); // Address
+    data.append(static_cast<char>(universe >> 8));      // Net
+    data.append(char(0x00));                            // Command: TodFull
+    data.append(char(0x01));                            // AddCount
+    data.append(static_cast<char>(universe & 0x00FF)); // Address
 }
 
 void ArtNetPacketizer::setupArtNetRdmFrame(QByteArray &data, const int &universe, const QByteArray &frame)
@@ -193,9 +193,9 @@ void ArtNetPacketizer::setupArtNetRdmFrame(QByteArray &data, const int &universe
     data.append(char(0x00)); // Spare6
     data.append(char(0x00)); // Spare7
 
-    data.append((char)(universe >> 8));     // Net
+    data.append(static_cast<char>(universe >> 8));     // Net
     data.append(char(0x00));                // ArProcess
-    data.append((char)(universe & 0x00FF)); // Address
+    data.append(static_cast<char>(universe & 0x00FF)); // Address
 
     // the start code is not part of the ArtRdm payload
     data.append(frame.mid(1));
